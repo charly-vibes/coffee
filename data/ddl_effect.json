@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-11-28T06:33:39+00:00",
+    "generated_at": "2026-11-29T06:34:04+00:00",
     "seed_bootstrap": 42,
     "managed_tools": [
       "wai",
@@ -110,7 +110,7 @@
         "specodelic": "cached",
         "funkalization": "cached",
         "wild": "cached",
-        "dulce-de-leche": "cached",
+        "dulce-de-leche": "reported",
         "coffee": "cached"
       },
       "terapia": {
@@ -1145,7 +1145,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0034482758620689655,
       "recovery_n": 290,
-      "session_commit_latency_p50_h": 580.6782072222222,
+      "session_commit_latency_p50_h": 580.6789016666667,
       "ci_fail_rate": 0.050505050505050504,
       "runs_total": 99,
       "runs_failed": 5,
@@ -1187,7 +1187,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.010309278350515464,
       "recovery_n": 97,
-      "session_commit_latency_p50_h": 741.5697055555555,
+      "session_commit_latency_p50_h": 741.5704,
       "ci_fail_rate": 0.025,
       "runs_total": 40,
       "runs_failed": 1,
@@ -1229,13 +1229,13 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 14,
-      "session_commit_latency_p50_h": 15.009358333333333,
+      "session_commit_latency_p50_h": 15.742136111111112,
       "ci_fail_rate": 0.13636363636363635,
       "runs_total": 22,
       "runs_failed": 3,
       "revert_ratio": 0.0,
       "fix_ratio": null,
-      "test_commit_ratio": 0.23809523809523808,
+      "test_commit_ratio": 0.234375,
       "dose": 0.46153846153846156,
       "src": {
         "sessions": "reported",
@@ -1543,9 +1543,9 @@
         "revert_ratio": "reported",
         "fix_ratio": "reported",
         "test_commit_ratio": "reported",
-        "ci_fail_rate": "cached",
-        "runs_total": "cached",
-        "runs_failed": "cached",
+        "ci_fail_rate": "reported",
+        "runs_total": "reported",
+        "runs_failed": "reported",
         "dose": "derived"
       },
       "reasons": {
@@ -1585,9 +1585,9 @@
         "revert_ratio": "reported",
         "fix_ratio": "reported",
         "test_commit_ratio": "reported",
-        "ci_fail_rate": "cached",
-        "runs_total": "cached",
-        "runs_failed": "cached",
+        "ci_fail_rate": "reported",
+        "runs_total": "reported",
+        "runs_failed": "reported",
         "dose": "derived"
       },
       "reasons": {
@@ -1627,9 +1627,9 @@
         "revert_ratio": "reported",
         "fix_ratio": "reported",
         "test_commit_ratio": "reported",
-        "ci_fail_rate": "cached",
-        "runs_total": "cached",
-        "runs_failed": "cached",
+        "ci_fail_rate": "reported",
+        "runs_total": "reported",
+        "runs_failed": "reported",
         "dose": "derived"
       },
       "reasons": {
@@ -1669,9 +1669,9 @@
         "revert_ratio": "reported",
         "fix_ratio": "reported",
         "test_commit_ratio": "reported",
-        "ci_fail_rate": "cached",
-        "runs_total": "cached",
-        "runs_failed": "cached",
+        "ci_fail_rate": "reported",
+        "runs_total": "reported",
+        "runs_failed": "reported",
         "dose": "derived"
       },
       "reasons": {
@@ -1692,9 +1692,9 @@
       "recovery_censored_rate": 0.0,
       "recovery_n": 29,
       "session_commit_latency_p50_h": 43.04007611111111,
-      "ci_fail_rate": 0.1,
-      "runs_total": 40,
-      "runs_failed": 4,
+      "ci_fail_rate": 0.1889763779527559,
+      "runs_total": 127,
+      "runs_failed": 24,
       "revert_ratio": 0.0,
       "fix_ratio": 4.5,
       "test_commit_ratio": 0.1962025316455696,
@@ -1711,9 +1711,9 @@
         "revert_ratio": "reported",
         "fix_ratio": "reported",
         "test_commit_ratio": "reported",
-        "ci_fail_rate": "cached",
-        "runs_total": "cached",
-        "runs_failed": "cached",
+        "ci_fail_rate": "reported",
+        "runs_total": "reported",
+        "runs_failed": "reported",
         "dose": "derived"
       },
       "reasons": {
@@ -4199,7 +4199,7 @@
         "adoption_frontier": "2026-09",
         "n_treatment": 7,
         "n_control": 1,
-        "delta_treatment": -0.24076263545143273,
+        "delta_treatment": -0.23652566507273007,
         "delta_control": -0.2324937614451738,
         "did": null,
         "reason": "n_insuficiente"
@@ -4383,13 +4383,13 @@
           {
             "repo": "coffee",
             "dose": 0.46153846153846156,
-            "outcome": 445.7524237037037
+            "outcome": 445.9971459259259
           }
         ]
       },
       {
         "metric": "ci_fail_rate",
-        "spearman_rho": 0.8571938798688272,
+        "spearman_rho": 0.8657090508609017,
         "n": 13,
         "points": [
           {
@@ -4450,7 +4450,7 @@
           {
             "repo": "dulce-de-leche",
             "dose": 0.9230769230769231,
-            "outcome": 0.5000999258362934
+            "outcome": 0.5178952014268445
           },
           {
             "repo": "coffee",
@@ -4661,7 +4661,7 @@
           {
             "repo": "coffee",
             "dose": 0.46153846153846156,
-            "outcome": 0.3193194172646227
+            "outcome": 0.3180793378995434
           }
         ]
       }

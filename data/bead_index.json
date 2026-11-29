@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-11-28T06:31:36.551747+00:00",
+    "generated_at": "2026-11-29T06:31:41.510065+00:00",
     "repo_roots": [
       "~/para/areas/dev/gh"
     ],
@@ -2315,7 +2315,7 @@
     },
     {
       "name": "at/bogart",
-      "issues": 468
+      "issues": 469
     },
     {
       "name": "at/catherine",
