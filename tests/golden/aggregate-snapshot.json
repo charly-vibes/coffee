@@ -763,6 +763,7 @@
     },
     "outcomes": "unavailable: no emisionado en esta corrida",
     "pay_per_token_note": "pay_per_token_charges es *reported* cuando el ledger tiene cargas pay-per-token reales del mes (cr\u00e9ditos/reembolsos, FPA-013); *assumed* (estimado tokens \u00d7 pricing) si no",
+    "routing_ledger_note": "routing_ledger por fuente: total de filas, verified (provider crudo expl\u00edcito), inferred (sin provider, prefijo legacy) y pct_verified \u2014 completitud de la atribuci\u00f3n de lane por ruta",
     "scorecard": {
       "cache_factor_note": "cost_weighted_per_1m = cost / (input_fresh + output + cache_read \u00d7 cache_factor) \u00d7 1e6; cache_factor = cache_read_rate / input_rate del pricing vigente en config \u2014 nunca un 1.0 silencioso",
       "cohort_name": "cohorte-flash-2026",
@@ -1120,6 +1121,7 @@
           "interactions": 2
         }
       },
+      "routing_ledger": {},
       "subscription_fees": 40.0,
       "tokens_by_model": {
         "claude-sonnet-4-6": {
@@ -1204,6 +1206,7 @@
           "interactions": 1
         }
       },
+      "routing_ledger": {},
       "subscription_fees": 0.0,
       "tokens_by_model": {
         "claude-sonnet-4-6": {

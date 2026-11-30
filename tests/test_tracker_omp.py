@@ -45,8 +45,9 @@ def _cost_block(cost):
                 cacheRead=0, cacheWrite=0, total=cost)
 
 
-def assistant_msg_line(ts, inp_out, cost=0.002, error=False):
-    """Turno assistant con usage facturado; (inp, out) en tupla."""
+def assistant_msg_line(ts, inp_out, cost=0.002, error=False, provider=None):
+    """Turno assistant con usage facturado; (inp, out) en tupla. provider:
+    campo crudo de ruta del record (coffe-v7wn.1); None = legacy sin él."""
     inp, out = inp_out
     msg = {"role": "assistant", "model": "z-ai/glm-5.3-flash",
            "stopReason": "stop",
@@ -56,6 +57,8 @@ def assistant_msg_line(ts, inp_out, cost=0.002, error=False):
     if error:
         msg["errorId"] = "e1"
         msg["errorMessage"] = "boom"
+    if provider is not None:
+        msg["provider"] = provider  # coffe-v7wn.1: ruta cruda en .message
     return {"type": "message", "id": "a1", "timestamp": ts, "message": msg}
 
 
@@ -165,6 +168,48 @@ class TestExtractOmp(OmpTestBase):
             # tracker): solo la fecha es estable entre máquinas
             self.assertTrue(main["hour"].startswith("2026-11-11 "))
             self.assertTrue(main["session_file"].endswith(".jsonl"))
+
+    def test_raw_provider_zai_sets_route_and_plan(self):
+        # coffe-v7wn.1: provider crudo 'zai' con model id pelado va por la
+        # lane GLM Coding Pro — NO por zen (provider-crudo ≠ gateway)
+        with tempfile.TemporaryDirectory() as td:
+            write_session(Path(td), [
+                {"type": "session", "version": 3, "id": SID,
+                 "timestamp": TS_SESSION, "cwd": CWD_COFFEE},
+                assistant_msg_line("2026-11-20T15:28:57.060Z", (12000, 300),
+                                   provider="zai")])
+            rows, _ = ut.extract_omp(sessions_dir=Path(td))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["route"], "zai")
+            self.assertEqual(rows[0]["provider"], "z.ai")
+            self.assertEqual(rows[0]["plan"], "glm-plan")
+
+    def test_model_usage_provider_carries_route(self):
+        # record model_usage: provider a nivel TOP-LEVEL del record → misma
+        # regla en la fila aux (agregador openrouter ⇒ PAYG, sin plan)
+        with tempfile.TemporaryDirectory() as td:
+            write_session(Path(td), [
+                {"type": "session", "version": 3, "id": SID,
+                 "timestamp": TS_SESSION, "cwd": CWD_COFFEE},
+                model_usage_line("2026-11-12T15:29:01.000Z")])
+            rows, _ = ut.extract_omp(sessions_dir=Path(td))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["kind"], "aux_model_call")
+            self.assertEqual(rows[0]["route"], "openrouter")
+            self.assertEqual(rows[0]["provider"], "openrouter")
+            self.assertIsNone(rows[0]["plan"])
+
+    def test_legacy_rows_without_provider_infer_and_no_route(self):
+        # BASE_LINES (records sin provider): provider por prefijo del model
+        # id, route ausente/None — comportamiento previo intacto
+        with tempfile.TemporaryDirectory() as td:
+            write_session(Path(td), BASE_LINES)
+            rows, _ = ut.extract_omp(sessions_dir=Path(td))
+            mains = [r for r in rows if r["kind"] == "assistant_turn"]
+            self.assertTrue(mains)
+            for r in mains:
+                self.assertIsNone(r.get("route"))
+                self.assertEqual(r["provider"], "z.ai")  # prefijo z-ai/
 
     def test_user_prompts_do_not_generate_rows_but_count_kinds(self):
         with tempfile.TemporaryDirectory() as td:

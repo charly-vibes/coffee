@@ -109,10 +109,14 @@ _FALLBACK_DEFAULT_RATES = {"input": 0.000003, "output": 0.000015, "cache_read": 
 # produjo la fila) ya viaja en cada fila; estos helpers derivan las otras
 # dos dimensiones. provider = quien SIRVIÓ/facturó los tokens (un router
 # como openrouter/u opencode-zen es provider, nunca harness); plan = lane
-# de suscripción (id de config/fpa.json subscriptions) o None. Regla
-# (coffe-fj6i): agregador/PAYG nunca declara plan; omp no declara plan
-# hasta tener route (sus bare model ids van por zen, los prefijados
-# podrían ser plan-endpoint — decidir con route, no aquí).
+# de suscripción (id de config/fpa.json subscriptions) o None.
+# (coffe-fj6i, resuelta en coffe-v7wn.1): agregador/PAYG nunca
+# declara plan; omp SOLO reclama plan desde una ruta cruda verificada —
+# el raw provider es un alias de config con scope de período y cada alias
+# probado mapea 1:1 a una lane facturada. Las filas omp sin provider
+# (legacy) siguen sin reclamar nada. Re-apuntar un alias cambia la lane;
+# la métrica de completitud del ledger de rutas (routing_ledger) lo
+# hace visible.
 _TAXONOMY_PROVIDER_MAP = {
     "openrouter": "openrouter",           # agregador PAYG
     "zai": "z.ai",                        # coding/paas/v4 (plan-endpoint)
@@ -129,6 +133,9 @@ _TAXONOMY_PROVIDER_MAP = {
     "gemini-cli": "google",
     "github-copilot": "github-copilot",
     "opencode": "opencode-zen",           # gateway zen (product go-plus)
+    "opencode-go": "opencode-zen",        # v7wn.1: zen go-plus — zen log
+    # (ak/ryan/archive/catitas/data/raw/subscription-subsidies/
+    # opencode_zen_request_logs_2026-11-30.json) 4/4 match token+coste
 }
 
 # prefijos de model id (rutas sin campo provider: omp) → provider
@@ -142,10 +149,13 @@ _TAXONOMY_MODEL_PREFIX_MAP = {
 # CRUDO que configura la ruta en pi (no el provider canónico): 'openai-codex'
 # va por el endpoint de codex con auth ChatGPT (lane codex) mientras 'openai'
 # pelado es API PAYG — el provider canónico 'openai' no puede distinguirlos.
-# Lo que no está acá es PAYG/agregador ⇒ None. omp ausente a propósito
-# (route pending, fj6i): sus rutas no están probadas.
+# Lo que no está acá es PAYG/agregador ⇒ None. omp entra solo con rutas
+# crudas verificadas (coffe-v7wn.1): el alias 'zai' es la lane GLM Coding
+# Pro de z.ai (créditos de consola ≠ 0 exactamente los días de tráfico
+# zai 11-20..26, 0 el 11-27..30; 429 "Weekly/Monthly Limit Exhausted").
 _TAXONOMY_PLAN_RULES = {
     ("zai", "pi"): "glm-plan",                      # coding/paas/v4 directo
+    ("zai", "omp"): "glm-plan",                     # v7wn.1: alias omp de z.ai
     ("qwen-token-plan-individual", "pi"): "qwen-token-plan-individual",
     ("kimi-coding", "pi"): "kimi-coding",
     ("minimax", "pi"): "minimax-token-plan",
@@ -178,7 +188,8 @@ def taxonomy_provider_for_model(model, default):
 def taxonomy_plan(raw_provider, harness):
     """coffe-c15.5: lane de suscripción para (id CRUDO de ruta, harness),
     o None. La lane sigue la RUTA configurada (pi entry.provider; para
-    omp el prefijo del model id): un plan solo reclama su propio canal.
+    omp el provider crudo del record, coffe-v7wn.1): un plan solo reclama
+    su propio canal.
     agregador y PAYG devuelven None — p.ej. 'anthropic' desde pi es API
     PAYG aunque ('anthropic','claude-cli') sea la sub del CLI (coffe-fj6i)."""
     return _TAXONOMY_PLAN_RULES.get((raw_provider, harness))

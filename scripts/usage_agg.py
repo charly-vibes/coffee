@@ -41,6 +41,11 @@ class _AggState:
             "interactions": 0, "cost_effective": 0.0, "cost_real": 0.0}))
         self.month_plans = defaultdict(lambda: defaultdict(lambda: {
             "interactions": 0, "cost_effective": 0.0, "cost_real": 0.0}))
+        # coffe-v7wn.1: completitud del ledger de rutas por fuente —
+        # verified = fila con provider crudo explícito (`route`);
+        # inferred = fila legacy sin provider (prefijo del model id).
+        self.month_route_ledger = defaultdict(lambda: defaultdict(
+            lambda: {"total": 0, "verified": 0}))
         # FPA-012/021: proyecto × mes y proyecto × modelo
         # add-project-cost-token-timeline (d1): tokens por proyecto×mes para
         # la timeline de volumen y coste del dashboard (d2)
@@ -97,6 +102,19 @@ def _agg_month_plan(st, m, r, real):
     mpl["interactions"] += 1
     mpl["cost_effective"] += r.get("cost_effective", 0) or 0
     mpl["cost_real"] += real
+    return st
+
+
+def _agg_route_ledger(st, m, r):
+    """coffe-v7wn.1: completitud del ledger de rutas — solo omp hoy (las
+    demás fuentes traen provider crudo siempre). verified = `route`
+    explícito; inferred = sin provider (fallback por prefijo, legacy)."""
+    if r.get("source") != "omp":
+        return st
+    led = st.month_route_ledger[m]["omp"]
+    led["total"] += 1
+    if r.get("route"):
+        led["verified"] += 1
     return st
 
 
@@ -194,6 +212,7 @@ def _agg_row(st, r):
     _agg_month_model(st, m, r)
     _agg_month_provider(st, m, r, real)  # coffe-c15.5
     _agg_month_plan(st, m, r, real)      # coffe-c15.5
+    _agg_route_ledger(st, m, r)          # coffe-v7wn.1
     eff = r.get("cost_effective", 0) or 0
     if eff:
         prov = r.get("cost_provenance") or "missing"

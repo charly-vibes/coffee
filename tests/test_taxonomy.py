@@ -17,8 +17,10 @@ Tres dimensiones separadas en TODAS las filas de interacción:
 
 Regla de oro (evidencia coffe-fj6i): un router/agregador (openrouter,
 opencode-zen) o una API PAYG (anthropic directa desde pi) NUNCA declara
-plan. omp no declara plan todavía (route pending — sus z-ai/ podrían ser
-plan-endpoint o zen; lo decide fj6i).
+plan. omp reclama plan solo desde una ruta cruda verificada (coffe-v7wn.1):
+el raw provider es un alias de config con scope de período — 'zai' →
+glm-plan; 'opencode-go'/'openrouter' y las filas legacy sin provider
+quedan sin lane.
 
 Evidencia de rutas archivada en ak/ryan archive/catitas/data/raw/
 subscription-subsidies/provider-lanes-2026-11-30.md.
@@ -140,9 +142,26 @@ class TestPlanMapping(unittest.TestCase):
         self.assertIsNone(usage_state.taxonomy_plan("openai", "pi"))  # PAYG,
         # a diferencia de ('openai-codex','pi') que va por auth ChatGPT
 
-    def test_omp_never_claims_plan_yet(self):
-        # route pending (fj6i): ni z.ai vía omp declara plan hoy
-        self.assertIsNone(usage_state.taxonomy_plan("z.ai", "omp"))
+    def test_omp_routes_verified_by_raw_provider(self):
+        # coffe-v7wn.1: el omp raw provider es un alias de ruta con scope
+        # de período; cada alias probado mapea 1:1 a una lane facturada.
+        # 'zai' = lane GLM Coding Pro de z.ai (créditos de consola ≠ 0
+        # exactamente los días de tráfico zai 11-20..26, 0 el 11-27..30,
+        # mensajes 429 "Weekly/Monthly Limit Exhausted").
+        self.assertEqual(usage_state.taxonomy_plan("zai", "omp"), "glm-plan")
+        # 'opencode-go' = zen go-plus (zen log: 4/4 match token+coste) pero
+        # NO es lane en config/fpa.json — no se inventa id (v7wn.2 firmará
+        # la cuota). 'openrouter' = agregador PAYG.
+        self.assertIsNone(usage_state.taxonomy_plan("opencode-go", "omp"))
+        self.assertIsNone(usage_state.taxonomy_plan("openrouter", "omp"))
+        # sin provider (legacy) omp no reclama nada
+        self.assertIsNone(usage_state.taxonomy_plan(None, "omp"))
+
+    def test_opencode_go_maps_to_opencode_zen(self):
+        # zen log 4/4 match exacto de tokens+coste contra omp records con
+        # provider 'opencode-go' → mismo gateway zen (product go-plus).
+        self.assertEqual(usage_state.taxonomy_provider("opencode-go"),
+                         "opencode-zen")
 
 
 class TestPiRows(unittest.TestCase):
@@ -179,22 +198,62 @@ class TestPiRows(unittest.TestCase):
 
 
 class TestOmpRows(unittest.TestCase):
-    """omp no registra provider: prefijo del model id + default zen."""
+    """omp: route = raw provider (coffe-v7wn.1); prefijo solo para filas
+    legacy sin campo provider."""
 
-    def test_bare_glm_is_zen(self):
+    def test_bare_glm_legacy_without_provider_is_zen(self):
+        # fila legacy (sin provider en el record): prefijo del model id +
+        # default zen, route None, sin plan — comportamiento previo
         row = usage_omp._omp_call_row(
             usage_state.parse_ts("2026-11-30T15:00:00+00:00"),
-            ("glm-5.3-flash", {}, "assistant"), "charly-coffee", "f.jsonl")
+            ("glm-5.3-flash", {}, "assistant", None),
+            "charly-coffee", "f.jsonl")
         self.assertEqual(row["source"], "omp")
         self.assertEqual(row["tool"], "omp")
         self.assertEqual(row["provider"], "opencode-zen")
+        self.assertIsNone(row["route"])
         self.assertIsNone(row["plan"])
 
-    def test_prefixed_zai_is_zai_noplan(self):
+    def test_raw_zai_is_glm_plan_not_zen(self):
+        # provider-crudo ≠ gateway: 'zai' con model id PELADO va por la
+        # lane GLM Coding Pro, NO por zen (evidencia v7wn.1)
+        row = usage_omp._omp_call_row(
+            usage_state.parse_ts("2026-11-20T15:00:00+00:00"),
+            ("glm-5.3-flash", {}, "assistant", "zai"),
+            "charly-coffee", "f.jsonl")
+        self.assertEqual(row["provider"], "z.ai")
+        self.assertEqual(row["route"], "zai")
+        self.assertEqual(row["plan"], "glm-plan")
+
+    def test_raw_opencode_go_is_zen_route_noplan(self):
+        # 'opencode-go' = zen go-plus (zen log 4/4 match) — provider zen,
+        # route crudo visible, sin lane (cuota → coffe-v7wn.2)
         row = usage_omp._omp_call_row(
             usage_state.parse_ts("2026-11-30T15:00:00+00:00"),
-            ("z-ai/glm-5.3-flash", {}, "assistant"), "charly-coffee", "f.jsonl")
+            ("glm-5.3-flash", {}, "assistant", "opencode-go"),
+            "charly-coffee", "f.jsonl")
+        self.assertEqual(row["provider"], "opencode-zen")
+        self.assertEqual(row["route"], "opencode-go")
+        self.assertIsNone(row["plan"])
+
+    def test_prefixed_zai_legacy_without_provider_is_zai_noplan(self):
+        # fila legacy con prefijo z-ai/ (sin provider en el record):
+        # provider por prefijo, plan nunca — igual que antes de v7wn.1
+        row = usage_omp._omp_call_row(
+            usage_state.parse_ts("2026-11-30T15:00:00+00:00"),
+            ("z-ai/glm-5.3-flash", {}, "assistant", None),
+            "charly-coffee", "f.jsonl")
         self.assertEqual(row["provider"], "z.ai")
+        self.assertIsNone(row["route"])
+        self.assertIsNone(row["plan"])
+
+    def test_raw_openrouter_is_payg_noplan(self):
+        row = usage_omp._omp_call_row(
+            usage_state.parse_ts("2026-11-12T15:00:00+00:00"),
+            ("z-ai/glm-5.3-flash", {}, "assistant", "openrouter"),
+            "charly-coffee", "f.jsonl")
+        self.assertEqual(row["provider"], "openrouter")
+        self.assertEqual(row["route"], "openrouter")
         self.assertIsNone(row["plan"])
 
 
@@ -354,6 +413,39 @@ class TestMonthlyEmit(unittest.TestCase):
         self.assertEqual(mo["providers"]["z.ai"]["interactions"], 1)
         self.assertEqual(mo["plans"]["glm-plan"]["interactions"], 1)
         self.assertIn("tools", mo)  # dimensión harness sigue disponible
+
+    def test_monthly_emits_omp_routing_ledger(self):
+        # coffe-v7wn.1: completitud del ledger de rutas por fuente —
+        # verified = fila con provider crudo explícito; inferred = legacy
+        # sin provider (prefijo del model id).
+        st = usage_agg._AggState()
+        m = "2026-11"
+        bucket = usage_agg.Bucket()
+        omp_rows = [
+            {"source": "omp", "provider": "z.ai", "route": "zai",
+             "plan": "glm-plan", "tool": "omp",
+             "model_raw": "glm-5.3-flash", "hour": "2026-11-20 15",
+             "input_tokens": 10, "output_tokens": 5,
+             "cache_read_tokens": 0, "cache_write_tokens": 0,
+             "cost_effective": 0.5},
+            {"source": "omp", "provider": "opencode-zen", "route": None,
+             "plan": None, "tool": "omp",
+             "model_raw": "glm-5.3-flash", "hour": "2026-11-11 15",
+             "input_tokens": 10, "output_tokens": 5,
+             "cache_read_tokens": 0, "cache_write_tokens": 0,
+             "cost_effective": 0.5},
+        ]
+        for r in omp_rows:
+            bucket.add(r, 0.0)
+            usage_agg._agg_route_ledger(st, m, r)
+        monthly_dicts = {m: bucket.to_dict()}
+        usage_agg._agg_tracker_split(monthly_dicts)
+        usage_agg_emit._agg_month_dicts_emit(monthly_dicts, st, {}, ([], []))
+        led = monthly_dicts[m]["routing_ledger"]["omp"]
+        self.assertEqual(led["total"], 2)
+        self.assertEqual(led["verified"], 1)
+        self.assertEqual(led["inferred"], 1)
+        self.assertEqual(led["pct_verified"], 50.0)
 
 
 if __name__ == "__main__":

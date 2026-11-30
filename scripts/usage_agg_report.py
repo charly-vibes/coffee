@@ -111,6 +111,16 @@ def _agg_metadata(st, interactions, bundle):
             "total tokens = input + output + cache_read + cache_write"
         ),
         "timezone": str(LOCAL_TZ),  # FPA-142: TZ usada en buckets hourly/daily
+        # coffe-v7wn.1: completitud del ledger de rutas por fuente (hoy
+        # solo omp). verified = fila con provider crudo explícito en el
+        # record; inferred = fila legacy sin provider (prefijo del model
+        # id, default opencode-zen) — el fallback no "mejora" la métrica,
+        # se cuenta aparte. Re-apuntar un alias de ruta cambia la lane del
+        # período: la métrica lo hace visible.
+        "routing_ledger_note": (
+            "routing_ledger por fuente: total de filas, verified (provider "
+            "crudo explícito), inferred (sin provider, prefijo legacy) y "
+            "pct_verified — completitud de la atribución de lane por ruta"),
         # coffe-mbz: fuente de verdad de suscripciones/pricing
         "config_source": CONFIG_SOURCE or "builtin-fallback",
         # coffe-dnx.1: cobertura del mapeo modelo → familia (visible y

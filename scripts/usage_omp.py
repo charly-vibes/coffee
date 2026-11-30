@@ -1,10 +1,26 @@
 #!/usr/bin/env python3
-"""Extractor de sesiones omp: turnos (extraído de usage-tracker.py).
+"""usage_omp.py — extractor de sesiones omp: turnos y llamadas facturadas.
+
+Purpose: 1 fila por llamada facturada de ~/.omp/agent/sessions, con las
+tres dimensiones de ruta (coffe-v7wn.1): `route` = provider CRUDO del
+record, `provider` = canónico, `plan` = lane de suscripción.
+Responsibilities: parsear el jsonl de sesión (turnos assistant con usage,
+model_usage auxiliares, prompts, tools), capturar el campo provider
+(`.message.provider` en assistant, `.provider` top-level en model_usage)
+y deduplicar llamadas espejo de subagentes.
+Rationale: el raw provider es un alias de config con scope de período;
+cada alias probado mapea 1:1 a una lane facturada ('zai' = GLM Coding
+Pro de z.ai — créditos de consola ≠ 0 exactamente 11-20..26 y 0 el
+11-27..30 con ~857 llamadas glm a zen el 11-30, y 429 "Weekly/Monthly
+Limit Exhausted"; 'opencode-go' = zen go-plus, zen log
+ak/ryan/archive/catitas/data/raw/subscription-subsidies/
+opencode_zen_request_logs_2026-11-30.json 4/4 match token+coste;
+'openrouter' = agregador PAYG). Solo las filas legacy sin provider caen
+al prefijo del model id (default opencode-zen) y no reclaman plan.
 
 Parte de la descomposición de scripts/usage-tracker.py (coffe-kav.1):
-cada módulo conserva el código original verbatim; los nombres compartidos
-viajan por _link() (mismo patrón que viz_fpa_common) y el estado mutable
-por usage_state.
+los nombres compartidos viajan por _link() (mismo patrón que
+viz_fpa_common) y el estado mutable por usage_state.
 """
 import sys
 from pathlib import Path
@@ -19,12 +35,16 @@ class _OmpScan:
     - record "session": {id, timestamp, cwd} — cwd REAL, no mungeado
     - turno principal: "message" role=assistant con message.usage
       {input, output, cacheRead, cacheWrite, cost{total}} (costo *reported*)
+      y message.provider = ruta CRUDA (coffe-v7wn.1)
     - llamadas auxiliares del harness: record "model_usage" (purpose
-      title/job-caption/find/…) — también facturan tokens → fila propia
-      con kind "aux_model_call"
+      title/job-caption/find/…) con provider TOP-LEVEL — también facturan
+      tokens → fila propia con kind "aux_model_call"
     - prompts: "message" role=user (los inyectados del harness viajan como
       records "custom", no como user messages)
     - tools: "custom" customType=tool_execution_start (data.toolName)
+
+    Las llamadas facturadas son 5-tuplas (ts, model, usage, kind, provider):
+    provider None = record legacy sin campo provider (coffe-v7wn.1).
 
     Malformed lines best-effort (una línea rota no tira la sesión), como
     codex (coffe-2sy). Devuelve (None, []) si el archivo no trae session
@@ -42,7 +62,7 @@ class _OmpScan:
         self.user_ts = []
         self.n_errors = 0
         self.tools = set()
-        self.calls = []  # (ts, model, usage, kind)
+        self.calls = []  # (ts, model, usage, kind, provider)
 
     def feed(self, entry):
         typ = entry.get("type")
@@ -81,15 +101,15 @@ class _OmpScan:
             if msg.get("errorId"):
                 self.n_errors += 1
             if ts:
-                self.calls.append((ts, msg.get("model", "unknown"),
-                                   usage, "assistant_turn"))
+                self.calls.append((ts, msg.get("model", "unknown"), usage,
+                                   "assistant_turn", msg.get("provider")))
         return self
 
     def aux_call(self, entry, ts):
         usage = entry.get("usage") or {}
         if ts and usage:
-            self.calls.append((ts, entry.get("model", "unknown"),
-                               usage, "aux_model_call"))
+            self.calls.append((ts, entry.get("model", "unknown"), usage,
+                               "aux_model_call", entry.get("provider")))
         return self
 
     def is_empty(self):
@@ -177,16 +197,25 @@ def _omp_row_tokens(model, usage, ts):
 
 
 def _omp_call_row(ts, call, proj, fname):
-    """call = (model, usage, kind)."""
-    model, usage, kind = call
+    """call = (model, usage, kind, provider). coffe-v7wn.1: el provider
+    crudo del record es la RUTA; provider canónico y plan siguen la ruta
+    cuando existe. Solo filas legacy sin provider caen al prefijo del
+    model id (default zen) y no reclaman plan."""
+    model, usage, kind, route = call
     fam, ver, inp, out, cache_r, cache_w, cost, prov = _omp_row_tokens(
         model, usage, ts)
+    if route:
+        provider = taxonomy_provider(route)
+        plan = taxonomy_plan(route, "omp")
+    else:
+        provider = taxonomy_provider_for_model(model, "opencode-zen")
+        plan = None
     return {
         "source": "omp",
         "tool": "omp",
-        "provider": taxonomy_provider_for_model(model, "opencode-zen"),  # coffe-c15.5
-        "plan": taxonomy_plan(
-            taxonomy_provider_for_model(model, "opencode-zen"), "omp"),
+        "provider": provider,  # coffe-c15.5
+        "route": route or None,  # coffe-v7wn.1: provider crudo del record
+        "plan": plan,
         "model_raw": model,
         "model_family": fam,
         "model_version": ver,
@@ -207,7 +236,7 @@ def _omp_call_row(ts, call, proj, fname):
 def _omp_session_rows(sd, ctx):
     """ctx = (skipped, kinds, excluded_rows, rows). Coffe-c15.1: además del
     archivo directo (<sd>/<ts>_<uuid>.jsonl) camina el nivel anidado
-    (<sd>/<ts>_<uuid>/<Subagente>.jsonl). Dedupe (ts, model) dentro del
+    (<sd>/<ts>_<uuid>/<Subagente>.jsonl). Dedupe (ts, model, provider) dentro del
     sd: si el padre espejara una llamada del hijo, entra una sola vez
     (medido 2026-11-30: 0 colisiones exactas en 177k llamadas, el espejo
     por segundo es coincidencia, no doble facturación)."""
@@ -231,14 +260,17 @@ def _omp_session_rows(sd, ctx):
         if kinds is not None:
             _omp_user_kinds(meta["user_ts"], kinds)
         proj = amp_proj_from_uri(cwd) or "omp-unknown"
-        for ts, model, usage, kind in calls:
+        for ts, model, usage, kind, provider in calls:
             if not in_window(ts):
                 continue  # coffe-snj: ventana
-            key = (ts.isoformat(), model)
+            # dedupe incluye el provider crudo (v7wn.1): dos aliases en el
+            # mismo ts+model son rutas distintas, no espejo
+            key = (ts.isoformat(), model, provider or "")
             if key in seen:
                 continue  # coffe-c15.1: una sola vez
             seen.add(key)
-            rows.append(_omp_call_row(ts, (model, usage, kind), proj, f.name))
+            rows.append(_omp_call_row(ts, (model, usage, kind, provider),
+                                      proj, f.name))
     return rows
 
 

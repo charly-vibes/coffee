@@ -53,6 +53,17 @@ def _agg_month_dicts_emit(monthly_dicts, st, opts, charges):
                  "cost_effective": round(ps["cost_effective"], 8),
                  "cost_real": round(ps["cost_real"], 8)}
             for pl, ps in sorted(st.month_plans.get(m_key, {}).items())}
+        # coffe-v7wn.1: completitud del ledger de rutas (solo fuentes que
+        # pueden inferir; hoy omp). pct_verified = % de filas con provider
+        # crudo explícito sobre el total de la fuente en el mes.
+        led = st.month_route_ledger.get(m_key, {})
+        mo["routing_ledger"] = {
+            src: {"total": ls["total"],
+                  "verified": ls["verified"],
+                  "inferred": ls["total"] - ls["verified"],
+                  "pct_verified": round(ls["verified"] * 100.0 / ls["total"], 1)
+                  if ls["total"] else 0.0}
+            for src, ls in sorted(led.items()) if ls["total"]}
         # FPA-011: breakdown por modelo con coste
         mo["models"] = {m: {
             "interactions": mm_st["interactions"],
