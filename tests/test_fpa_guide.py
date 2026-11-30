@@ -250,6 +250,31 @@ class TestFiguresDerivadas(unittest.TestCase):
         self.assertEqual(str(REPORT["sessions"]["total_sessions"]),
                          figs["sesiones_total"].replace(",", ""))
 
+    def test_cash_real_igual_al_dashboard(self):
+        """coffe-tmm.8: cash_real_total/apalancamiento de la guía usan la
+        MISMA agregación que el dashboard (ledger *reported*; sin ledger,
+        fallback tracker *assumed*), no metadata.cost_total_real."""
+        figs = guide.derive_figures(REPORT, CONFIG)
+        heads = {h["key"]: h for h in viz.build_model(REPORT, CONFIG)["headlines"]}
+        self.assertEqual(heads["cost_cash"]["display"],
+                         figs["cash_real_total"])
+        self.assertEqual(heads["leverage"]["display"],
+                         figs["apalancamiento"])
+        self.assertEqual(heads["cost_per_1k"]["display"],
+                         figs["per_1k_efectivo"])
+
+    def test_cash_sin_ledger_fallback_assumed_igual_al_dashboard(self):
+        rep = json.loads(json.dumps(REPORT))
+        rep.pop("charges_real_by_month", None)
+        rep["metadata"].pop("charges_provenance", None)
+        rep["metadata"]["charges_provenance"] = "unavailable"
+        figs = guide.derive_figures(rep, CONFIG)
+        heads = {h["key"]: h for h in viz.build_model(rep, CONFIG)["headlines"]}
+        # mismo número que el dashboard (fallback tracker, *assumed*)
+        self.assertEqual(heads["cost_cash"]["display"],
+                         figs["cash_real_total"])
+        self.assertEqual("assumed", figs["cash_real_provenance"])
+
     def test_render_y_chips_sin_tokens(self):
         gd = guide.load_guide(guide.resolve_figures(GUIDE_MD, REPORT, CONFIG))
         self.assertNotIn("{{fig:", guide.render_guide_html(gd, CONFIG))

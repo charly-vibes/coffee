@@ -193,17 +193,42 @@ def _period_figs(md, projs):
     }
 
 
-def _headline_money_figs(md):
-    """Costo total, apalancamiento y costo por 1k (FPA-001/035)."""
+def _dashboard_cash(report):
+    """(cash, provenance) del periodo — la MISMA regla que build_months()
+    del dashboard (coffe-tmm.8): con ledger *reported* usa el ledger por
+    mes (charges_real_by_month, refund ya descontado); sin ledger cae a la
+    suma del tracker con provenance *assumed*. Nunca etiqueta la suma del
+    tracker como pago real."""
+    md = report.get("metadata") or {}
+    by_month = report.get("charges_real_by_month") or {}
+    months = {ym for ym, mo in (report.get("monthly") or {}).items()
+              if (mo.get("interactions") or 0) > 0}
+    if md.get("charges_provenance") == "reported" and isinstance(by_month, dict):
+        cash = round(sum(pv.get(ym, 0.0) or 0.0
+                         for pv in by_month.values()
+                         for ym in pv if ym in months), 2)
+        return cash, "reported"
+    cash = round(sum(((report.get("monthly") or {})[ym].get("cost_real") or 0.0)
+                     for ym in months), 2)
+    return cash, "assumed"
+
+
+def _headline_money_figs(md, report):
+    """Costo total, apalancamiento y costo por 1k (FPA-001/035).
+
+    coffe-tmm.8: el cash es el del ledger que usa el dashboard, no
+    metadata.cost_total_real (el tracker real mezcla fees implícitos).
+    """
     eff = md.get("cost_total_effective") or 0.0
-    real = md.get("cost_total_real") or 0.0
+    real, real_prov = _dashboard_cash(report)
     inter = md.get("total_interactions") or 0
     return {
         "efectivo_total": _money(eff),
-        "cash_real_total": _money(real),
+        "cash_real_total": _money(real) if real else "n/a",
+        "cash_real_provenance": real_prov,
         "apalancamiento": f"{eff / real:.1f}×" if real else "n/a",
         "per_1k_efectivo": _money(eff / inter * 1000) if inter else "n/a",
-        "per_1k_real": _money(real / inter * 1000) if inter else "n/a",
+        "per_1k_real": _money(real / inter * 1000) if real and inter else "n/a",
     }
 
 
@@ -229,11 +254,11 @@ def _budget_figs(b):
     }
 
 
-def _cost_figs(md, ses, b, projs):
+def _cost_figs(md, ses, b, projs, report):
     """Cifras de costo/headline del periodo."""
     eff = md.get("cost_total_effective") or 0.0
     figs = _period_figs(md, projs)
-    figs.update(_headline_money_figs(md))
+    figs.update(_headline_money_figs(md, report))
     figs.update(_session_figs(ses, eff))
     figs.update(_budget_figs(b))
     return figs
@@ -252,7 +277,7 @@ def derive_figures(report, cfg):
     bridge = _bridge_example(report)
     en_fig = _energy_fig(report, md)
     skills = _sorted_skills(report)
-    figs = _cost_figs(md, ses, b, projs)
+    figs = _cost_figs(md, ses, b, projs, report)
     figs.update(_token_figs(md))
     figs.update(_multitask_figs(report))
     figs.update({

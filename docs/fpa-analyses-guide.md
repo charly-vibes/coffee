@@ -42,7 +42,10 @@ Los IDs de requisito (FPA-xxx) apuntan a la spec.
   `model_pricing`, versionados por fecha para que los meses viejos no cambien
   retroactivamente). Real = cargos de suscripción en sus fechas de facturación
   (ledger `data/charges.json`, *reported*) + cargos pay-per-token reales.
-  **Jamás se suman los dos** (FPA-002). Además: el árbol de tiempo usa el
+  **Jamás se suman los dos** (FPA-002). El "real" que citamos aquí es el
+  mismo cash del ledger que muestra el dashboard (coffe-tmm.8); sin ledger
+  en el reporte, la cifra cae a la suma del tracker y se etiqueta
+  *assumed* (FPA-008), nunca como pago real. Además: el árbol de tiempo usa el
   costo *real* (cash), para que sea comparable con el presupuesto cash.
 - **4 · Experto:** El costo efectivo es una valuación contrafactual a precio
   de lista, no un gasto. Sobreestima el ahorro cuando los rate limits del plan
