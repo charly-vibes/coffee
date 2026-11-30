@@ -119,7 +119,9 @@ def _pi_row_dict(turn, acc):
     acc.track_model(model)
     return {
         "source": "pi",
-        "tool": _PI_TOOL_MAP.get(provider, provider),
+        "tool": "pi",  # coffe-c15.5: tool es el harness; el proveedor aparte
+        "provider": taxonomy_provider(provider),
+        "plan": taxonomy_plan(taxonomy_provider(provider), "pi"),
         "model_raw": model,
         "model_family": fam,
         "model_version": ver,

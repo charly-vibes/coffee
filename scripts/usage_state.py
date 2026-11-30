@@ -105,6 +105,74 @@ _FALLBACK_MODEL_PRICING = {
 
 _FALLBACK_DEFAULT_RATES = {"input": 0.000003, "output": 0.000015, "cache_read": 0.0000003}
 
+# coffe-c15.5: taxonomía fuente × proveedor × plan. `source` (harness que
+# produjo la fila) ya viaja en cada fila; estos helpers derivan las otras
+# dos dimensiones. provider = quien SIRVIÓ/facturó los tokens (un router
+# como openrouter/u opencode-zen es provider, nunca harness); plan = lane
+# de suscripción (id de config/fpa.json subscriptions) o None. Regla
+# (coffe-fj6i): agregador/PAYG nunca declara plan; omp no declara plan
+# hasta tener route (sus bare model ids van por zen, los prefijados
+# podrían ser plan-endpoint — decidir con route, no aquí).
+_TAXONOMY_PROVIDER_MAP = {
+    "openrouter": "openrouter",           # agregador PAYG
+    "zai": "z.ai",                        # coding/paas/v4 (plan-endpoint)
+    "z-ai": "z.ai",
+    "minimax": "minimax",
+    "qwen-token-plan-individual": "qwen",
+    "kimi-coding": "kimi",
+    "mistral": "mistral",
+    "openai": "openai",
+    "openai-codex": "openai",
+    "anthropic": "anthropic",             # API PAYG — NO la sub de Claude
+    "claude-cli": "anthropic",            # vía CLI pero auth Anthropic API
+    "google-gemini-cli": "google",
+    "gemini-cli": "google",
+    "github-copilot": "github-copilot",
+    "opencode": "opencode-zen",           # gateway zen (product go-plus)
+}
+
+# prefijos de model id (rutas sin campo provider: omp) → provider
+_TAXONOMY_MODEL_PREFIX_MAP = {
+    "z-ai": "z.ai", "minimax": "minimax", "anthropic": "anthropic",
+    "openai": "openai", "google": "google", "deepseek": "deepseek",
+    "qwen": "qwen", "mistral": "mistral", "moonshot": "kimi",
+}
+
+# (provider, harness) → lane de suscripción. Lo que no está acá es
+# PAYG/agregador ⇒ None. omp ausente a propósito (route pending, fj6i).
+_TAXONOMY_PLAN_RULES = {
+    ("z.ai", "pi"): "glm-plan",
+    ("qwen", "pi"): "qwen-token-plan-individual",
+    ("kimi", "pi"): "kimi-coding",
+    ("minimax", "pi"): "minimax-token-plan",
+    ("openai", "codex"): "codex",
+    ("anthropic", "claude-cli"): "claude-cli",
+    ("google", "pi"): "gemini-cli",
+}
+
+
+def taxonomy_provider(raw):
+    """coffe-c15.5: valor entry.provider de pi → provider canónico.
+    Vacío/None → 'unknown' (fila sin telemetría de ruta)."""
+    if not raw:
+        return "unknown"
+    return _TAXONOMY_PROVIDER_MAP.get(raw, raw)
+
+
+def taxonomy_provider_for_model(model, default):
+    """coffe-c15.5: provider desde el prefijo del model id (rutas sin
+    campo provider — omp). Sin prefijo conocido → `default` (el gateway
+    del harness: opencode-zen para omp, evidencia 2026-11-30 en ak/ryan
+    archive/catitas/data/raw/subscription-subsidies/)."""
+    prefix = str(model or "").split("/", 1)[0]
+    return _TAXONOMY_MODEL_PREFIX_MAP.get(prefix, default)
+
+
+def taxonomy_plan(provider, harness):
+    """coffe-c15.5: lane de suscripción para (provider, harness), o None.
+    Un plan solo reclama su propio canal; agregador y PAYG devuelven None."""
+    return _TAXONOMY_PLAN_RULES.get((provider, harness))
+
 # coffe-dnx.1: mapeo modelo → (familia, versión) — FALLBACK (máquinas sin
 # config). Misma cadena de patrones que model_details() tenía hardcodeada
 # antes de v4.8; en config/fpa.json (bloque model_mapping) vive la fuente

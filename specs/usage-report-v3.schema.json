@@ -86,10 +86,17 @@
               "description": "familia → {tokens (in+out+cache_read+cache_write), rows}",
               "additionalProperties": {
                 "type": "object",
-                "required": ["tokens", "rows"],
+                "required": [
+                  "tokens",
+                  "rows"
+                ],
                 "properties": {
-                  "tokens": { "type": "integer" },
-                  "rows": { "type": "integer" }
+                  "tokens": {
+                    "type": "integer"
+                  },
+                  "rows": {
+                    "type": "integer"
+                  }
                 }
               }
             },
@@ -118,45 +125,115 @@
         "latency_coverage": {
           "type": "object",
           "description": "coffe-dnx.2 (CORR-005): cobertura de latencia por fuente — % de turnos con durationMs por provider, medido sobre muestra (~400 archivos/provider), nunca extrapolado ni maquillado.",
-          "required": ["measured", "method"],
+          "required": [
+            "measured",
+            "method"
+          ],
           "properties": {
             "measured": {
               "type": "object",
               "description": "provider → % de turnos con durationMs (medido)",
-              "additionalProperties": { "type": "number", "minimum": 0, "maximum": 100 }
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
             },
-            "method": { "type": "string" }
+            "method": {
+              "type": "string"
+            }
           }
         },
         "scorecard": {
           "type": "object",
           "description": "coffe-dnx.8: regla de decisión del scorecard de cohorte (model_decision_rule en config/fpa.json). rule_verdict = mantener | cambiar | datos_insuficientes; es datos_insuficientes cuando falta cost_per_accepted_task en la cohorte.",
-          "required": ["cohort_name", "models", "reference", "rule", "rule_verdict"],
+          "required": [
+            "cohort_name",
+            "models",
+            "reference",
+            "rule",
+            "rule_verdict"
+          ],
           "properties": {
-            "cohort_source": { "type": "string" },
-            "cohort_name": { "type": ["string", "null"] },
-            "models": { "type": "array", "items": { "type": "string" } },
-            "reference": { "type": ["string", "null"] },
-            "cache_factor_note": { "type": "string" },
-            "reason": { "type": ["string", "null"] },
-            "task_costs_reason": { "type": ["string", "null"] },
+            "cohort_source": {
+              "type": "string"
+            },
+            "cohort_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "models": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cache_factor_note": {
+              "type": "string"
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "task_costs_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "rule": {
               "type": "object",
               "description": "bloque model_decision_rule de config (umbrales + acciones; provisional: true por EXCL-003 mientras no esté calibrado)"
             },
             "rule_verdict": {
-              "enum": ["mantener", "cambiar", "datos_insuficientes", null]
+              "enum": [
+                "mantener",
+                "cambiar",
+                "datos_insuficientes",
+                null
+              ]
             },
-            "rule_verdict_reason": { "type": ["string", "null"] },
+            "rule_verdict_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "rule_verdict_per_model": {
-              "type": ["object", "null"],
+              "type": [
+                "object",
+                "null"
+              ],
               "description": "modelo de la cohorte → {verdict, reason, ratio_vs_reference}",
               "additionalProperties": {
                 "type": "object",
                 "properties": {
-                  "verdict": { "enum": ["mantener", "cambiar", "datos_insuficientes"] },
-                  "reason": { "type": "string" },
-                  "ratio_vs_reference": { "type": ["number", "null"] }
+                  "verdict": {
+                    "enum": [
+                      "mantener",
+                      "cambiar",
+                      "datos_insuficientes"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "ratio_vs_reference": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
                 }
               }
             }
@@ -1268,90 +1345,254 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["model", "family", "version", "window", "data", "nulls"],
+        "required": [
+          "model",
+          "family",
+          "version",
+          "window",
+          "data",
+          "nulls"
+        ],
         "properties": {
-          "model": { "type": "string", "description": "nombre del modelo en benchmark_cohort" },
-          "family": { "type": "string", "description": "familia resuelta por model_mapping (coffe-dnx.1)" },
-          "version": { "type": "string" },
-          "window": { "enum": ["todo", "ytd", "mes"] },
+          "model": {
+            "type": "string",
+            "description": "nombre del modelo en benchmark_cohort"
+          },
+          "family": {
+            "type": "string",
+            "description": "familia resuelta por model_mapping (coffe-dnx.1)"
+          },
+          "version": {
+            "type": "string"
+          },
+          "window": {
+            "enum": [
+              "todo",
+              "ytd",
+              "mes"
+            ]
+          },
           "data": {
-            "type": ["object", "null"],
+            "type": [
+              "object",
+              "null"
+            ],
             "description": "null cuando el modelo no tiene interacciones en la ventana (ver reason, FPA-008)",
-            "required": ["interactions", "cost_effective", "cost_weighted_per_1m", "cost_per_1m_total_tokens", "cache_factor", "cache_share", "tokens", "cost_per_task", "cost_per_accepted_task", "latency", "stop_reasons", "aborts_per_100_turns", "tool_errors_per_100_turns", "model_switches", "subscription_vs_api", "provenance", "nulls"],
+            "required": [
+              "interactions",
+              "cost_effective",
+              "cost_weighted_per_1m",
+              "cost_per_1m_total_tokens",
+              "cache_factor",
+              "cache_share",
+              "tokens",
+              "cost_per_task",
+              "cost_per_accepted_task",
+              "latency",
+              "stop_reasons",
+              "aborts_per_100_turns",
+              "tool_errors_per_100_turns",
+              "model_switches",
+              "subscription_vs_api",
+              "provenance",
+              "nulls"
+            ],
             "properties": {
-              "interactions": { "type": "integer", "minimum": 0 },
-              "cost_effective": { "type": "number" },
+              "interactions": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cost_effective": {
+                "type": "number"
+              },
               "cost_weighted_per_1m": {
-                "type": ["number", "null"],
+                "type": [
+                  "number",
+                  "null"
+                ],
                 "description": "cost / (input_fresh + output + cache_read × cache_factor) × 1e6 — normalizado por composición de tokens (CORR-003)"
               },
               "cost_per_1m_total_tokens": {
-                "type": ["number", "null"],
+                "type": [
+                  "number",
+                  "null"
+                ],
                 "description": "diagnóstico: cost / tokens_totales × 1e6 (naive — invierte el ranking con cache_read alto)"
               },
               "cache_factor": {
-                "type": ["number", "null"],
+                "type": [
+                  "number",
+                  "null"
+                ],
                 "description": "cache_read_rate / input_rate del pricing vigente en config; null con razón si el modelo no tiene tarifa"
               },
-              "cache_share": { "type": ["number", "null"] },
+              "cache_share": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
               "tokens": {
                 "type": "object",
                 "properties": {
-                  "in": { "type": "integer", "minimum": 0 },
-                  "out": { "type": "integer", "minimum": 0 },
-                  "cache_read": { "type": "integer", "minimum": 0 },
-                  "cache_write": { "type": "integer", "minimum": 0 }
+                  "in": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "out": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "cache_read": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "cache_write": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
                 }
               },
-              "cost_per_task": { "type": ["number", "null"], "description": "coffe-dnx.3: coste medio por tarea (agent_metrics.json)" },
-              "cost_per_accepted_task": { "type": ["number", "null"], "description": "coffe-dnx.3: coste medio por tarea aceptada (proxy: f sin bits aborted|error); null con razón si el cruce no es joinable" },
+              "cost_per_task": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "coffe-dnx.3: coste medio por tarea (agent_metrics.json)"
+              },
+              "cost_per_accepted_task": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "coffe-dnx.3: coste medio por tarea aceptada (proxy: f sin bits aborted|error); null con razón si el cruce no es joinable"
+              },
               "latency": {
-                "type": ["object", "null"],
+                "type": [
+                  "object",
+                  "null"
+                ],
                 "description": "coffe-dnx.2: p50/p90 de durationMs medidos in-corpus + cobertura (% de turnos con durationMs); null con razón si la fuente no trae telemetría",
                 "properties": {
-                  "p50_ms": { "type": "number" },
-                  "p90_ms": { "type": "number" },
-                  "coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+                  "p50_ms": {
+                    "type": "number"
+                  },
+                  "p90_ms": {
+                    "type": "number"
+                  },
+                  "coverage_pct": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
                 }
               },
               "stop_reasons": {
                 "type": "object",
                 "description": "toolUse/stop/error/aborted/length, tal cual aparece en el log",
-                "additionalProperties": { "type": "integer", "minimum": 0 }
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
               },
-              "aborts_per_100_turns": { "type": ["number", "null"] },
-              "tool_errors_per_100_turns": { "type": ["number", "null"] },
-              "model_switches": { "type": "integer", "minimum": 0, "description": "coffe-dnx.2: suma de switches de las sesiones cuyo model_chain resuelve al modelo" },
+              "aborts_per_100_turns": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "tool_errors_per_100_turns": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "model_switches": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "coffe-dnx.2: suma de switches de las sesiones cuyo model_chain resuelve al modelo"
+              },
               "subscription_vs_api": {
                 "type": "object",
                 "properties": {
-                  "subscription": { "type": "number" },
-                  "api": { "type": "number" },
-                  "provenance": { "enum": ["reported", "estimated", "assumed"] }
+                  "subscription": {
+                    "type": "number"
+                  },
+                  "api": {
+                    "type": "number"
+                  },
+                  "provenance": {
+                    "enum": [
+                      "reported",
+                      "estimated",
+                      "assumed"
+                    ]
+                  }
                 }
               },
               "provenance": {
                 "type": "object",
                 "description": "provenance por cifra: reported|estimated|assumed — obligatorio en cada figura del bloque",
-                "required": ["interactions", "cost_effective", "cost_weighted_per_1m", "cost_per_1m_total_tokens", "cache_factor", "cache_share", "tokens", "cost_per_task", "cost_per_accepted_task", "latency", "stop_reasons", "aborts_per_100_turns", "tool_errors_per_100_turns", "model_switches", "subscription_vs_api"],
-                "additionalProperties": { "enum": ["reported", "estimated", "assumed", null] }
+                "required": [
+                  "interactions",
+                  "cost_effective",
+                  "cost_weighted_per_1m",
+                  "cost_per_1m_total_tokens",
+                  "cache_factor",
+                  "cache_share",
+                  "tokens",
+                  "cost_per_task",
+                  "cost_per_accepted_task",
+                  "latency",
+                  "stop_reasons",
+                  "aborts_per_100_turns",
+                  "tool_errors_per_100_turns",
+                  "model_switches",
+                  "subscription_vs_api"
+                ],
+                "additionalProperties": {
+                  "enum": [
+                    "reported",
+                    "estimated",
+                    "assumed",
+                    null
+                  ]
+                }
               },
               "nulls": {
                 "type": "array",
                 "description": "FPA-008: cada cifra ausente con su razón",
                 "items": {
                   "type": "object",
-                  "required": ["field", "reason"],
+                  "required": [
+                    "field",
+                    "reason"
+                  ],
                   "properties": {
-                    "field": { "type": "string" },
-                    "reason": { "type": "string" }
+                    "field": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
                   }
                 }
               }
             }
           },
-          "reason": { "type": ["string", "null"], "description": "por qué data es null (ventana sin interacciones del modelo)" },
-          "nulls": { "type": "array", "items": { "type": "object" } }
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "por qué data es null (ventana sin interacciones del modelo)"
+          },
+          "nulls": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
         }
       }
     },
@@ -1462,37 +1703,74 @@
           },
           "duration_ms": {
             "description": "coffe-dnx.2: latencia de turnos {n, p50, p90} en ms. null cuando la fuente no trae durationMs (ver duration_reason) — nunca 0 fake.",
-            "type": ["object", "null"],
-            "required": ["n", "p50", "p90"],
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "n",
+              "p50",
+              "p90"
+            ],
             "properties": {
-              "n": { "type": "integer", "minimum": 1 },
-              "p50": { "type": "number" },
-              "p90": { "type": "number" }
+              "n": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "p50": {
+                "type": "number"
+              },
+              "p90": {
+                "type": "number"
+              }
             }
           },
           "duration_reason": {
             "description": "coffe-dnx.2: razón de la ausencia de duration_ms (no vacía cuando duration_ms es null).",
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "stop_reasons": {
             "description": "coffe-dnx.2: turnos por stopReason de Pi (toolUse/stop/error/aborted/length, tal cual aparece en el log).",
             "type": "object",
-            "additionalProperties": { "type": "integer", "minimum": 0 }
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
           },
           "tool_errors": {
             "description": "coffe-dnx.2: llamadas a tools desde toolResult: total, errores (isError) y p50 de durationMs.",
             "type": "object",
-            "required": ["calls", "errors", "p50_ms"],
+            "required": [
+              "calls",
+              "errors",
+              "p50_ms"
+            ],
             "properties": {
-              "calls": { "type": "integer", "minimum": 0 },
-              "errors": { "type": "integer", "minimum": 0 },
-              "p50_ms": { "type": ["number", "null"] }
+              "calls": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "errors": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "p50_ms": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
             }
           },
           "model_chain": {
             "description": "coffe-dnx.2: modelos de la sesión en orden de primera aparición (model_change + message.model).",
             "type": "array",
-            "items": { "type": "string" },
+            "items": {
+              "type": "string"
+            },
             "minItems": 1
           },
           "model_switches": {
@@ -1502,11 +1780,29 @@
           },
           "cache_share": {
             "description": "coffe-dnx.2: cache_read / tokens totales (in+out+cache_read+cache_write); null si la sesión no tiene tokens.",
-            "type": ["number", "null"]
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "cost_provenance": {
             "description": "coffe-dnx.2: reported SOLO si todos los turnos traen cost.totalFromProvider; mixed si conviven con estimados (corpus real ~1,6% reported).",
-            "enum": ["reported", "estimated", "mixed"]
+            "enum": [
+              "reported",
+              "estimated",
+              "mixed"
+            ]
+          },
+          "providers": {
+            "description": "coffe-c15.5: {provider: n} de la sesión.",
+            "type": "object"
+          },
+          "plan": {
+            "description": "coffe-c15.5: lane de suscripción de la sesión (id de config/fpa.json) o null si mixta/PAYG/agregador.",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       }
@@ -1555,6 +1851,14 @@
           "type": "object"
         },
         "models": {
+          "type": "object"
+        },
+        "providers": {
+          "description": "coffe-c15.5: interacciones por PROVIDER (quien sirvió/facturó los tokens: openrouter, z.ai, anthropic, opencode-zen, ...). Dimensión separada de tools (harness).",
+          "type": "object"
+        },
+        "plans": {
+          "description": "coffe-c15.5: interacciones por PLAN (lane de suscripción, id de config/fpa.json subscriptions). Los nulls (PAYG/agregador) no emiten.",
           "type": "object"
         }
       }

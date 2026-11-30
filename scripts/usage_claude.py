@@ -94,6 +94,8 @@ def _claude_row_from_entry(entry, ts, proj, fname):
     return {
         "source": "claude_jsonl",
         "tool": "claude-cli",
+        "provider": taxonomy_provider("anthropic"),  # coffe-c15.5
+        "plan": taxonomy_plan("anthropic", "claude-cli"),
         "model_raw": model,
         "model_family": fam,
         "model_version": ver,
@@ -223,6 +225,8 @@ def _claude_cache_only_row(ts, model, proj, cost):
     return {
         "source": "claude_cache_only",
         "tool": "claude-cli",
+        "provider": taxonomy_provider("anthropic"),  # coffe-c15.5
+        "plan": taxonomy_plan("anthropic", "claude-cli"),
         "model_raw": model,
         "model_family": fam,
         "model_version": ver,

@@ -31,6 +31,11 @@ class _AggState:
         self.month_models = defaultdict(lambda: defaultdict(lambda: {
             "interactions": 0, "cost_effective": 0.0,
             "in": 0, "out": 0, "cache_read": 0, "cache_write": 0}))
+        # coffe-c15.5: mes × provider y mes × plan (dimensión separada de tool)
+        self.month_providers = defaultdict(lambda: defaultdict(lambda: {
+            "interactions": 0, "cost_effective": 0.0, "cost_real": 0.0}))
+        self.month_plans = defaultdict(lambda: defaultdict(lambda: {
+            "interactions": 0, "cost_effective": 0.0, "cost_real": 0.0}))
         # FPA-012/021: proyecto × mes y proyecto × modelo
         # add-project-cost-token-timeline (d1): tokens por proyecto×mes para
         # la timeline de volumen y coste del dashboard (d2)
@@ -64,6 +69,29 @@ def _agg_month_tool(st, m, r, real):
     mtm = mt["models"][r["model_raw"]]
     mtm["interactions"] += 1
     mtm["cost_effective"] += r.get("cost_effective", 0) or 0
+    return st
+
+
+def _agg_month_provider(st, m, r, real):
+    """coffe-c15.5: mes × provider — quien sirvió los tokens, separado de
+    tool (harness). La fila sin provider (extractor viejo) cuenta 'unknown'."""
+    mp = st.month_providers[m][r.get("provider") or "unknown"]
+    mp["interactions"] += 1
+    mp["cost_effective"] += r.get("cost_effective", 0) or 0
+    mp["cost_real"] += real
+    return st
+
+
+def _agg_month_plan(st, m, r, real):
+    """coffe-c15.5: mes × plan — solo filas CON plan (nulls no emiten:
+    un aggregator/PAYG no es una lane de suscripción)."""
+    plan = r.get("plan")
+    if not plan:
+        return st
+    mpl = st.month_plans[m][plan]
+    mpl["interactions"] += 1
+    mpl["cost_effective"] += r.get("cost_effective", 0) or 0
+    mpl["cost_real"] += real
     return st
 
 
@@ -158,6 +186,8 @@ def _agg_row(st, r):
     proj = clean_proj_name(r.get("project", "unknown"))
     _agg_row_projects(st, (h, d, proj), r, real)
     _agg_month_model(st, m, r)
+    _agg_month_provider(st, m, r, real)  # coffe-c15.5
+    _agg_month_plan(st, m, r, real)      # coffe-c15.5
     pmo = st.project_models[proj][r["model_raw"]]
     pmo["interactions"] += 1
     pmo["cost_effective"] += r.get("cost_effective", 0) or 0

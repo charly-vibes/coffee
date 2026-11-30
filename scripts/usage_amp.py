@@ -36,6 +36,7 @@ def amp_proj_from_uri(uri):
 def _amp_row(ts, proj, session):
     return {
         "source": "amp", "tool": "amp",
+        "provider": "ampcode", "plan": None,  # coffe-c15.5 (sub amp fuera de config)
         "model_raw": "amp", "model_family": "amp", "model_version": "v1",
         "project": proj,
         "timestamp": ts.isoformat(), "hour": hour_key(ts),

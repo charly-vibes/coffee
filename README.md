@@ -76,6 +76,23 @@ los cuida `tests/test_site_nav.py`.
 
 Los JSON en `data/` son **derivados**: la fuente son los logs locales de cada herramienta (`~/.claude`, `~/.pi/agent`, `~/.amp`), que no están versionados. En una máquina sin esos logs el tracker no produce datos reales (ver guard en `main()`).
 
+### Taxonomía: fuente × proveedor × plan (coffe-c15.5)
+
+Tres dimensiones separadas en cada fila de interacción y en los agregados:
+
+| Dimensión | Campo | Valores | Pregunta que responde |
+|-----------|-------|---------|----------------------|
+| **fuente** (harness) | `source` / `tool` | `pi`, `claude-cli`, `amp`, `codex`, `omp` | ¿qué extractor produjo la fila? |
+| **proveedor** | `provider` | `openrouter`, `z.ai`, `anthropic`, `openai`, `google`, `github-copilot`, `minimax`, `qwen`, `kimi`, `mistral`, `deepseek`, `opencode-zen`, `ampcode` | ¿quién sirvió/facturó los tokens? |
+| **plan** | `plan` | ids de `config/fpa.json subscriptions` (`glm-plan`, `qwen-token-plan-individual`, `kimi-coding`, `minimax-token-plan`, `codex`, `claude-cli`, `gemini-cli`) o `null` | ¿qué lane de suscripción paga esto? |
+
+Reglas (evidencia de rutas en `ak/ryan archive/catitas/data/raw/subscription-subsidies/provider-lanes-2026-11-30.md`):
+
+- El campo `tool` es SOLO el harness — pi ya no filtra `openrouter`/`copilot`/etc. dentro de `tool`; el router va en `provider`.
+- Un agregador (openrouter, opencode-zen) o una API PAYG (anthropic directa desde pi) **nunca declara plan** (`plan: null`) — un plan solo reclama su propio canal (coffe-fj6i).
+- omp no registra provider: el proveedor se deriva del prefijo del model id (`z-ai/` → `z.ai`), y los model ids pelados (`glm-5.3-flash`) van al gateway del harness (`opencode-zen` — evidencia 2026-11-30). omp no declara plan todavía: decidirlo exige la dimensión route de coffe-fj6i.
+- Emisión: buckets (`hourly`/`daily`/`monthly`/`projects`) llevan `providers` + `plans`; `monthly` además `providers`/`plans` con coste; `session_spend` lleva `providers` (dict) y `plan` (único, `null` si mezcla plan+PAYG).
+
 ## Uso / Reproducibilidad
 
 Requisitos: Python ≥ 3.9 — solo stdlib, sin dependencias que instalar.
@@ -219,7 +236,7 @@ Cifras headline (guard `--check-docs`; bloque generado por `viz-agent.py
 --update-docs`):
 
 <!-- AGENT-DOCS:BEGIN -->
-- Prompts por día activo: 41,0
+- Prompts por día activo: 40,8
 - Duración de tarea P90: 2,5 min
 - Horas de agente por día activo: 0,81
 - Repos creados en el período: 95

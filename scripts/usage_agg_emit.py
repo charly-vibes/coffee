@@ -41,6 +41,18 @@ def _agg_month_dicts_emit(monthly_dicts, st, opts, charges):
     # --- Emisiones F2 (coffe-lat.3) en monthly_dicts ---
     for m_key, mo in monthly_dicts.items():
         mo["tools"] = _agg_month_tools_emit(st.month_tools.get(m_key, {}))
+        # coffe-c15.5: dimensión provider (quien sirvió los tokens) y plan
+        # (lane de suscripción) — misma forma que tools, sin nesting de models
+        mo["providers"] = {
+            p: {"interactions": ps["interactions"],
+                "cost_effective": round(ps["cost_effective"], 8),
+                "cost_real": round(ps["cost_real"], 8)}
+            for p, ps in sorted(st.month_providers.get(m_key, {}).items())}
+        mo["plans"] = {
+            pl: {"interactions": ps["interactions"],
+                 "cost_effective": round(ps["cost_effective"], 8),
+                 "cost_real": round(ps["cost_real"], 8)}
+            for pl, ps in sorted(st.month_plans.get(m_key, {}).items())}
         # FPA-011: breakdown por modelo con coste
         mo["models"] = {m: {
             "interactions": mm_st["interactions"],

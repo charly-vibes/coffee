@@ -133,6 +133,14 @@ def _spend_row(key, rows):
         "end": max(r["timestamp"] for r in rows),
         "crosses_midnight": len({r["hour"][:10] for r in rows}) > 1,
         "source": tool,
+        # coffe-c15.5: provider(s) de la sesión y plan único (None si mixto o
+        # PAYG — un agregador nunca declara plan)
+        "providers": dict(Counter(
+            r.get("provider") or "unknown" for r in rows).most_common()),
+        # coffe-c15.5: plan solo si TODAS las filas comparten la misma lane
+        # (una sesión con plan+PAYG mezclados no declara lane — fj6i)
+        "plan": (list({r.get("plan") for r in rows})[0]
+                 if len({r.get("plan") for r in rows}) == 1 else None),
         "model": ({r["model_raw"] for r in rows}.pop()
                   if len({r["model_raw"] for r in rows}) == 1 else "mixed"),
         "n_interactions": len(rows),

@@ -172,6 +172,9 @@ def _omp_call_row(ts, call, proj, fname):
     return {
         "source": "omp",
         "tool": "omp",
+        "provider": taxonomy_provider_for_model(model, "opencode-zen"),  # coffe-c15.5
+        "plan": taxonomy_plan(
+            taxonomy_provider_for_model(model, "opencode-zen"), "omp"),
         "model_raw": model,
         "model_family": fam,
         "model_version": ver,

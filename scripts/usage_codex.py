@@ -98,6 +98,8 @@ def _codex_turn_row(ts, u, ctx):
     cost = estimate_cost(fam, ver, fresh, out, cached, 0, when=ts.date())
     return {
         "source": "codex", "tool": "codex",
+        "provider": taxonomy_provider("openai"),  # coffe-c15.5
+        "plan": taxonomy_plan("openai", "codex"),
         "model_raw": model,
         "model_family": fam, "model_version": ver,
         "project": proj,

@@ -30,6 +30,8 @@ class Bucket:
         self.cost_effective = 0.0
         self.cost_real = 0.0
         self.tools = Counter()
+        self.providers = Counter()  # coffe-c15.5: quien sirvió los tokens
+        self.plans = Counter()      # coffe-c15.5: lane de suscripción (sin nulls)
         self.models = Counter()
         self.first_seen = None
         self.last_seen = None
@@ -44,6 +46,10 @@ class Bucket:
         self.cost_effective += r.get("cost_effective", 0) or 0
         self.cost_real += real_cost
         self.tools[r["tool"]] += 1
+        # coffe-c15.5: provider/plan viajan en la fila desde los extractores
+        self.providers[r.get("provider") or "unknown"] += 1
+        if r.get("plan"):
+            self.plans[r["plan"]] += 1
         self.models[r["model_raw"]] += 1
 
     def to_dict(self, detail=False):
@@ -56,6 +62,8 @@ class Bucket:
             "cost_effective": round(self.cost_effective, 2),
             "cost_real": round(self.cost_real, 2),
             "tools": dict(self.tools.most_common()),
+            "providers": dict(self.providers.most_common()),  # coffe-c15.5
+            "plans": dict(self.plans.most_common()),          # coffe-c15.5
             "models": dict(self.models.most_common()),
         }
         if detail:
