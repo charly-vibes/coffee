@@ -248,9 +248,12 @@ def _note_lines(payload):
     if un:
         lines += ["", f"Sin atribuir (proyecto sin repo local): {un['n_sessions']} sesiones, "
                       f"${un['cost']:.2f}."]
-    ex = payload["excluded"]["mixed"]
-    if ex["n_sessions"]:
-        lines += [f"Excluido `mixed` (sesiones con varios modelos): {ex['n_sessions']} "
+    excluded = payload.get("excluded", {})
+    for model in sorted(EXCLUDED_MODELS):
+        ex = excluded.get(model)
+        if not ex or not ex["n_sessions"]:
+            continue
+        lines += [f"Excluido `{model}` (sesiones con varios modelos): {ex['n_sessions']} "
                   f"sesiones, ${ex['cost']:.2f}."]
     if payload["stale_beads_repos"]:
         lines += ["", "Repos con export de beads no fiable (excluidos): "

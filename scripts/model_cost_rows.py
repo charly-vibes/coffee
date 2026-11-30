@@ -98,16 +98,16 @@ def build_rows(sessions, units, projects, subscriptions):
     rows = _collect_rows(sessions, units, projects, subscriptions)
     return [_finalize_row(row) for row in rows.values()]
 
-def _excluded_mixed(sessions):
+def _excluded_model(sessions, model):
     acc = {"n_sessions": 0, "cost": 0.0}
     for s in sessions:
-        if s["model"] in EXCLUDED_MODELS:
+        if s["model"] == model:
             acc["n_sessions"] += 1
             acc["cost"] += float(s.get("cost_real") or 0.0)
     return acc
 
 def aggregate_report(sessions, rows, meta):
-    excluded = _excluded_mixed(sessions)
+    excluded = {m: _excluded_model(sessions, m) for m in sorted(EXCLUDED_MODELS)}
     unattributed = [r for r in rows if r["model"] == "unattributed"]
     payload = dict(meta)
     payload.update({

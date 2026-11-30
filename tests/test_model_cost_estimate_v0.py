@@ -248,5 +248,38 @@ class BuildRowsTest(unittest.TestCase):
         self.assertAlmostEqual(row["p50_unit_cost_strict"], 1.0)   # solo s2
 
 
+def _meta(n_sessions=0):
+    """Meta mínima que render_markdown() espera del pipeline."""
+    return {"unit": "bead", "window": {"since": None, "until": None,
+                                       "timezone": -3},
+            "sessions": n_sessions, "cost_real_total": 0.0,
+            "coverage": {"projects_resolved": 1, "projects_total": 1,
+                         "spend_resolved_pct": None},
+            "events": {"total": 0, "credited": 0, "distinct_units": 0},
+            "stale_beads_repos": []}
+
+
+class AggregateReportTest(unittest.TestCase):
+    """coffe-e6a: el payload declara `excluded` por modelo y render no crashea."""
+
+    def test_excluded_emite_clave_por_modelo(self):
+        sessions = [_sess("mixed", 10.0, "s1"), _sess("m1", 2.0, "s2")]
+        rows = mc.build_rows(sessions, units={}, projects={"p": "/tmp/p"},
+                             subscriptions=SUBS)
+        payload = mc.aggregate_report(sessions, rows, _meta())
+        self.assertEqual(payload["excluded"]["mixed"]["n_sessions"], 1)
+        self.assertAlmostEqual(payload["excluded"]["mixed"]["cost"], 10.0)
+
+    def test_render_markdown_con_y_sin_mixed_no_crashea(self):
+        for sessions, cuenta in (([_sess("mixed", 10.0, "s1")], True),
+                                 ([_sess("m1", 2.0, "s1")], False)):
+            with self.subTest(mixed_presente=cuenta):
+                rows = mc.build_rows(sessions, units={},
+                                     projects={"p": "/tmp/p"}, subscriptions=SUBS)
+                payload = mc.aggregate_report(sessions, rows, _meta())
+                md = mc.render_markdown(payload)
+                self.assertEqual("Excluido `mixed`" in md, cuenta)
+
+
 if __name__ == "__main__":
     unittest.main()
