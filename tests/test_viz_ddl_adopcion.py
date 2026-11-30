@@ -86,6 +86,93 @@ class VistaAdopcionDosisTest(unittest.TestCase):
         self.assertIn('data-provenance="reported"', self.html)
 
 
+class ScatterLegibleTest(unittest.TestCase):
+    """coffe-tmm.4 (CLAR-001): cada scatter tiene 2 ejes identificados,
+    ticks numéricos, unidades del outcome, dosis 0–1 explícita, y cada
+    punto se inspecciona por teclado y toque (repo, dosis, outcome)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.svg = viz_ddl._scatter_svg(
+            [{"repo": "wai", "dose": 1.0, "outcome": 3.0},
+             {"repo": "turu", "dose": 0.6, "outcome": 2.0},
+             {"repo": "bd", "dose": 0.0, "outcome": 1.0}],
+            y_label="hallazgos AH por 100 inter")
+
+    def test_dos_ejes_identificados(self):
+        self.assertEqual(2, self.svg.count('class="ddl-axis"'))
+
+    def test_ticks_numericos_de_dosis_0_1(self):
+        # dosis 0–1 explícita en los ticks del eje x
+        self.assertIn(">0</text>", self.svg)
+        self.assertIn(">0.5</text>", self.svg)
+        self.assertIn(">1</text>", self.svg)
+
+    def test_ticks_de_outcome_con_valor(self):
+        self.assertIn(">1.00</text>", self.svg)
+        self.assertIn(">2.00</text>", self.svg)
+        self.assertIn(">3.00</text>", self.svg)
+
+    def test_eje_y_con_unidad(self):
+        self.assertIn("hallazgos AH por 100 inter", self.svg)
+        self.assertIn("dosis (0–1)", self.svg)
+
+    def test_punto_inspectable_teclado_y_toque(self):
+        # tabindex + aria-label con repo, dosis y outcome; title para toque
+        self.assertEqual(3, self.svg.count('tabindex="0"'))
+        self.assertIn(
+            'aria-label="wai: dosis 1 · outcome 3.00 hallazgos AH por 100 inter"',
+            self.svg)
+        self.assertIn("<title>wai: dosis 1 · outcome 3.00", self.svg)
+
+
+class ScatterLegibleBordesTest(unittest.TestCase):
+    """coffe-tmm.4: outcomes constantes y sin puntos no rompen la lectura."""
+
+    def test_outcome_constante_los_puntos_quedan_en_el_eje(self):
+        svg = viz_ddl._scatter_svg(
+            [{"repo": "a", "dose": 0.2, "outcome": 2.0},
+             {"repo": "b", "dose": 0.8, "outcome": 2.0}],
+            y_label="u")
+        self.assertIn(">2.00</text>", svg)
+        self.assertNotIn("nan", svg.lower())
+
+    def test_outcome_constante_marca_la_limitacion(self):
+        svg = viz_ddl._scatter_svg(
+            [{"repo": "a", "dose": 0.2, "outcome": 2.0},
+             {"repo": "b", "dose": 0.8, "outcome": 2.0}],
+            y_label="u")
+        self.assertIn("outcome constante", svg)
+
+    def test_puntos_vacios_placeholder(self):
+        self.assertIn("sin puntos graficables", viz_ddl._scatter_svg([]))
+
+
+class DosisLenguajeLlanoTest(unittest.TestCase):
+    """coffe-tmm.4: n, asociación y limitación causal en lenguaje llano;
+    sin significancia inventada."""
+
+    REPORT = {
+        "metadata": {"managed_tools": ["x"] * 13, "fleet_definition": "f",
+                     "seed_bootstrap": 42},
+        "repos": [], "monthly": [],
+        "analysis": {"its": [], "did": [],
+                     "dose_response": [
+                         {"metric": "ah_check_findings",
+                          "spearman_rho": 0.7, "n": 4,
+                          "points": [{"repo": "wai", "dose": 1.0,
+                                      "outcome": 3.0}]}]},
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = viz_ddl.build_html(cls.REPORT)
+
+    def test_limitacion_causal_en_llano(self):
+        self.assertIn("correlación", self.html.lower())
+        self.assertIn("no prueba causalidad", self.html.lower())
+
+
 class VistaDosisScatterVacioTest(unittest.TestCase):
     """coffe-q9z: regen real — rho presente pero points vacío (outcome null)
     debe degradar a placeholder, no crash en min() del scatter."""

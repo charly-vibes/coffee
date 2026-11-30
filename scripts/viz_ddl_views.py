@@ -47,31 +47,85 @@ def view_adopcion(report):
             f'<th>dosis</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
 
 
-def _scatter_svg(points):
+def _scatter_svg(points, y_label="outcome"):
     """Scatter dosis × outcome en SVG inline, sin librerías. Ejes fijos:
-    dosis 0–1, outcome auto-escala al rango de los puntos."""
-    W, H, PAD = 320, 180, 24
+    dosis 0–1 con ticks, outcome auto-escala al rango de los puntos.
+
+    coffe-tmm.4 (CLAR-001): cada scatter lleva 2 ejes identificados con
+    ticks numéricos y la unidad del outcome; cada punto es inspeccionable
+    por teclado (tabindex + aria-label) y toque (<title>) con repo, dosis
+    y outcome. Outcome constante → los puntos se alinean en la banda media
+    y el eje lo declara (limitación, no eje inventado)."""
+    W, H, PAD = 320, 190, 34
     outcomes = [p["outcome"] for p in points]
     if not outcomes:  # rho sin puntos: placeholder, nunca crash (regen real)
         return ('<p class="placeholder">Scatter sin puntos graficables'
                 "(outcome/dose null)</p>")
     lo, hi = min(outcomes), max(outcomes)
-    span = (hi - lo) or 1.0
-    circles = []
+    constante = lo == hi
+    span = hi - lo
+    X0, Y0, X1, Y1 = PAD, PAD, W - PAD, H - PAD
+    dots = []
     for p in points:
-        x = PAD + p["dose"] * (W - 2 * PAD)
-        y = H - PAD - (p["outcome"] - lo) / span * (H - 2 * PAD)
-        circles.append(f'<circle class="scatter-pt" cx="{x:.1f}" '
-                       f'cy="{y:.1f}" r="4" '
-                       f'title="{esc(p["repo"])}"/>')
+        x = X0 + p["dose"] * (X1 - X0)
+        y = (H - PAD - (p["outcome"] - lo) / span * (Y1 - Y0)) if span \
+            else (Y0 + Y1) / 2
+        label = (f'{p["repo"]}: dosis {p["dose"]:g} · '
+                 f'outcome {p["outcome"]:.2f} {y_label}')
+        dots.append(f'<circle class="scatter-pt" cx="{x:.1f}" '
+                    f'cy="{y:.1f}" r="4" tabindex="0" role="img" '
+                    f'aria-label="{esc(label)}">'
+                    f'<title>{esc(label)}</title></circle>')
+    # ejes (coffe-tmm.4: 2 ejes identificados, nunca puntos sueltos)
+    axes = (f'<line class="ddl-axis" x1="{X0}" y1="{Y0}" x2="{X0}" y2="{Y1}"/>'
+            f'<line class="ddl-axis" x1="{X0}" y1="{Y1}" x2="{X1}" y2="{Y1}"/>')
+    # ticks de dosis: 0 / 0.5 / 1 (dosis 0–1 explícita)
+    ticks = []
+    for f in (0.0, 0.5, 1.0):
+        x = X0 + f * (X1 - X0)
+        ticks.append(f'<text class="ddl-tick" x="{x:.1f}" y="{Y1 + 12}" '
+                     f'text-anchor="middle">{f:g}</text>')
+    ticks.append(f'<text class="ddl-unit" x="{(X0 + X1) / 2:.1f}" '
+                 f'y="{Y1 + 26}" text-anchor="middle">dosis (0–1)</text>')
+    # ticks del outcome: rango leíble (constante → el valor único, centrado)
+    if constante:
+        ym = (Y0 + Y1) / 2
+        ticks.append(f'<text class="ddl-tick" x="{X0 - 4}" y="{ym + 3:.1f}" '
+                     f'text-anchor="end">{lo:.2f}</text>')
+    else:
+        for v in (lo, (lo + hi) / 2, hi):
+            y = Y1 - (v - lo) / span * (Y1 - Y0)
+            ticks.append(f'<text class="ddl-tick" x="{X0 - 4}" y="{y + 3:.1f}" '
+                         f'text-anchor="end">{v:.2f}</text>')
+    ylab = esc(y_label)
+    ticks.append(f'<text class="ddl-unit" x="{X0}" y="12">{ylab}'
+                 + (" (outcome constante)" if constante else "")
+                 + "</text>")
     return (f'<svg class="ddl-chart" width="{W}" height="{H}" '
             f'role="img" aria-label="scatter dosis-respuesta">'
-            f'{"".join(circles)}</svg>')
+            f'{axes}{"".join(ticks)}{"".join(dots)}</svg>')
+
+
+# coffe-tmm.4: unidad del outcome por métrica, en lenguaje llano; lo que no
+# está acá usa el nombre de la métrica (nunca un eje sin unidad).
+_DDL_OUTCOME_UNITS = {
+    "ah_check_findings": "hallazgos AH por 100 inter",
+    "ci_fail_rate": "fracción de runs con CI fallida",
+    "revert_ratio": "fracción de commits revertidos",
+    "fix_ratio": "fracción de tareas arregladas",
+    "test_commit_ratio": "fracción de commits con tests",
+    "errors_api_per_100": "errores de API por 100 inter",
+    "recovery_p50_interactions": "interacciones hasta recuperar (p50)",
+    "session_commit_latency_p50_h": "horas de sesión hasta commit (p50)",
+}
 
 
 def _dose_block(e):
     """Un bloque de dosis-respuesta: placeholder si n<3 o sin rho (regla dura
-    anti-anécdota), scatter + rho visibles si se grafica."""
+    anti-anécdota), scatter + rho visibles si se grafica.
+
+    coffe-tmm.4: n, asociación y limitación causal en lenguaje llano; no se
+    inventa significancia (el ρ se muestra sin p-valor)."""
     label = esc(e.get("metric", "?"))
     rho = e.get("spearman_rho")
     if rho is None or (e.get("n") or 0) < 3:
@@ -81,9 +135,18 @@ def _dose_block(e):
     points = [p for p in (e.get("points") or [])
               if p.get("dose") is not None
               and p.get("outcome") is not None]
+    y_label = _DDL_OUTCOME_UNITS.get(e.get("metric"), e.get("metric", "outcome"))
+    if rho > 0:
+        lectura = ("a mayor dosis, mayor outcome (correlación; no prueba "
+                   "causalidad)")
+    elif rho < 0:
+        lectura = ("a mayor dosis, menor outcome (correlación; no prueba "
+                   "causalidad)")
+    else:
+        lectura = "sin asociación monótona detectada con este n"
     return (f'<div class="scatter-block"><h3>{label}</h3>'
-            f"{fig(f'ρ = {rho:.2f} · n = {e["n"]}', 'reported')}"
-            f"{_scatter_svg(points)}</div>")
+            f"{fig(f'ρ = {rho:.2f} · n = {e["n"]} — {lectura}', 'reported')}"
+            f"{_scatter_svg(points, y_label=y_label)}</div>")
 
 
 def view_dosis_respuesta(report):
