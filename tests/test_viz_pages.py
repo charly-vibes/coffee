@@ -44,10 +44,11 @@ class TestVizPages(unittest.TestCase):
         if not cls.chrome:
             raise unittest.SkipTest("chromium de playwright no encontrado")
 
-    VIEWS = ("summary", "cost", "breakdown", "habits", "outlook", "data")
+    VIEWS = ("summary", "cost", "breakdown", "models", "gasto", "habits",
+             "outlook", "energy", "data")
 
     def _fpa_view_state(self, pg):
-        """Mapa vista -> visible para las 6 secciones .fpa-view."""
+        """Mapa vista -> visible para las 9 secciones .fpa-view."""
         return {v: pg.is_visible(f"#{v}") for v in self.VIEWS}
 
     def _open_page(self, browser, page_path, wait_ms=500):
