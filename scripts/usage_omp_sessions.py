@@ -104,7 +104,8 @@ def extract_omp_sessions(sessions_dir=None):
             continue
         for f in sorted(sd.glob("*.jsonl")):
             _omp_session_file(f, sessions, by_file)
-        for f in sorted(sd.glob("*/*.jsonl")):  # coffe-c15.1: subagentes
+        # coffe-0158: subagentes a cualquier profundidad (rglob)
+        for f in sorted(sd.rglob("*/*.jsonl")):
             _omp_session_file(f, sessions, by_file, subagent=True)
     # un padre con subagentes también es has_agent
     for s in sessions:

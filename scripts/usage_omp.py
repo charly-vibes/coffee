@@ -213,7 +213,10 @@ def _omp_session_rows(sd, ctx):
     por segundo es coincidencia, no doble facturación)."""
     skipped, kinds, excluded_rows, rows = ctx
     seen = set()
-    for f in sorted(sd.glob("*.jsonl")) + sorted(sd.glob("*/*.jsonl")):
+    # coffe-0158: rglob — subagentes anidados a CUALQUIER profundidad
+    # (<sess>/<Subagente>.jsonl y <sess>/<Subdir>/<file>.jsonl), no solo un
+    # nivel (el corpus real tiene 112 archivos a profundidad 3).
+    for f in sorted(sd.rglob("*.jsonl")):
         try:
             meta, calls = _omp_scan(f)
         except OSError as e:

@@ -216,6 +216,36 @@ class TestExtractOmp(OmpTestBase):
             self.assertTrue(
                 any(r["session_file"] == "Planner.jsonl" for r in rows))
 
+    def test_subagentes_profundidad_3_entran_exactamente_una_vez(self):
+        # coffe-0158: <sess>/<Subdir>/<file>.jsonl también es subagente;
+        # rglob en vez de dos globs de un nivel.
+        with tempfile.TemporaryDirectory() as td:
+            write_session(Path(td), BASE_LINES)
+            write_subagent(Path(td), [
+                subagent_session_line(),
+                assistant_msg_line("2026-11-11T15:30:00.000Z", (5000, 200)),
+            ], name="Planner.jsonl")
+            # profundidad 3: <sess>/<Subdir>/<file>.jsonl
+            d3 = (Path(td) / "-para-areas-dev-gh-charly-coffee"
+                  / "2026-11-11T15-27-59-682Z_01a1cb39" / "Core")
+            d3.mkdir(parents=True, exist_ok=True)
+            (d3 / "Deep.jsonl").write_text("\n".join(
+                json.dumps(l) for l in [
+                    subagent_session_line(),
+                    assistant_msg_line("2026-11-11T15:31:00.000Z", (3000, 100)),
+                ]) + "\n")
+            rows, excluded = ut.extract_omp(sessions_dir=Path(td))
+            self.assertEqual(len(excluded), 0)
+            # 2 assistant + 1 model_usage (padre) + 1 (Planner) + 1 (Deep)
+            self.assertEqual(len(rows), 5)
+            self.assertTrue(
+                any(r["session_file"] == "Deep.jsonl" for r in rows))
+            sessions = ut.extract_omp_sessions(sessions_dir=Path(td))
+            self.assertEqual(3, len(sessions))
+            deep = next(s for s in sessions
+                        if s["session_file"] == "Deep.jsonl")
+            self.assertTrue(deep["has_agent"])
+
     def test_nested_subagent_sessions_counted_and_flagged(self):
         with tempfile.TemporaryDirectory() as td:
             write_session(Path(td), BASE_LINES)
