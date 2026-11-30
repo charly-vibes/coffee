@@ -137,16 +137,18 @@ class TestForecast(_ForecastBase):
         self.assertEqual("assumed", self.model["budget"]["provenance"])
 
     def test_planes_del_config(self):
-        """FPA-071: planes futuros desde las suscripciones del config.
-
-        coffe-wo1: el primary es la tool con la suscripción que termina más
-        tarde — con el trial de codex (fin 2026-11-06) es codex, no claude."""
+        """FPA-071 + FPA-082: planes futuros desde las suscripciones del
+        config. Al cierre del fixture nada está activo (claude cancelado,
+        trial de codex vencido 2026-11-06, glm-plan empieza 2026-11-30)
+        → primary por última suscripción vigente = glm-plan (fin
+        2026-12-30; coffe-9ev) y default = 'Sin suscripción' (FPA-082)."""
         fc = self.model["forecast"]
         keys = {p["key"] for p in fc["plans"]}
         self.assertIn(fc["default_plan"], keys)
         labels = " ".join(p["label"] for p in fc["plans"])
-        self.assertIn("ChatGPT Plus", labels)
-        self.assertTrue(any("trial" in p["label"].lower() for p in fc["plans"]))
+        self.assertIn("GLM Coding Plan Pro", labels)
+        self.assertIn("Sin suscripción", labels)
+        self.assertTrue(any(p["key"].endswith(":none") for p in fc["plans"]))
         for p in fc["plans"]:
             self.assertIsInstance(p["fee"], (int, float))
 

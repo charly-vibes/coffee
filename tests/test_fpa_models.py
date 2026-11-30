@@ -63,11 +63,29 @@ class TestModelsView(unittest.TestCase):
 
     def test_latencia_con_cobertura_cuando_baja(self):
         """coffe-dnx.6: latency.coverage_pct < 50 ⇒ cobertura junto a la
-        cifra; >= 50 no la necesita."""
-        html = self._rows()
-        self.assertIn("cobertura 11.8%", html)   # glm-5.3-flash, todo
-        self.assertIn("cobertura 1.05%", html)   # deepseek-v4-flash, todo
+        cifra; >= 50 no la necesita; sin latencia ⇒ n/a con razón.
+
+        Entradas sintéticas: el reporte real se regenera cada noche y los
+        valores de cobertura no son estables (drift del dataset, coffe-xvt)
+        — el contrato se prueba con latencias fijas, no con cifras del día."""
+        report = json.loads(json.dumps(REPORT))
+        report["model_scorecard"] = [
+            {"model": "glm-5.3-flash", "family": "glm",
+             "version": "5.3-flash", "window": "todo", "nulls": [],
+             "data": {"latency": {"p50_ms": 3000, "p90_ms": 8000,
+                                  "coverage_pct": 11.8}}},
+            {"model": "deepseek-v4-flash", "family": "deepseek",
+             "version": "v4-flash", "window": "todo", "nulls": [],
+             "data": {"latency": {"p50_ms": 2000, "p90_ms": 7000,
+                                  "coverage_pct": 1.05}}},
+            {"model": "qwen3.8-max", "family": "qwen", "version": "3.8-max",
+             "window": "todo", "nulls": [], "data": {"latency": None}},
+        ]
+        html = viz.models_html(report, CONFIG)
+        self.assertIn("cobertura 11.8%", html)
+        self.assertIn("cobertura 1.05%", html)
         self.assertNotIn("cobertura 100%", html)  # >=50 no necesita cobertura
+        self.assertIn("latencia sin datos en la ventana", html)
 
     def test_csv_mantiene_provenance_por_fila(self):
         """coffe-dnx.6: el export CSV toma el DOM de la tabla; cada fila
