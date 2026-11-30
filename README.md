@@ -152,13 +152,13 @@ El deploy es vía **GitHub Actions** (no hay branch `gh-pages`): `.github/workfl
 ## Estado de los datos
 
 <!-- CHECK-DOCS:BEGIN -->
-- Interacciones: 324,297
-- Proyectos: 123
-- Costo efectivo: $3,950.30
-- Costo real: $2,002.18
+- Interacciones: 376,227
+- Proyectos: 124
+- Costo efectivo: $2,476.09
+- Costo real: $1,518.40
 - Cash real (ledger): $1,516.72
-- Sesiones: 3,246
-- Periodo: 2025-12-23 → 2026-11-28
+- Sesiones: 4,357
+- Periodo: 2025-12-23 → 2026-11-30
 <!-- CHECK-DOCS:END -->
 
 Nota: `Costo real` es la suma mensual del tracker (fees implícitos del
@@ -237,10 +237,10 @@ Cifras headline (guard `--check-docs`; bloque generado por `viz-agent.py
 --update-docs`):
 
 <!-- AGENT-DOCS:BEGIN -->
-- Prompts por día activo: 40,8
-- Duración de tarea P90: 2,5 min
-- Horas de agente por día activo: 0,81
-- Repos creados en el período: 95
+- Prompts por día activo: 41,2
+- Duración de tarea P90: 2,6 min
+- Horas de agente por día activo: 0,83
+- Repos creados en el período: 96
 - Repos mantenidos: 80
 - Ventanas de período: 86
 - Tope de gap (min): 30
@@ -419,10 +419,10 @@ Con los datos actuales podemos generar:
 5. [ ] Interpretar el Gantt: los gaps sin actividad (vacaciones?) y los bloques densos de julio-agosto (¿migración masiva? ¿agentes paralelos?)
 
 <!-- CTX-DOCS:BEGIN -->
-- Sesiones con contexto: 2635
+- Sesiones con contexto: 2644
 - Excluidas (patológicas): 34
 - Stubs: 0
-- Pico p50 (tok): 72172
+- Pico p50 (tok): 72474
 - Ratio validación: 1.28
 - Factor chars/token: 4
 <!-- CTX-DOCS:END -->

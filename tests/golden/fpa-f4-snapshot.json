@@ -189,6 +189,20 @@
         "tool": "gemini-cli",
         "utilization": null,
         "utilization_reason": "sin datos horarios de coste para el periodo"
+      },
+      {
+        "break_even": 80,
+        "eff_cost": null,
+        "end": "2026-12-30",
+        "headroom": null,
+        "label": "GLM Coding Plan Pro $80/mes (12k credits/5h, 60k/week)",
+        "monthly_fee": 80,
+        "price": 77.51,
+        "provenance": "assumed",
+        "start": "2026-11-30",
+        "tool": "glm-plan",
+        "utilization": null,
+        "utilization_reason": "sin datos horarios de coste para el periodo"
       }
     ],
     "provenance": "assumed",

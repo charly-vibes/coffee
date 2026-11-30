@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-11-29T06:34:04+00:00",
+    "generated_at": "2026-11-30T22:07:49+00:00",
     "seed_bootstrap": 42,
     "managed_tools": [
       "wai",
@@ -28,7 +28,7 @@
         "testaruda": {
           "git": true,
           "gh": true,
-          "sessions": 80
+          "sessions": 81
         },
         "turu": {
           "git": true,
@@ -43,7 +43,7 @@
         "ah": {
           "git": true,
           "gh": true,
-          "sessions": 68
+          "sessions": 69
         },
         "pretender": {
           "git": true,
@@ -110,7 +110,7 @@
         "specodelic": "cached",
         "funkalization": "cached",
         "wild": "cached",
-        "dulce-de-leche": "reported",
+        "dulce-de-leche": "cached",
         "coffee": "cached"
       },
       "terapia": {
@@ -145,7 +145,7 @@
       },
       "sessions_bias": "sessions cuenta s\u00f3lo sesiones pi (las otras fuentes no exponen cwd por sesi\u00f3n; coffe-i31)"
     },
-    "clamped_negative_latencies": 213
+    "clamped_negative_latencies": 222
   },
   "repos": [
     {
@@ -174,28 +174,41 @@
           "tools_first_use": "reported"
         }
       },
-      "dose": 0.6923076923076923,
+      "dose": 1.0,
       "dose_detail": {
         "present": [
-          "ah",
-          "bd",
-          "dont",
-          "openspec",
-          "pretender",
-          "specodelic",
+          "wai",
           "testaruda",
           "turu",
-          "wai"
-        ],
-        "healthy": [],
-        "missing": [
+          "dont",
+          "ah",
+          "pretender",
           "vampiro",
           "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
           "funkalization",
           "wild"
-        ]
+        ],
+        "healthy": [
+          "wai",
+          "testaruda",
+          "turu",
+          "dont",
+          "ah",
+          "pretender",
+          "vampiro",
+          "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
+          "funkalization",
+          "wild"
+        ],
+        "missing": []
       },
-      "dose_provenance": "derived"
+      "dose_provenance": "reported"
     },
     {
       "repo": "testaruda",
@@ -272,28 +285,41 @@
           "tools_first_use": "reported"
         }
       },
-      "dose": 0.5384615384615384,
+      "dose": 1.0,
       "dose_detail": {
         "present": [
-          "ah",
-          "bd",
-          "incitaciones",
-          "openspec",
-          "pretender",
-          "turu",
-          "wai"
-        ],
-        "healthy": [],
-        "missing": [
+          "wai",
           "testaruda",
+          "turu",
           "dont",
+          "ah",
+          "pretender",
           "vampiro",
+          "incitaciones",
+          "bd",
+          "openspec",
           "specodelic",
           "funkalization",
           "wild"
-        ]
+        ],
+        "healthy": [
+          "wai",
+          "testaruda",
+          "turu",
+          "dont",
+          "ah",
+          "pretender",
+          "vampiro",
+          "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
+          "funkalization",
+          "wild"
+        ],
+        "missing": []
       },
-      "dose_provenance": "derived"
+      "dose_provenance": "reported"
     },
     {
       "repo": "dont",
@@ -321,28 +347,41 @@
           "tools_first_use": "reported"
         }
       },
-      "dose": 0.6923076923076923,
+      "dose": 1.0,
       "dose_detail": {
         "present": [
-          "ah",
-          "bd",
-          "dont",
-          "openspec",
-          "pretender",
+          "wai",
           "testaruda",
           "turu",
+          "dont",
+          "ah",
+          "pretender",
           "vampiro",
-          "wai"
-        ],
-        "healthy": [],
-        "missing": [
           "incitaciones",
+          "bd",
+          "openspec",
           "specodelic",
           "funkalization",
           "wild"
-        ]
+        ],
+        "healthy": [
+          "wai",
+          "testaruda",
+          "turu",
+          "dont",
+          "ah",
+          "pretender",
+          "vampiro",
+          "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
+          "funkalization",
+          "wild"
+        ],
+        "missing": []
       },
-      "dose_provenance": "derived"
+      "dose_provenance": "reported"
     },
     {
       "repo": "ah",
@@ -363,35 +402,48 @@
           "openspec": "2026-05-12T21:56:06.061Z",
           "specodelic": "2026-09-29T19:23:04.615Z",
           "funkalization": null,
-          "wild": null
+          "wild": "2026-11-30T21:55:17.108Z"
         },
         "provenance": {
           "first_ddl_commit": "reported",
           "tools_first_use": "reported"
         }
       },
-      "dose": 0.6923076923076923,
+      "dose": 1.0,
       "dose_detail": {
         "present": [
-          "ah",
-          "bd",
-          "dont",
-          "openspec",
-          "pretender",
-          "specodelic",
+          "wai",
           "testaruda",
           "turu",
-          "wai"
-        ],
-        "healthy": [],
-        "missing": [
+          "dont",
+          "ah",
+          "pretender",
           "vampiro",
           "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
           "funkalization",
           "wild"
-        ]
+        ],
+        "healthy": [
+          "wai",
+          "testaruda",
+          "turu",
+          "dont",
+          "ah",
+          "pretender",
+          "vampiro",
+          "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
+          "funkalization",
+          "wild"
+        ],
+        "missing": []
       },
-      "dose_provenance": "derived"
+      "dose_provenance": "reported"
     },
     {
       "repo": "pretender",
@@ -419,28 +471,41 @@
           "tools_first_use": "reported"
         }
       },
-      "dose": 0.6923076923076923,
+      "dose": 1.0,
       "dose_detail": {
         "present": [
-          "ah",
-          "bd",
-          "dont",
-          "openspec",
-          "pretender",
-          "specodelic",
+          "wai",
           "testaruda",
           "turu",
-          "wai"
-        ],
-        "healthy": [],
-        "missing": [
+          "dont",
+          "ah",
+          "pretender",
           "vampiro",
           "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
           "funkalization",
           "wild"
-        ]
+        ],
+        "healthy": [
+          "wai",
+          "testaruda",
+          "turu",
+          "dont",
+          "ah",
+          "pretender",
+          "vampiro",
+          "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
+          "funkalization",
+          "wild"
+        ],
+        "missing": []
       },
-      "dose_provenance": "derived"
+      "dose_provenance": "reported"
     },
     {
       "repo": "vampiro",
@@ -468,28 +533,41 @@
           "tools_first_use": "reported"
         }
       },
-      "dose": 0.6923076923076923,
+      "dose": 1.0,
       "dose_detail": {
         "present": [
-          "ah",
-          "bd",
-          "dont",
-          "openspec",
-          "pretender",
+          "wai",
           "testaruda",
           "turu",
+          "dont",
+          "ah",
+          "pretender",
           "vampiro",
-          "wai"
-        ],
-        "healthy": [],
-        "missing": [
           "incitaciones",
+          "bd",
+          "openspec",
           "specodelic",
           "funkalization",
           "wild"
-        ]
+        ],
+        "healthy": [
+          "wai",
+          "testaruda",
+          "turu",
+          "dont",
+          "ah",
+          "pretender",
+          "vampiro",
+          "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
+          "funkalization",
+          "wild"
+        ],
+        "missing": []
       },
-      "dose_provenance": "derived"
+      "dose_provenance": "reported"
     },
     {
       "repo": "incitaciones",
@@ -517,28 +595,41 @@
           "tools_first_use": "reported"
         }
       },
-      "dose": 0.46153846153846156,
+      "dose": 1.0,
       "dose_detail": {
         "present": [
-          "ah",
-          "bd",
-          "pretender",
-          "specodelic",
-          "turu",
-          "wai"
-        ],
-        "healthy": [],
-        "missing": [
+          "wai",
           "testaruda",
+          "turu",
           "dont",
+          "ah",
+          "pretender",
           "vampiro",
           "incitaciones",
+          "bd",
           "openspec",
+          "specodelic",
           "funkalization",
           "wild"
-        ]
+        ],
+        "healthy": [
+          "wai",
+          "testaruda",
+          "turu",
+          "dont",
+          "ah",
+          "pretender",
+          "vampiro",
+          "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
+          "funkalization",
+          "wild"
+        ],
+        "missing": []
       },
-      "dose_provenance": "derived"
+      "dose_provenance": "reported"
     },
     {
       "repo": "bd",
@@ -662,28 +753,41 @@
           "tools_first_use": "reported"
         }
       },
-      "dose": 0.7692307692307693,
+      "dose": 1.0,
       "dose_detail": {
         "present": [
-          "ah",
-          "bd",
-          "dont",
-          "openspec",
-          "pretender",
-          "specodelic",
+          "wai",
           "testaruda",
           "turu",
+          "dont",
+          "ah",
+          "pretender",
           "vampiro",
-          "wai"
-        ],
-        "healthy": [],
-        "missing": [
           "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
           "funkalization",
           "wild"
-        ]
+        ],
+        "healthy": [
+          "wai",
+          "testaruda",
+          "turu",
+          "dont",
+          "ah",
+          "pretender",
+          "vampiro",
+          "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
+          "funkalization",
+          "wild"
+        ],
+        "missing": []
       },
-      "dose_provenance": "derived"
+      "dose_provenance": "reported"
     },
     {
       "repo": "funkalization",
@@ -809,28 +913,41 @@
           "tools_first_use": "reported"
         }
       },
-      "dose": 0.9230769230769231,
+      "dose": 1.0,
       "dose_detail": {
         "present": [
-          "ah",
-          "bd",
-          "dont",
-          "incitaciones",
-          "openspec",
-          "pretender",
-          "specodelic",
+          "wai",
           "testaruda",
           "turu",
+          "dont",
+          "ah",
+          "pretender",
           "vampiro",
-          "wai",
+          "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
+          "funkalization",
           "wild"
         ],
-        "healthy": [],
-        "missing": [
-          "funkalization"
-        ]
+        "healthy": [
+          "wai",
+          "testaruda",
+          "turu",
+          "dont",
+          "ah",
+          "pretender",
+          "vampiro",
+          "incitaciones",
+          "bd",
+          "openspec",
+          "specodelic",
+          "funkalization",
+          "wild"
+        ],
+        "missing": []
       },
-      "dose_provenance": "derived"
+      "dose_provenance": "reported"
     },
     {
       "repo": "coffee",
@@ -893,7 +1010,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 46,
-      "session_commit_latency_p50_h": 3168.725644166667,
+      "session_commit_latency_p50_h": 3169.5500886111113,
       "ci_fail_rate": null,
       "runs_total": null,
       "runs_failed": null,
@@ -935,7 +1052,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.007042253521126761,
       "recovery_n": 142,
-      "session_commit_latency_p50_h": 1489.5762594444445,
+      "session_commit_latency_p50_h": 1490.2998705555556,
       "ci_fail_rate": 0.08247422680412371,
       "runs_total": 97,
       "runs_failed": 8,
@@ -977,7 +1094,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 38,
-      "session_commit_latency_p50_h": 1370.9014944444443,
+      "session_commit_latency_p50_h": 1392.1159388888889,
       "ci_fail_rate": 0.041666666666666664,
       "runs_total": 48,
       "runs_failed": 2,
@@ -1019,7 +1136,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 96,
-      "session_commit_latency_p50_h": 214.87276888888888,
+      "session_commit_latency_p50_h": 215.46374111111112,
       "ci_fail_rate": 0.09482758620689655,
       "runs_total": 116,
       "runs_failed": 11,
@@ -1061,7 +1178,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0,
       "recovery_n": 155,
-      "session_commit_latency_p50_h": 771.4445566666667,
+      "session_commit_latency_p50_h": 783.3130288888889,
       "ci_fail_rate": 0.3620689655172414,
       "runs_total": 174,
       "runs_failed": 63,
@@ -1096,21 +1213,21 @@
     {
       "repo": "ah",
       "month": "2026-11",
-      "sessions": 1,
+      "sessions": 2,
       "interactions": null,
       "errors_api_per_100": null,
       "errors_terapia_per_100": null,
-      "recovery_p50_interactions": 2.0,
+      "recovery_p50_interactions": 2,
       "recovery_censored_rate": 0.0,
-      "recovery_n": 12,
-      "session_commit_latency_p50_h": 39.92027222222222,
+      "recovery_n": 17,
+      "session_commit_latency_p50_h": 0.0,
       "ci_fail_rate": 0.2702702702702703,
       "runs_total": 37,
       "runs_failed": 10,
       "revert_ratio": 0.0,
-      "fix_ratio": 1.3333333333333333,
-      "test_commit_ratio": 0.25,
-      "dose": 0.6923076923076923,
+      "fix_ratio": 1.25,
+      "test_commit_ratio": 0.28888888888888886,
+      "dose": 0.7692307692307693,
       "src": {
         "sessions": "reported",
         "interactions": "missing",
@@ -1145,7 +1262,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0034482758620689655,
       "recovery_n": 290,
-      "session_commit_latency_p50_h": 580.6789016666667,
+      "session_commit_latency_p50_h": 594.333623888889,
       "ci_fail_rate": 0.050505050505050504,
       "runs_total": 99,
       "runs_failed": 5,
@@ -1187,7 +1304,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.010309278350515464,
       "recovery_n": 97,
-      "session_commit_latency_p50_h": 741.5704,
+      "session_commit_latency_p50_h": 749.0065111111111,
       "ci_fail_rate": 0.025,
       "runs_total": 40,
       "runs_failed": 1,
@@ -1223,19 +1340,19 @@
       "repo": "coffee",
       "month": "2026-11",
       "sessions": 4,
-      "interactions": 1394,
+      "interactions": 4496,
       "errors_api_per_100": null,
       "errors_terapia_per_100": null,
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 14,
-      "session_commit_latency_p50_h": 15.742136111111112,
+      "session_commit_latency_p50_h": 20.785747222222223,
       "ci_fail_rate": 0.13636363636363635,
       "runs_total": 22,
       "runs_failed": 3,
       "revert_ratio": 0.0,
       "fix_ratio": null,
-      "test_commit_ratio": 0.234375,
+      "test_commit_ratio": 0.23333333333333334,
       "dose": 0.46153846153846156,
       "src": {
         "sessions": "reported",
@@ -1523,7 +1640,7 @@
       "recovery_p50_interactions": 2,
       "recovery_censored_rate": 0.0,
       "recovery_n": 31,
-      "session_commit_latency_p50_h": 1790.4502711111109,
+      "session_commit_latency_p50_h": 1790.7356877777777,
       "ci_fail_rate": 0.9411764705882353,
       "runs_total": 17,
       "runs_failed": 16,
@@ -1543,9 +1660,9 @@
         "revert_ratio": "reported",
         "fix_ratio": "reported",
         "test_commit_ratio": "reported",
-        "ci_fail_rate": "reported",
-        "runs_total": "reported",
-        "runs_failed": "reported",
+        "ci_fail_rate": "cached",
+        "runs_total": "cached",
+        "runs_failed": "cached",
         "dose": "derived"
       },
       "reasons": {
@@ -1565,7 +1682,7 @@
       "recovery_p50_interactions": 2,
       "recovery_censored_rate": 0.0,
       "recovery_n": 47,
-      "session_commit_latency_p50_h": 1673.0134458333334,
+      "session_commit_latency_p50_h": 1673.0545569444446,
       "ci_fail_rate": 0.9333333333333333,
       "runs_total": 15,
       "runs_failed": 14,
@@ -1585,9 +1702,9 @@
         "revert_ratio": "reported",
         "fix_ratio": "reported",
         "test_commit_ratio": "reported",
-        "ci_fail_rate": "reported",
-        "runs_total": "reported",
-        "runs_failed": "reported",
+        "ci_fail_rate": "cached",
+        "runs_total": "cached",
+        "runs_failed": "cached",
         "dose": "derived"
       },
       "reasons": {
@@ -1607,7 +1724,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 70,
-      "session_commit_latency_p50_h": 380.7764277777777,
+      "session_commit_latency_p50_h": 402.0967055555555,
       "ci_fail_rate": 0.31386861313868614,
       "runs_total": 137,
       "runs_failed": 43,
@@ -1627,9 +1744,9 @@
         "revert_ratio": "reported",
         "fix_ratio": "reported",
         "test_commit_ratio": "reported",
-        "ci_fail_rate": "reported",
-        "runs_total": "reported",
-        "runs_failed": "reported",
+        "ci_fail_rate": "cached",
+        "runs_total": "cached",
+        "runs_failed": "cached",
         "dose": "derived"
       },
       "reasons": {
@@ -1649,7 +1766,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.008928571428571428,
       "recovery_n": 112,
-      "session_commit_latency_p50_h": 832.6944033333333,
+      "session_commit_latency_p50_h": 832.7616255555555,
       "ci_fail_rate": 0.21212121212121213,
       "runs_total": 297,
       "runs_failed": 63,
@@ -1669,9 +1786,9 @@
         "revert_ratio": "reported",
         "fix_ratio": "reported",
         "test_commit_ratio": "reported",
-        "ci_fail_rate": "reported",
-        "runs_total": "reported",
-        "runs_failed": "reported",
+        "ci_fail_rate": "cached",
+        "runs_total": "cached",
+        "runs_failed": "cached",
         "dose": "derived"
       },
       "reasons": {
@@ -1685,19 +1802,19 @@
       "repo": "dulce-de-leche",
       "month": "2026-11",
       "sessions": 8,
-      "interactions": 2643,
+      "interactions": 3408,
       "errors_api_per_100": null,
       "errors_terapia_per_100": null,
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0,
       "recovery_n": 29,
-      "session_commit_latency_p50_h": 43.04007611111111,
+      "session_commit_latency_p50_h": 43.931742777777785,
       "ci_fail_rate": 0.1889763779527559,
       "runs_total": 127,
       "runs_failed": 24,
       "revert_ratio": 0.0,
       "fix_ratio": 4.5,
-      "test_commit_ratio": 0.1962025316455696,
+      "test_commit_ratio": 0.19760479041916168,
       "dose": 0.9230769230769231,
       "src": {
         "sessions": "reported",
@@ -1711,9 +1828,9 @@
         "revert_ratio": "reported",
         "fix_ratio": "reported",
         "test_commit_ratio": "reported",
-        "ci_fail_rate": "reported",
-        "runs_total": "reported",
-        "runs_failed": "reported",
+        "ci_fail_rate": "cached",
+        "runs_total": "cached",
+        "runs_failed": "cached",
         "dose": "derived"
       },
       "reasons": {
@@ -1733,7 +1850,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0,
       "recovery_n": 11,
-      "session_commit_latency_p50_h": 932.4217166666667,
+      "session_commit_latency_p50_h": 932.4292166666667,
       "ci_fail_rate": 0.07692307692307693,
       "runs_total": 13,
       "runs_failed": 1,
@@ -1769,7 +1886,7 @@
       "repo": "funkalization",
       "month": "2026-11",
       "sessions": null,
-      "interactions": 445,
+      "interactions": 1759,
       "errors_api_per_100": null,
       "errors_terapia_per_100": null,
       "ci_fail_rate": 0.0,
@@ -2405,7 +2522,7 @@
       "repo": "pretender",
       "month": "2026-11",
       "sessions": 9,
-      "interactions": 3737,
+      "interactions": 9049,
       "errors_api_per_100": null,
       "errors_terapia_per_100": null,
       "recovery_p50_interactions": 1,
@@ -2453,7 +2570,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0,
       "recovery_n": 281,
-      "session_commit_latency_p50_h": 216.52231,
+      "session_commit_latency_p50_h": 220.70119888888888,
       "ci_fail_rate": 0.43414634146341463,
       "runs_total": 205,
       "runs_failed": 89,
@@ -2495,7 +2612,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0,
       "recovery_n": 739,
-      "session_commit_latency_p50_h": 479.4613786111111,
+      "session_commit_latency_p50_h": 483.5351286111111,
       "ci_fail_rate": 0.2702702702702703,
       "runs_total": 592,
       "runs_failed": 160,
@@ -2531,19 +2648,19 @@
       "repo": "specodelic",
       "month": "2026-11",
       "sessions": 56,
-      "interactions": 11355,
+      "interactions": 17758,
       "errors_api_per_100": null,
       "errors_terapia_per_100": null,
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 174,
-      "session_commit_latency_p50_h": 50.118854444444445,
+      "session_commit_latency_p50_h": 117.68246555555555,
       "ci_fail_rate": 0.44583333333333336,
       "runs_total": 240,
       "runs_failed": 107,
       "revert_ratio": 0.0,
-      "fix_ratio": 8.5,
-      "test_commit_ratio": 0.3146067415730337,
+      "fix_ratio": 7.666666666666667,
+      "test_commit_ratio": 0.31186440677966104,
       "dose": 0.7692307692307693,
       "src": {
         "sessions": "reported",
@@ -2579,7 +2696,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.005994005994005994,
       "recovery_n": 1001,
-      "session_commit_latency_p50_h": 1657.5535919444444,
+      "session_commit_latency_p50_h": 1781.106369722222,
       "ci_fail_rate": 0.2947103274559194,
       "runs_total": 397,
       "runs_failed": 117,
@@ -2621,7 +2738,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0,
       "recovery_n": 37,
-      "session_commit_latency_p50_h": 1115.5042802777778,
+      "session_commit_latency_p50_h": 1119.7390025,
       "ci_fail_rate": 0.3333333333333333,
       "runs_total": 21,
       "runs_failed": 7,
@@ -2663,7 +2780,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 88,
-      "session_commit_latency_p50_h": 338.11585444444444,
+      "session_commit_latency_p50_h": 339.0933544444444,
       "ci_fail_rate": 0.037037037037037035,
       "runs_total": 189,
       "runs_failed": 7,
@@ -2705,7 +2822,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 84,
-      "session_commit_latency_p50_h": 763.6718791666667,
+      "session_commit_latency_p50_h": 890.2296569444445,
       "ci_fail_rate": 0.20754716981132076,
       "runs_total": 159,
       "runs_failed": 33,
@@ -2740,20 +2857,20 @@
     {
       "repo": "testaruda",
       "month": "2026-11",
-      "sessions": 1,
-      "interactions": 1574,
+      "sessions": 2,
+      "interactions": 2054,
       "errors_api_per_100": null,
       "errors_terapia_per_100": null,
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
-      "recovery_n": 8,
-      "session_commit_latency_p50_h": 498.33961166666666,
+      "recovery_n": 12,
+      "session_commit_latency_p50_h": 0.0,
       "ci_fail_rate": 0.0,
       "runs_total": 10,
       "runs_failed": 0,
       "revert_ratio": 0.0,
-      "fix_ratio": 8.0,
-      "test_commit_ratio": 0.3191489361702128,
+      "fix_ratio": 5.0,
+      "test_commit_ratio": 0.3389830508474576,
       "dose": 0.6153846153846154,
       "src": {
         "sessions": "reported",
@@ -3554,7 +3671,7 @@
       "repo": "wild",
       "month": "2026-11",
       "sessions": 15,
-      "interactions": 2468,
+      "interactions": 3081,
       "errors_api_per_100": null,
       "errors_terapia_per_100": null,
       "recovery_p50_interactions": 1.0,
@@ -4189,8 +4306,8 @@
         "adoption_frontier": "2026-09",
         "n_treatment": 7,
         "n_control": 1,
-        "delta_treatment": -1543.3169809126982,
-        "delta_control": -853.1531543518519,
+        "delta_treatment": -1544.670978664021,
+        "delta_control": -1040.6483489814814,
         "did": null,
         "reason": "n_insuficiente"
       },
@@ -4219,8 +4336,8 @@
         "adoption_frontier": "2026-09",
         "n_treatment": 7,
         "n_control": 1,
-        "delta_treatment": -0.9484126984126985,
-        "delta_control": -2.996212121212122,
+        "delta_treatment": -0.9523809523809526,
+        "delta_control": -3.996212121212122,
         "did": null,
         "reason": "n_insuficiente"
       },
@@ -4229,8 +4346,8 @@
         "adoption_frontier": "2026-09",
         "n_treatment": 7,
         "n_control": 1,
-        "delta_treatment": -0.13283437939768344,
-        "delta_control": -0.016111193770768195,
+        "delta_treatment": -0.13091575331851768,
+        "delta_control": -0.009499822211686604,
         "did": null,
         "reason": "n_insuficiente"
       }
@@ -4245,12 +4362,12 @@
       },
       {
         "metric": "recovery_p50_interactions",
-        "spearman_rho": 0.15698031349678518,
+        "spearman_rho": 0.46047207054574435,
         "n": 13,
         "points": [
           {
             "repo": "wai",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 1.1428571428571428
           },
           {
@@ -4260,37 +4377,37 @@
           },
           {
             "repo": "turu",
-            "dose": 0.5384615384615384,
+            "dose": 1.0,
             "outcome": 1.0
           },
           {
             "repo": "dont",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 1.3333333333333333
           },
           {
             "repo": "ah",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 1.1666666666666667
           },
           {
             "repo": "pretender",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 1.1666666666666667
           },
           {
             "repo": "vampiro",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.8
           },
           {
             "repo": "incitaciones",
-            "dose": 0.46153846153846156,
+            "dose": 1.0,
             "outcome": 1.3571428571428572
           },
           {
             "repo": "specodelic",
-            "dose": 0.7692307692307693,
+            "dose": 1.0,
             "outcome": 1.0
           },
           {
@@ -4305,7 +4422,7 @@
           },
           {
             "repo": "dulce-de-leche",
-            "dose": 0.9230769230769231,
+            "dose": 1.0,
             "outcome": 1.4
           },
           {
@@ -4317,58 +4434,58 @@
       },
       {
         "metric": "session_commit_latency_p50_h",
-        "spearman_rho": -0.08231331959005295,
+        "spearman_rho": 0.4606453998645885,
         "n": 13,
         "points": [
           {
             "repo": "wai",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 1619.5027299603173
           },
           {
             "repo": "testaruda",
             "dose": 0.6153846153846154,
-            "outcome": 874.6370435000001
+            "outcome": 826.0336767222221
           },
           {
             "repo": "turu",
-            "dose": 0.5384615384615384,
+            "dose": 1.0,
             "outcome": 383.9288693518518
           },
           {
             "repo": "dont",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 1273.3860422222222
           },
           {
             "repo": "ah",
-            "dose": 0.6923076923076923,
-            "outcome": 1175.906832638889
+            "dose": 1.0,
+            "outcome": 1175.1237780092592
           },
           {
             "repo": "pretender",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 1882.5737800925926
           },
           {
             "repo": "vampiro",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 977.3381187777779
           },
           {
             "repo": "incitaciones",
-            "dose": 0.46153846153846156,
+            "dose": 1.0,
             "outcome": 1501.2585980555555
           },
           {
             "repo": "specodelic",
-            "dose": 0.7692307692307693,
-            "outcome": 248.70084768518518
+            "dose": 1.0,
+            "outcome": 273.9729310185185
           },
           {
             "repo": "funkalization",
             "dose": 0.6153846153846154,
-            "outcome": 932.4217166666667
+            "outcome": 932.4292166666667
           },
           {
             "repo": "wild",
@@ -4377,24 +4494,24 @@
           },
           {
             "repo": "dulce-de-leche",
-            "dose": 0.9230769230769231,
-            "outcome": 943.9949248333332
+            "dose": 1.0,
+            "outcome": 948.5160637222222
           },
           {
             "repo": "coffee",
             "dose": 0.46153846153846156,
-            "outcome": 445.9971459259259
+            "outcome": 454.70862740740745
           }
         ]
       },
       {
         "metric": "ci_fail_rate",
-        "spearman_rho": 0.8657090508609017,
+        "spearman_rho": 0.3530493940568014,
         "n": 13,
         "points": [
           {
             "repo": "wai",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.3102799933923832
           },
           {
@@ -4404,37 +4521,37 @@
           },
           {
             "repo": "turu",
-            "dose": 0.5384615384615384,
+            "dose": 1.0,
             "outcome": 0.25928833071690216
           },
           {
             "repo": "dont",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.32789585447765707
           },
           {
             "repo": "ah",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.1702615430930397
           },
           {
             "repo": "pretender",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.27155583327564076
           },
           {
             "repo": "vampiro",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.4635737039975809
           },
           {
             "repo": "incitaciones",
-            "dose": 0.46153846153846156,
+            "dose": 1.0,
             "outcome": 0.02259911141490089
           },
           {
             "repo": "specodelic",
-            "dose": 0.7692307692307693,
+            "dose": 1.0,
             "outcome": 0.38341664835567274
           },
           {
@@ -4449,7 +4566,7 @@
           },
           {
             "repo": "dulce-de-leche",
-            "dose": 0.9230769230769231,
+            "dose": 1.0,
             "outcome": 0.5178952014268445
           },
           {
@@ -4461,12 +4578,12 @@
       },
       {
         "metric": "revert_ratio",
-        "spearman_rho": 0.07971111084767837,
+        "spearman_rho": 0.18885257457751053,
         "n": 13,
         "points": [
           {
             "repo": "wai",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.0005
           },
           {
@@ -4476,37 +4593,37 @@
           },
           {
             "repo": "turu",
-            "dose": 0.5384615384615384,
+            "dose": 1.0,
             "outcome": 0.0
           },
           {
             "repo": "dont",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.0
           },
           {
             "repo": "ah",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.0
           },
           {
             "repo": "pretender",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.0
           },
           {
             "repo": "vampiro",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.0
           },
           {
             "repo": "incitaciones",
-            "dose": 0.46153846153846156,
+            "dose": 1.0,
             "outcome": 0.0
           },
           {
             "repo": "specodelic",
-            "dose": 0.7692307692307693,
+            "dose": 1.0,
             "outcome": 0.0
           },
           {
@@ -4521,7 +4638,7 @@
           },
           {
             "repo": "dulce-de-leche",
-            "dose": 0.9230769230769231,
+            "dose": 1.0,
             "outcome": 0.0
           },
           {
@@ -4533,53 +4650,53 @@
       },
       {
         "metric": "fix_ratio",
-        "spearman_rho": 0.363224984298742,
+        "spearman_rho": -0.5798118817183882,
         "n": 11,
         "points": [
           {
             "repo": "wai",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 7.1875
           },
           {
             "repo": "testaruda",
             "dose": 0.6153846153846154,
-            "outcome": 9.156818181818181
+            "outcome": 8.556818181818182
           },
           {
             "repo": "turu",
-            "dose": 0.5384615384615384,
+            "dose": 1.0,
             "outcome": 1.2666666666666666
           },
           {
             "repo": "dont",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 6.5
           },
           {
             "repo": "ah",
-            "dose": 0.6923076923076923,
-            "outcome": 4.941666666666666
+            "dose": 1.0,
+            "outcome": 4.925
           },
           {
             "repo": "pretender",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 4.953333333333333
           },
           {
             "repo": "vampiro",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 9.166666666666668
           },
           {
             "repo": "incitaciones",
-            "dose": 0.46153846153846156,
+            "dose": 1.0,
             "outcome": 2.308333333333333
           },
           {
             "repo": "specodelic",
-            "dose": 0.7692307692307693,
-            "outcome": 4.857142857142857
+            "dose": 1.0,
+            "outcome": 4.57936507936508
           },
           {
             "repo": "wild",
@@ -4588,60 +4705,60 @@
           },
           {
             "repo": "dulce-de-leche",
-            "dose": 0.9230769230769231,
+            "dose": 1.0,
             "outcome": 5.55
           }
         ]
       },
       {
         "metric": "test_commit_ratio",
-        "spearman_rho": 0.2810006427384566,
+        "spearman_rho": -0.10759600580778711,
         "n": 13,
         "points": [
           {
             "repo": "wai",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.22196109483682167
           },
           {
             "repo": "testaruda",
             "dose": 0.6153846153846154,
-            "outcome": 0.2794941228983782
+            "outcome": 0.2834609458338272
           },
           {
             "repo": "turu",
-            "dose": 0.5384615384615384,
+            "dose": 1.0,
             "outcome": 0.27187527275901197
           },
           {
             "repo": "dont",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.3374049854211447
           },
           {
             "repo": "ah",
-            "dose": 0.6923076923076923,
-            "outcome": 0.24918229504359257
+            "dose": 1.0,
+            "outcome": 0.25566377652507405
           },
           {
             "repo": "pretender",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.34491900361909084
           },
           {
             "repo": "vampiro",
-            "dose": 0.6923076923076923,
+            "dose": 1.0,
             "outcome": 0.1912214765100671
           },
           {
             "repo": "incitaciones",
-            "dose": 0.46153846153846156,
+            "dose": 1.0,
             "outcome": 0.08166614996783267
           },
           {
             "repo": "specodelic",
-            "dose": 0.7692307692307693,
-            "outcome": 0.31288286208587596
+            "dose": 1.0,
+            "outcome": 0.3119687504880851
           },
           {
             "repo": "funkalization",
@@ -4655,13 +4772,13 @@
           },
           {
             "repo": "dulce-de-leche",
-            "dose": 0.9230769230769231,
-            "outcome": 0.27635595143763864
+            "dose": 1.0,
+            "outcome": 0.27663640319235705
           },
           {
             "repo": "coffee",
             "dose": 0.46153846153846156,
-            "outcome": 0.3180793378995434
+            "outcome": 0.3177321156773211
           }
         ]
       }

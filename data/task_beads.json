@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-11-29T06:31:48.961055+00:00",
+    "generated_at": "2026-11-30T22:05:41.401174+00:00",
     "repo_roots": [
       "~/para/areas/dev/gh"
     ],
@@ -9,7 +9,7 @@
       "git": 0.8,
       "temporal": 0.5
     },
-    "n_beads": 8414,
+    "n_beads": 8576,
     "resolution": "explicit (id en el prompt de la tarea) > git (rama o commit del repo menciona el id, tarea dentro de la ventana del bead) > temporal (inicio de la tarea dentro de [started_at, closed_at] del bead, closed_at null = abierto, mismo repo).",
     "temporal_window": "[started_at, closed_at] del bead; techo de confianza 0.5 y ventana declarada en cada fila temporal",
     "formula": "S(b) = sesiones atribuidas a b con method ∈ {explicit, git}; cost_per_bead(b) = Σ c(s) con c(s) = session_spend[s].cost_effective; las filas temporal NO suman coste (solo n_temporal). Sesión en k beads: c(s)/k con split: true. cost_per_bead_p50 = p50 sobre beads con |S(b)| >= 1; n_beads_sin_coste = beads con S(b) = ∅.",
@@ -18061,49 +18061,104 @@
       "session": 1143,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4243,
       "session": 1143,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4243,
+      "session": 1143,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4246,
       "session": 1143,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4246,
+      "session": 1143,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4248,
       "session": 1145,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4248,
+      "session": 1145,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4249,
       "session": 1145,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4249,
+      "session": 1145,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4253,
       "session": 1145,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4253,
+      "session": 1145,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4254,
       "session": 1145,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4254,
+      "session": 1145,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4259,
@@ -18117,35 +18172,80 @@
       "session": 1148,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4260,
+      "session": 1148,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4261,
       "session": 1148,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4261,
+      "session": 1148,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4262,
       "session": 1148,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4262,
+      "session": 1148,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4263,
       "session": 1148,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4263,
+      "session": 1148,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4264,
       "session": 1148,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4264,
+      "session": 1148,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4266,
@@ -18159,35 +18259,80 @@
       "session": 1148,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4267,
+      "session": 1148,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4272,
       "session": 1148,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4272,
+      "session": 1148,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4275,
       "session": 1148,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4275,
+      "session": 1148,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4277,
       "session": 1155,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4277,
+      "session": 1155,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4278,
       "session": 1155,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4278,
+      "session": 1155,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4279,
@@ -18201,7 +18346,16 @@
       "session": 1155,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4281,
+      "session": 1155,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4282,
@@ -18252,7 +18406,16 @@
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4289,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4290,
@@ -18266,21 +18429,48 @@
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4292,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4293,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4293,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4294,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4294,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4295,
@@ -18294,14 +18484,32 @@
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4296,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4297,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4297,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4298,
@@ -18315,49 +18523,112 @@
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4299,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4300,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4300,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4301,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4301,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4302,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4302,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4303,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4303,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4304,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4304,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4305,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4305,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4306,
@@ -18371,35 +18642,80 @@
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4307,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4308,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4308,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4309,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4309,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4310,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4310,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4311,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4311,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4312,
@@ -18442,7 +18758,16 @@
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4317,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4318,
@@ -18460,28 +18785,64 @@
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4319,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4320,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4320,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4321,
       "session": 1161,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4321,
+      "session": 1161,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4325,
       "session": 1168,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4325,
+      "session": 1168,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4326,
@@ -18495,12 +18856,29 @@
       "session": 1168,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4329,
+      "session": 1168,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4331,
       "session": 1172,
       "bead": "finanzas-1yy",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4331,
+      "session": 1172,
+      "bead": "finanzas-mm6",
       "method": "git",
       "confidence": 0.8,
       "split": true
@@ -18517,6 +18895,14 @@
       "task": 4333,
       "session": 1172,
       "bead": "finanzas-1yy",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4333,
+      "session": 1172,
+      "bead": "finanzas-mm6",
       "method": "git",
       "confidence": 0.8,
       "split": true
@@ -18913,21 +19299,48 @@
       "session": 1210,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4382,
+      "session": 1210,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4383,
       "session": 1210,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4383,
+      "session": 1210,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4384,
       "session": 1211,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4384,
+      "session": 1211,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4385,
@@ -18962,21 +19375,48 @@
       "session": 1211,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4393,
+      "session": 1211,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4394,
       "session": 1211,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4394,
+      "session": 1211,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4395,
       "session": 1219,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4395,
+      "session": 1219,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4396,
@@ -19055,7 +19495,16 @@
       "session": 1224,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4406,
+      "session": 1224,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4410,
@@ -20464,7 +20913,16 @@
       "session": 1344,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4597,
+      "session": 1344,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4598,
@@ -20533,7 +20991,16 @@
       "session": 1344,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4606,
+      "session": 1344,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4607,
@@ -20596,7 +21063,16 @@
       "session": 1344,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4609,
+      "session": 1344,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4610,
@@ -20619,7 +21095,16 @@
       "session": 1354,
       "bead": "finanzas-1yy",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4612,
+      "session": 1354,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4613,
@@ -20662,12 +21147,9 @@
       "task": 4620,
       "session": 1354,
       "bead": "finanzas-mm6",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-10-06T23:12:57+00:00",
-        "closed_at": null
-      }
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4625,
@@ -20689,30 +21171,32 @@
       "task": 4629,
       "session": 1364,
       "bead": "finanzas-mm6",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-10-06T23:12:57+00:00",
-        "closed_at": null
-      }
+      "method": "git",
+      "confidence": 0.8
+    },
+    {
+      "task": 4631,
+      "session": 1366,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4631,
       "session": 1366,
       "bead": "finanzas-90q.6",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4637,
       "session": 1366,
       "bead": "finanzas-mm6",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-10-06T23:12:57+00:00",
-        "closed_at": null
-      }
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4642,
@@ -20807,12 +21291,8 @@
       "task": 4695,
       "session": 1402,
       "bead": "finanzas-mm6",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-10-06T23:12:57+00:00",
-        "closed_at": null
-      }
+      "method": "git",
+      "confidence": 0.8
     },
     {
       "task": 4696,
@@ -20889,12 +21369,8 @@
       "task": 4710,
       "session": 1402,
       "bead": "finanzas-mm6",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-10-06T23:12:57+00:00",
-        "closed_at": null
-      }
+      "method": "git",
+      "confidence": 0.8
     },
     {
       "task": 4714,
@@ -20942,23 +21418,15 @@
       "task": 4724,
       "session": 1402,
       "bead": "finanzas-mm6",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-10-06T23:12:57+00:00",
-        "closed_at": null
-      }
+      "method": "git",
+      "confidence": 0.8
     },
     {
       "task": 4726,
       "session": 1402,
       "bead": "finanzas-mm6",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-10-06T23:12:57+00:00",
-        "closed_at": null
-      }
+      "method": "git",
+      "confidence": 0.8
     },
     {
       "task": 4727,
@@ -20971,34 +21439,22 @@
       "task": 4728,
       "session": 1402,
       "bead": "finanzas-mm6",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-10-06T23:12:57+00:00",
-        "closed_at": null
-      }
+      "method": "git",
+      "confidence": 0.8
     },
     {
       "task": 4729,
       "session": 1402,
       "bead": "finanzas-mm6",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-10-06T23:12:57+00:00",
-        "closed_at": null
-      }
+      "method": "git",
+      "confidence": 0.8
     },
     {
       "task": 4731,
       "session": 1418,
       "bead": "finanzas-mm6",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-10-06T23:12:57+00:00",
-        "closed_at": null
-      }
+      "method": "git",
+      "confidence": 0.8
     },
     {
       "task": 4732,
@@ -21042,23 +21498,15 @@
       "task": 4736,
       "session": 1423,
       "bead": "finanzas-mm6",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-10-06T23:12:57+00:00",
-        "closed_at": null
-      }
+      "method": "git",
+      "confidence": 0.8
     },
     {
       "task": 4741,
       "session": 1427,
       "bead": "finanzas-mm6",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-10-06T23:12:57+00:00",
-        "closed_at": null
-      }
+      "method": "git",
+      "confidence": 0.8
     },
     {
       "task": 4742,
@@ -21070,16 +21518,34 @@
     {
       "task": 4743,
       "session": 1429,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4743,
+      "session": 1429,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4745,
+      "session": 1429,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4745,
       "session": 1429,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4746,
@@ -21160,23 +21626,50 @@
     {
       "task": 4757,
       "session": 1429,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4757,
+      "session": 1429,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4761,
+      "session": 1429,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4761,
       "session": 1429,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4763,
+      "session": 1443,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4763,
       "session": 1443,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4765,
@@ -21213,9 +21706,18 @@
     {
       "task": 4769,
       "session": 1443,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4769,
+      "session": 1443,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4770,
@@ -21275,6 +21777,14 @@
     {
       "task": 4771,
       "session": 1446,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4771,
+      "session": 1446,
       "bead": "finanzas-9jz",
       "method": "git",
       "confidence": 0.8,
@@ -21291,6 +21801,14 @@
       "task": 4774,
       "session": 1446,
       "bead": "finanzas-xwg",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4774,
+      "session": 1446,
+      "bead": "finanzas-mm6",
       "method": "git",
       "confidence": 0.8,
       "split": true
@@ -21380,6 +21898,14 @@
     {
       "task": 4785,
       "session": 1453,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4785,
+      "session": 1453,
       "bead": "finanzas-9jz",
       "method": "git",
       "confidence": 0.8,
@@ -21431,6 +21957,14 @@
     {
       "task": 4809,
       "session": 1453,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4809,
+      "session": 1453,
       "bead": "finanzas-9jz",
       "method": "git",
       "confidence": 0.8,
@@ -21451,6 +21985,14 @@
       "task": 4812,
       "session": 1465,
       "bead": "finanzas-xwg",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4812,
+      "session": 1465,
+      "bead": "finanzas-mm6",
       "method": "git",
       "confidence": 0.8,
       "split": true
@@ -21485,6 +22027,14 @@
     {
       "task": 4818,
       "session": 1465,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4818,
+      "session": 1465,
       "bead": "finanzas-9jz",
       "method": "git",
       "confidence": 0.8,
@@ -21507,16 +22057,34 @@
     {
       "task": 4834,
       "session": 1472,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4834,
+      "session": 1472,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4844,
+      "session": 1478,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4844,
       "session": 1478,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4847,
@@ -21539,16 +22107,34 @@
     {
       "task": 4853,
       "session": 1478,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4853,
+      "session": 1478,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4854,
+      "session": 1478,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4854,
       "session": 1478,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4855,
@@ -21564,23 +22150,50 @@
     {
       "task": 4856,
       "session": 1478,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4856,
+      "session": 1478,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4859,
+      "session": 1478,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4859,
       "session": 1478,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4864,
+      "session": 1478,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4864,
       "session": 1478,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4865,
@@ -21592,9 +22205,18 @@
     {
       "task": 4869,
       "session": 1478,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4869,
+      "session": 1478,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4871,
@@ -21648,23 +22270,50 @@
     {
       "task": 4875,
       "session": 1478,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4875,
+      "session": 1478,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4886,
+      "session": 1478,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4886,
       "session": 1478,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4887,
+      "session": 1488,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4887,
       "session": 1488,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4889,
@@ -21710,16 +22359,34 @@
     {
       "task": 4900,
       "session": 1488,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4900,
+      "session": 1488,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4903,
+      "session": 1498,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4903,
       "session": 1498,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4908,
@@ -21742,9 +22409,18 @@
     {
       "task": 4911,
       "session": 1502,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4911,
+      "session": 1502,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4914,
@@ -21760,9 +22436,26 @@
     {
       "task": 4926,
       "session": 1502,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4926,
+      "session": 1502,
       "bead": "finanzas-9jz",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4930,
+      "session": 1512,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 4930,
@@ -21776,6 +22469,14 @@
       "task": 4932,
       "session": 1512,
       "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4932,
+      "session": 1512,
+      "bead": "finanzas-mm6",
       "method": "git",
       "confidence": 0.8,
       "split": true
@@ -21876,6 +22577,14 @@
     {
       "task": 4947,
       "session": 1517,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4947,
+      "session": 1517,
       "bead": "finanzas-9jz",
       "method": "git",
       "confidence": 0.8,
@@ -21934,6 +22643,14 @@
       "task": 4961,
       "session": 1517,
       "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4961,
+      "session": 1517,
+      "bead": "finanzas-mm6",
       "method": "git",
       "confidence": 0.8,
       "split": true
@@ -22012,6 +22729,14 @@
     {
       "task": 4974,
       "session": 1517,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4974,
+      "session": 1517,
       "bead": "finanzas-9jz",
       "method": "git",
       "confidence": 0.8,
@@ -22021,6 +22746,14 @@
       "task": 4975,
       "session": 1527,
       "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 4975,
+      "session": 1527,
+      "bead": "finanzas-mm6",
       "method": "git",
       "confidence": 0.8,
       "split": true
@@ -24012,6 +24745,14 @@
     {
       "task": 5338,
       "session": 1674,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 5338,
+      "session": 1674,
       "bead": "finanzas-9jz",
       "method": "git",
       "confidence": 0.8,
@@ -24044,6 +24785,14 @@
     {
       "task": 5341,
       "session": 1674,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 5341,
+      "session": 1674,
       "bead": "finanzas-9jz",
       "method": "git",
       "confidence": 0.8,
@@ -24053,6 +24802,14 @@
       "task": 5342,
       "session": 1674,
       "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 5342,
+      "session": 1674,
+      "bead": "finanzas-mm6",
       "method": "git",
       "confidence": 0.8,
       "split": true
@@ -24069,6 +24826,14 @@
       "task": 5343,
       "session": 1676,
       "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 5343,
+      "session": 1676,
+      "bead": "finanzas-mm6",
       "method": "git",
       "confidence": 0.8,
       "split": true
@@ -24250,6 +25015,14 @@
     {
       "task": 5368,
       "session": 1694,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 5368,
+      "session": 1694,
       "bead": "finanzas-9jz",
       "method": "git",
       "confidence": 0.8,
@@ -24287,6 +25060,14 @@
     {
       "task": 5381,
       "session": 1694,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 5381,
+      "session": 1694,
       "bead": "finanzas-9jz",
       "method": "git",
       "confidence": 0.8,
@@ -24296,6 +25077,14 @@
       "task": 5382,
       "session": 1694,
       "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 5382,
+      "session": 1694,
+      "bead": "finanzas-mm6",
       "method": "git",
       "confidence": 0.8,
       "split": true
@@ -24327,6 +25116,14 @@
       "task": 5403,
       "session": 1694,
       "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 5403,
+      "session": 1694,
+      "bead": "finanzas-mm6",
       "method": "git",
       "confidence": 0.8,
       "split": true
@@ -28866,176 +29663,365 @@
       "split": true
     },
     {
-      "task": 7024,
-      "session": 2200,
+      "task": 7053,
+      "session": 2199,
+      "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7053,
+      "session": 2199,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7053,
+      "session": 2199,
+      "bead": "finanzas-9jz",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7057,
+      "session": 2201,
+      "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7057,
+      "session": 2201,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7057,
+      "session": 2201,
+      "bead": "finanzas-9jz",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7059,
+      "session": 2201,
+      "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7059,
+      "session": 2201,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7059,
+      "session": 2201,
+      "bead": "finanzas-9jz",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7062,
+      "session": 2201,
+      "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7062,
+      "session": 2201,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7062,
+      "session": 2201,
+      "bead": "finanzas-9jz",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7077,
+      "session": 2207,
+      "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7077,
+      "session": 2207,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7077,
+      "session": 2207,
+      "bead": "finanzas-9jz",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7078,
+      "session": 2207,
+      "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7078,
+      "session": 2207,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7078,
+      "session": 2207,
+      "bead": "finanzas-9jz",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7100,
+      "session": 2210,
+      "bead": "finanzas-ann",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7100,
+      "session": 2210,
+      "bead": "finanzas-mm6",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7100,
+      "session": 2210,
+      "bead": "finanzas-9jz",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7106,
+      "session": 2213,
+      "bead": "testaruda-yly9",
+      "method": "git",
+      "confidence": 0.8
+    },
+    {
+      "task": 7117,
+      "session": 2215,
+      "bead": "espectacular-eo0",
+      "method": "git",
+      "confidence": 0.8
+    },
+    {
+      "task": 7124,
+      "session": 2215,
+      "bead": "espectacular-eo0",
+      "method": "git",
+      "confidence": 0.8
+    },
+    {
+      "task": 7140,
+      "session": 2224,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7025,
-      "session": 2200,
+      "task": 7141,
+      "session": 2224,
       "bead": "elegua-kaqt",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7025,
-      "session": 2200,
+      "task": 7141,
+      "session": 2224,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7026,
-      "session": 2200,
+      "task": 7142,
+      "session": 2224,
       "bead": "elegua-kaqt",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7026,
-      "session": 2200,
+      "task": 7142,
+      "session": 2224,
       "bead": "elegua-6yqy",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7026,
-      "session": 2200,
+      "task": 7142,
+      "session": 2224,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7027,
-      "session": 2200,
+      "task": 7143,
+      "session": 2224,
       "bead": "elegua-6yqy",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7027,
-      "session": 2200,
+      "task": 7143,
+      "session": 2224,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7028,
-      "session": 2200,
+      "task": 7144,
+      "session": 2224,
       "bead": "elegua-wp8s",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7028,
-      "session": 2200,
+      "task": 7144,
+      "session": 2224,
       "bead": "elegua-i67n",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7028,
-      "session": 2200,
+      "task": 7144,
+      "session": 2224,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7030,
-      "session": 2200,
+      "task": 7146,
+      "session": 2224,
       "bead": "elegua-i67n",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7030,
-      "session": 2200,
+      "task": 7146,
+      "session": 2224,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7032,
-      "session": 2200,
+      "task": 7148,
+      "session": 2224,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7032,
-      "session": 2200,
+      "task": 7148,
+      "session": 2224,
       "bead": "elegua-exgo",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7035,
-      "session": 2200,
+      "task": 7151,
+      "session": 2224,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7035,
-      "session": 2200,
+      "task": 7151,
+      "session": 2224,
       "bead": "elegua-2r8",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7039,
-      "session": 2200,
+      "task": 7155,
+      "session": 2224,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7039,
-      "session": 2200,
+      "task": 7155,
+      "session": 2224,
       "bead": "elegua-779",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7042,
-      "session": 2200,
+      "task": 7158,
+      "session": 2224,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7042,
-      "session": 2200,
+      "task": 7158,
+      "session": 2224,
       "bead": "elegua-bon",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7043,
-      "session": 2204,
+      "task": 7159,
+      "session": 2228,
       "bead": "pretender-ir7",
       "method": "temporal",
       "confidence": 0.5,
@@ -29045,8 +30031,8 @@
       }
     },
     {
-      "task": 7044,
-      "session": 2204,
+      "task": 7160,
+      "session": 2228,
       "bead": "pretender-ir7",
       "method": "temporal",
       "confidence": 0.5,
@@ -29056,8 +30042,8 @@
       }
     },
     {
-      "task": 7046,
-      "session": 2204,
+      "task": 7162,
+      "session": 2228,
       "bead": "pretender-ir7",
       "method": "temporal",
       "confidence": 0.5,
@@ -29067,8 +30053,8 @@
       }
     },
     {
-      "task": 7047,
-      "session": 2204,
+      "task": 7163,
+      "session": 2228,
       "bead": "pretender-ir7",
       "method": "temporal",
       "confidence": 0.5,
@@ -29078,8 +30064,8 @@
       }
     },
     {
-      "task": 7048,
-      "session": 2206,
+      "task": 7164,
+      "session": 2230,
       "bead": "pretender-ir7",
       "method": "temporal",
       "confidence": 0.5,
@@ -29089,15 +30075,15 @@
       }
     },
     {
-      "task": 7049,
-      "session": 2206,
+      "task": 7165,
+      "session": 2230,
       "bead": "pretender-hay",
       "method": "git",
       "confidence": 0.8
     },
     {
-      "task": 7050,
-      "session": 2207,
+      "task": 7166,
+      "session": 2231,
       "bead": "espectacular-6nm.12",
       "method": "temporal",
       "confidence": 0.5,
@@ -29107,8 +30093,8 @@
       }
     },
     {
-      "task": 7051,
-      "session": 2207,
+      "task": 7167,
+      "session": 2231,
       "bead": "espectacular-6nm.12",
       "method": "temporal",
       "confidence": 0.5,
@@ -29118,15 +30104,15 @@
       }
     },
     {
-      "task": 7052,
-      "session": 2206,
+      "task": 7168,
+      "session": 2230,
       "bead": "pretender-hay",
       "method": "git",
       "confidence": 0.8
     },
     {
-      "task": 7062,
-      "session": 2212,
+      "task": 7178,
+      "session": 2236,
       "bead": "pretender-ir7",
       "method": "temporal",
       "confidence": 0.5,
@@ -29136,8 +30122,8 @@
       }
     },
     {
-      "task": 7065,
-      "session": 2214,
+      "task": 7181,
+      "session": 2238,
       "bead": "pretender-ir7",
       "method": "temporal",
       "confidence": 0.5,
@@ -29147,8 +30133,8 @@
       }
     },
     {
-      "task": 7066,
-      "session": 2214,
+      "task": 7182,
+      "session": 2238,
       "bead": "pretender-ir7",
       "method": "temporal",
       "confidence": 0.5,
@@ -29158,8 +30144,8 @@
       }
     },
     {
-      "task": 7067,
-      "session": 2214,
+      "task": 7183,
+      "session": 2238,
       "bead": "pretender-ir7",
       "method": "temporal",
       "confidence": 0.5,
@@ -29169,72 +30155,72 @@
       }
     },
     {
-      "task": 7158,
-      "session": 2237,
+      "task": 7274,
+      "session": 2261,
       "bead": "pretender-2jf",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7159,
-      "session": 2237,
+      "task": 7275,
+      "session": 2261,
       "bead": "pretender-5qf",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7160,
-      "session": 2237,
+      "task": 7276,
+      "session": 2261,
       "bead": "pretender-zls",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7162,
-      "session": 2237,
+      "task": 7278,
+      "session": 2261,
       "bead": "pretender-5td",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7163,
-      "session": 2237,
+      "task": 7279,
+      "session": 2261,
       "bead": "pretender-bhn",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7164,
-      "session": 2237,
+      "task": 7280,
+      "session": 2261,
       "bead": "pretender-s4k",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7165,
-      "session": 2237,
+      "task": 7281,
+      "session": 2261,
       "bead": "pretender-6hu",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7165,
-      "session": 2237,
+      "task": 7281,
+      "session": 2261,
       "bead": "pretender-qs3",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7166,
-      "session": 2237,
+      "task": 7282,
+      "session": 2261,
       "bead": "pretender-597",
       "method": "explicit",
       "confidence": 1.0,
@@ -29610,7 +30596,7 @@
     },
     {
       "bead": "catitas-1h4",
-      "cost_per_bead": 7.4918248,
+      "cost_per_bead": 0.0,
       "n_sessions": 8,
       "n_temporal": 0
     },
@@ -29628,7 +30614,7 @@
     },
     {
       "bead": "catitas-294",
-      "cost_per_bead": 18.9412041,
+      "cost_per_bead": 0.0,
       "n_sessions": 4,
       "n_temporal": 0
     },
@@ -29658,7 +30644,7 @@
     },
     {
       "bead": "catitas-4un",
-      "cost_per_bead": 0.8470998,
+      "cost_per_bead": 0.0,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -29742,7 +30728,7 @@
     },
     {
       "bead": "catitas-crr",
-      "cost_per_bead": 12.48514023,
+      "cost_per_bead": 0.03985523,
       "n_sessions": 10,
       "n_temporal": 0
     },
@@ -29868,7 +30854,7 @@
     },
     {
       "bead": "catitas-wam",
-      "cost_per_bead": 0.46690743,
+      "cost_per_bead": 0.03985523,
       "n_sessions": 4,
       "n_temporal": 0
     },
@@ -29880,7 +30866,7 @@
     },
     {
       "bead": "catitas-yhc",
-      "cost_per_bead": 0.3874797,
+      "cost_per_bead": 0.0,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -29916,13 +30902,13 @@
     },
     {
       "bead": "clojnder-6kq",
-      "cost_per_bead": 6.9340459,
+      "cost_per_bead": 0.9437755,
       "n_sessions": 3,
       "n_temporal": 0
     },
     {
       "bead": "clojnder-774",
-      "cost_per_bead": 5.00625525,
+      "cost_per_bead": 0.0,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -30180,7 +31166,7 @@
     },
     {
       "bead": "dont-2nh",
-      "cost_per_bead": 2.59815595,
+      "cost_per_bead": 0.0,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -30222,7 +31208,7 @@
     },
     {
       "bead": "dont-c4a",
-      "cost_per_bead": 103.67505105,
+      "cost_per_bead": 33.96149556,
       "n_sessions": 50,
       "n_temporal": 0
     },
@@ -30240,7 +31226,7 @@
     },
     {
       "bead": "dont-dmk",
-      "cost_per_bead": 0.8809389,
+      "cost_per_bead": 0.0,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -30282,7 +31268,7 @@
     },
     {
       "bead": "dont-sap",
-      "cost_per_bead": 103.67505105,
+      "cost_per_bead": 33.96149556,
       "n_sessions": 50,
       "n_temporal": 0
     },
@@ -30330,7 +31316,7 @@
     },
     {
       "bead": "elegua-6igp",
-      "cost_per_bead": 13.16581957,
+      "cost_per_bead": 10.8278226,
       "n_sessions": 10,
       "n_temporal": 0
     },
@@ -30354,7 +31340,7 @@
     },
     {
       "bead": "elegua-d5m",
-      "cost_per_bead": 2.33799697,
+      "cost_per_bead": 0.0,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -30431,6 +31417,12 @@
       "n_temporal": 0
     },
     {
+      "bead": "espectacular-eo0",
+      "cost_per_bead": 0.82923309,
+      "n_sessions": 1,
+      "n_temporal": 0
+    },
+    {
       "bead": "espectacular-hct",
       "cost_per_bead": 0.49232228,
       "n_sessions": 1,
@@ -30438,7 +31430,7 @@
     },
     {
       "bead": "espectacular-hcz",
-      "cost_per_bead": 1.02445879,
+      "cost_per_bead": 1.29470824,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -30534,7 +31526,7 @@
     },
     {
       "bead": "finanzas-1yy",
-      "cost_per_bead": 8.2702758,
+      "cost_per_bead": 5.32840623,
       "n_sessions": 17,
       "n_temporal": 0
     },
@@ -30558,25 +31550,25 @@
     },
     {
       "bead": "finanzas-90q.6",
-      "cost_per_bead": 0.11413169,
+      "cost_per_bead": 0.05706584,
       "n_sessions": 1,
       "n_temporal": 0
     },
     {
       "bead": "finanzas-9jz",
-      "cost_per_bead": 4.96512099,
-      "n_sessions": 16,
+      "cost_per_bead": 3.84052282,
+      "n_sessions": 20,
       "n_temporal": 0
     },
     {
       "bead": "finanzas-ann",
-      "cost_per_bead": 1.44502264,
-      "n_sessions": 6,
+      "cost_per_bead": 2.01612377,
+      "n_sessions": 10,
       "n_temporal": 0
     },
     {
       "bead": "finanzas-dwt",
-      "cost_per_bead": 0.45080952,
+      "cost_per_bead": 0.30053968,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -30594,9 +31586,9 @@
     },
     {
       "bead": "finanzas-mm6",
-      "cost_per_bead": 0.0,
-      "n_sessions": 0,
-      "n_temporal": 7
+      "cost_per_bead": 8.0366178,
+      "n_sessions": 39,
+      "n_temporal": 0
     },
     {
       "bead": "finanzas-ngs",
@@ -30624,7 +31616,7 @@
     },
     {
       "bead": "finanzas-xwg",
-      "cost_per_bead": 0.38609923,
+      "cost_per_bead": 0.25739949,
       "n_sessions": 3,
       "n_temporal": 0
     },
@@ -31062,7 +32054,7 @@
     },
     {
       "bead": "incitaciones-49v",
-      "cost_per_bead": 0.11435923,
+      "cost_per_bead": 0.12253138,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -31086,7 +32078,7 @@
     },
     {
       "bead": "jams-1i9",
-      "cost_per_bead": 6.995334,
+      "cost_per_bead": 0.0,
       "n_sessions": 5,
       "n_temporal": 0
     },
@@ -31098,7 +32090,7 @@
     },
     {
       "bead": "jams-y8c",
-      "cost_per_bead": 6.1329204,
+      "cost_per_bead": 0.0,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -31116,13 +32108,13 @@
     },
     {
       "bead": "matadero-rjp",
-      "cost_per_bead": 1.51085083,
+      "cost_per_bead": 0.49118533,
       "n_sessions": 6,
       "n_temporal": 0
     },
     {
       "bead": "matadero-z3h",
-      "cost_per_bead": 11.53714093,
+      "cost_per_bead": 0.49118533,
       "n_sessions": 8,
       "n_temporal": 0
     },
@@ -31296,7 +32288,7 @@
     },
     {
       "bead": "pinky-jdf",
-      "cost_per_bead": 1.80285704,
+      "cost_per_bead": 0.23468686,
       "n_sessions": 3,
       "n_temporal": 0
     },
@@ -31308,7 +32300,7 @@
     },
     {
       "bead": "pinky-qjg",
-      "cost_per_bead": 2.80589476,
+      "cost_per_bead": 1.23772459,
       "n_sessions": 7,
       "n_temporal": 0
     },
@@ -31476,7 +32468,7 @@
     },
     {
       "bead": "specodelic-1izc",
-      "cost_per_bead": 0.12536201,
+      "cost_per_bead": 0.21487566,
       "n_sessions": 2,
       "n_temporal": 0
     },
@@ -31632,7 +32624,7 @@
     },
     {
       "bead": "specodelic-an79",
-      "cost_per_bead": 1.78321331,
+      "cost_per_bead": 2.28227069,
       "n_sessions": 11,
       "n_temporal": 0
     },
@@ -31956,7 +32948,7 @@
     },
     {
       "bead": "specodelic-u1fm",
-      "cost_per_bead": 0.02949398,
+      "cost_per_bead": 0.11900763,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -32034,7 +33026,7 @@
     },
     {
       "bead": "sunset-ejy",
-      "cost_per_bead": 2.41755145,
+      "cost_per_bead": 0.19750045,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -32286,7 +33278,7 @@
     },
     {
       "bead": "tambor-72m",
-      "cost_per_bead": 25.07910773,
+      "cost_per_bead": 1.65172701,
       "n_sessions": 11,
       "n_temporal": 0
     },
@@ -32316,7 +33308,7 @@
     },
     {
       "bead": "tambor-gwt",
-      "cost_per_bead": 0.65459621,
+      "cost_per_bead": 1.59157928,
       "n_sessions": 6,
       "n_temporal": 0
     },
@@ -32611,6 +33603,12 @@
     {
       "bead": "testaruda-y3iv",
       "cost_per_bead": 0.13277478,
+      "n_sessions": 1,
+      "n_temporal": 0
+    },
+    {
+      "bead": "testaruda-yly9",
+      "cost_per_bead": 0.51138635,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -32910,7 +33908,7 @@
     },
     {
       "bead": "wai-1x8f.4",
-      "cost_per_bead": 3.04683375,
+      "cost_per_bead": 3.8102735,
       "n_sessions": 1,
       "n_temporal": 0
     },
@@ -33467,6 +34465,6 @@
       "n_temporal": 0
     }
   ],
-  "cost_per_bead_p50": 0.20188773,
-  "n_beads_sin_coste": 7849
+  "cost_per_bead_p50": 0.18471227,
+  "n_beads_sin_coste": 8008
 }

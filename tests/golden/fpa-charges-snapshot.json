@@ -5,7 +5,7 @@
       "interp": "estimación API-equivalente en 3 meses de datos (≈ $48.33/mes)",
       "key": "cost_effective",
       "label": "Coste efectivo",
-      "provenance": "reported",
+      "provenance": "missing",
       "reason": null,
       "value": 145.0
     },
@@ -23,7 +23,7 @@
       "interp": "el coste efectivo equivale a 1.0× el cash cost",
       "key": "leverage",
       "label": "Leverage",
-      "provenance": "reported",
+      "provenance": "missing",
       "reason": null,
       "value": 1.0357142857142858
     },
@@ -32,7 +32,7 @@
       "interp": "por cada 1,000 interacciones (300 en el periodo)",
       "key": "cost_per_1k",
       "label": "Coste por 1k interacciones",
-      "provenance": "reported",
+      "provenance": "missing",
       "reason": null,
       "value": 483.33333333333337
     },
@@ -41,7 +41,7 @@
       "interp": "",
       "key": "outcome",
       "label": "Coste efectivo por commit",
-      "provenance": "reported",
+      "provenance": "missing",
       "reason": "el reporte no registra commits/releases",
       "value": null
     }
@@ -56,6 +56,7 @@
       },
       "cost_cash": 120.0,
       "cost_effective": 50.0,
+      "eff_prov": null,
       "elapsed": 31,
       "has_data": true,
       "interactions": 100,
@@ -73,6 +74,7 @@
       },
       "cost_cash": 20.0,
       "cost_effective": 65.0,
+      "eff_prov": null,
       "elapsed": 30,
       "has_data": true,
       "interactions": 100,
@@ -88,6 +90,7 @@
       "charges_by_provider": {},
       "cost_cash": 0.0,
       "cost_effective": 30.0,
+      "eff_prov": null,
       "elapsed": 10,
       "has_data": true,
       "interactions": 100,

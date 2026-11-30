@@ -252,6 +252,7 @@
   "claims": [
     {
       "metric_name": "coste por 1k interacciones",
+      "metric_provenance": "missing",
       "metric_value": 483.33333333333337,
       "text": "Coste por 1k por encima del objetivo",
       "threshold": 3.0,
@@ -317,7 +318,7 @@
       "q_base": 170.0,
       "rate_base": 0.407843
     },
-    "default_plan": "codex:none",
+    "default_plan": "glm-plan:none",
     "future_months": [
       "2026-08",
       "2026-09",
@@ -351,28 +352,16 @@
     },
     "plans": [
       {
-        "fee": 20,
-        "key": "codex:0",
-        "label": "ChatGPT Plus $20/mes",
-        "tool": "codex"
-      },
-      {
-        "fee": 20,
-        "key": "codex:1",
-        "label": "ChatGPT Plus $20/mes",
-        "tool": "codex"
-      },
-      {
-        "fee": 0,
-        "key": "codex:2",
-        "label": "ChatGPT Plus trial (1 mes free)",
-        "tool": "codex"
+        "fee": 80,
+        "key": "glm-plan:0",
+        "label": "GLM Coding Plan Pro $80/mes (12k credits/5h, 60k/week)",
+        "tool": "glm-plan"
       },
       {
         "fee": 0.0,
-        "key": "codex:none",
+        "key": "glm-plan:none",
         "label": "Sin suscripción (pay-per-token)",
-        "tool": "codex"
+        "tool": "glm-plan"
       }
     ],
     "provenance": "assumed",
@@ -453,7 +442,7 @@
       "interp": "estimación API-equivalente en 3 meses de datos (≈ $48.33/mes)",
       "key": "cost_effective",
       "label": "Coste efectivo",
-      "provenance": "reported",
+      "provenance": "missing",
       "reason": null,
       "value": 145.0
     },
@@ -471,7 +460,7 @@
       "interp": "el coste efectivo equivale a 3.2× el cash cost",
       "key": "leverage",
       "label": "Leverage",
-      "provenance": "reported",
+      "provenance": "missing",
       "reason": null,
       "value": 3.2222222222222223
     },
@@ -480,7 +469,7 @@
       "interp": "por cada 1,000 interacciones (300 en el periodo)",
       "key": "cost_per_1k",
       "label": "Coste por 1k interacciones",
-      "provenance": "reported",
+      "provenance": "missing",
       "reason": null,
       "value": 483.33333333333337
     },
@@ -489,7 +478,7 @@
       "interp": "",
       "key": "outcome",
       "label": "Coste efectivo por commit",
-      "provenance": "reported",
+      "provenance": "missing",
       "reason": "el reporte no registra commits/releases",
       "value": null
     }
@@ -501,6 +490,7 @@
       "charges_by_provider": null,
       "cost_cash": 20.0,
       "cost_effective": 50.0,
+      "eff_prov": null,
       "elapsed": 31,
       "has_data": true,
       "interactions": 100,
@@ -516,6 +506,7 @@
       "charges_by_provider": null,
       "cost_cash": 25.0,
       "cost_effective": 65.0,
+      "eff_prov": null,
       "elapsed": 30,
       "has_data": true,
       "interactions": 100,
@@ -531,6 +522,7 @@
       "charges_by_provider": null,
       "cost_cash": 0.0,
       "cost_effective": 30.0,
+      "eff_prov": null,
       "elapsed": 10,
       "has_data": true,
       "interactions": 100,

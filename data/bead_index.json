@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-11-29T06:31:41.510065+00:00",
+    "generated_at": "2026-11-30T22:05:32.916413+00:00",
     "repo_roots": [
       "~/para/areas/dev/gh"
     ],
@@ -11,6 +11,20 @@
     }
   },
   "repos": [
+    {
+      "name": "ak/alfa",
+      "months": {
+        "2026-11": {
+          "created": 24,
+          "started": 0,
+          "closed": 1,
+          "lead_time_p50_min": null,
+          "lead_time_n": 0,
+          "completeness": 0.0,
+          "reopened": null
+        }
+      }
+    },
     {
       "name": "ak/catitas",
       "months": {
@@ -90,19 +104,19 @@
         "2026-10": {
           "created": 105,
           "started": 38,
-          "closed": 64,
+          "closed": 66,
           "lead_time_p50_min": 26.3,
           "lead_time_n": 37,
-          "completeness": 0.5781,
+          "completeness": 0.5606,
           "reopened": null
         },
         "2026-11": {
-          "created": 7,
+          "created": 15,
           "started": 3,
-          "closed": 3,
+          "closed": 6,
           "lead_time_p50_min": 18.1,
           "lead_time_n": 3,
-          "completeness": 1.0,
+          "completeness": 0.5,
           "reopened": null
         }
       }
@@ -143,7 +157,7 @@
           "reopened": null
         },
         "2026-11": {
-          "created": 12,
+          "created": 13,
           "started": 2,
           "closed": 4,
           "lead_time_p50_min": 7.2,
@@ -207,12 +221,12 @@
           "reopened": null
         },
         "2026-11": {
-          "created": 23,
+          "created": 78,
           "started": 1,
-          "closed": 11,
+          "closed": 26,
           "lead_time_p50_min": 26.0,
           "lead_time_n": 1,
-          "completeness": 0.0909,
+          "completeness": 0.0385,
           "reopened": null
         }
       }
@@ -386,12 +400,12 @@
           "reopened": null
         },
         "2026-11": {
-          "created": 46,
-          "started": 19,
-          "closed": 28,
-          "lead_time_p50_min": 67.4,
-          "lead_time_n": 19,
-          "completeness": 0.6786,
+          "created": 80,
+          "started": 24,
+          "closed": 33,
+          "lead_time_p50_min": 23.8,
+          "lead_time_n": 23,
+          "completeness": 0.697,
           "reopened": null
         }
       }
@@ -545,12 +559,12 @@
           "reopened": null
         },
         "2026-11": {
-          "created": 91,
+          "created": 100,
           "started": 19,
-          "closed": 58,
+          "closed": 59,
           "lead_time_p50_min": 19.0,
           "lead_time_n": 18,
-          "completeness": 0.3103,
+          "completeness": 0.3051,
           "reopened": null
         }
       }
@@ -613,8 +627,8 @@
           "reopened": null
         },
         "2026-11": {
-          "created": 10,
-          "started": 1,
+          "created": 12,
+          "started": 3,
           "closed": 2,
           "lead_time_p50_min": 89.3,
           "lead_time_n": 1,
@@ -809,7 +823,7 @@
           "reopened": null
         },
         "2026-11": {
-          "created": 13,
+          "created": 14,
           "started": 6,
           "closed": 7,
           "lead_time_p50_min": 1.1,
@@ -859,12 +873,12 @@
           "reopened": null
         },
         "2026-11": {
-          "created": 66,
-          "started": 41,
-          "closed": 56,
-          "lead_time_p50_min": 22.7,
-          "lead_time_n": 41,
-          "completeness": 0.7321,
+          "created": 72,
+          "started": 43,
+          "closed": 57,
+          "lead_time_p50_min": 14.8,
+          "lead_time_n": 42,
+          "completeness": 0.7368,
           "reopened": null
         }
       }
@@ -1093,7 +1107,7 @@
       "name": "charly/microdancing",
       "months": {
         "2026-11": {
-          "created": 1,
+          "created": 11,
           "started": 0,
           "closed": 0,
           "lead_time_p50_min": null,
@@ -1409,20 +1423,20 @@
         },
         "2026-10": {
           "created": 223,
-          "started": 141,
-          "closed": 192,
-          "lead_time_p50_min": 18.7,
-          "lead_time_n": 141,
-          "completeness": 0.7344,
+          "started": 142,
+          "closed": 193,
+          "lead_time_p50_min": 18.6,
+          "lead_time_n": 142,
+          "completeness": 0.7358,
           "reopened": null
         },
         "2026-11": {
-          "created": 71,
-          "started": 32,
-          "closed": 46,
-          "lead_time_p50_min": 49.1,
-          "lead_time_n": 31,
-          "completeness": 0.6739,
+          "created": 81,
+          "started": 37,
+          "closed": 53,
+          "lead_time_p50_min": 47.1,
+          "lead_time_n": 36,
+          "completeness": 0.6792,
           "reopened": null
         }
       }
@@ -1609,12 +1623,12 @@
           "reopened": null
         },
         "2026-11": {
-          "created": 16,
-          "started": 4,
-          "closed": 5,
-          "lead_time_p50_min": 31.4,
-          "lead_time_n": 3,
-          "completeness": 0.6,
+          "created": 18,
+          "started": 5,
+          "closed": 6,
+          "lead_time_p50_min": 28.4,
+          "lead_time_n": 4,
+          "completeness": 0.6667,
           "reopened": null
         }
       }
@@ -2311,15 +2325,15 @@
   "excluded": [
     {
       "name": "at/aleandro",
-      "issues": 43
+      "issues": 44
     },
     {
       "name": "at/bogart",
-      "issues": 469
+      "issues": 528
     },
     {
       "name": "at/catherine",
-      "issues": 151
+      "issues": 160
     },
     {
       "name": "at/renzi",
@@ -2327,7 +2341,7 @@
     },
     {
       "name": "at/vandelay",
-      "issues": 11
+      "issues": 56
     },
     {
       "name": "donp/SundaeMachine",

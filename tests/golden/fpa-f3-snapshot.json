@@ -262,7 +262,7 @@
       "q_base": 170.0,
       "rate_base": 0.407843
     },
-    "default_plan": "codex:none",
+    "default_plan": "glm-plan:none",
     "future_months": [
       "2026-08",
       "2026-09",
@@ -296,28 +296,16 @@
     },
     "plans": [
       {
-        "fee": 20,
-        "key": "codex:0",
-        "label": "ChatGPT Plus $20/mes",
-        "tool": "codex"
-      },
-      {
-        "fee": 20,
-        "key": "codex:1",
-        "label": "ChatGPT Plus $20/mes",
-        "tool": "codex"
-      },
-      {
-        "fee": 0,
-        "key": "codex:2",
-        "label": "ChatGPT Plus trial (1 mes free)",
-        "tool": "codex"
+        "fee": 80,
+        "key": "glm-plan:0",
+        "label": "GLM Coding Plan Pro $80/mes (12k credits/5h, 60k/week)",
+        "tool": "glm-plan"
       },
       {
         "fee": 0.0,
-        "key": "codex:none",
+        "key": "glm-plan:none",
         "label": "Sin suscripción (pay-per-token)",
-        "tool": "codex"
+        "tool": "glm-plan"
       }
     ],
     "provenance": "assumed",
