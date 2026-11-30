@@ -66,6 +66,33 @@ class TestUtilization(unittest.TestCase):
         out = sub.compute_subscription(spend, CONFIG, MAPPING)
         self.assertEqual(out["periods"][0]["cost_imputed"], 10.0)
 
+    def test_provider_scoped_period_filters_by_model_family(self):
+        """coffe-9ev: entrada de suscripción con campo `provider` (familia del
+        model_mapping) suma solo sesiones cuya familia matchea — fuente de
+        sesión irrelevante (GLM llega vía pi, compartido con deepseek).
+        RED-first: hoy compute_subscription filtra solo por source."""
+        mapping = sub.compile_mapping([
+            {"priority": 10, "pattern": "z-ai/glm|glm-", "family": "glm", "version": "v"},
+            {"priority": 20, "pattern": "deepseek", "family": "deepseek", "version": "v"},
+        ])
+        cfg = {"subscriptions": [
+            {"source": "glm-plan", "provider": "glm", "start": "2026-11-01",
+             "end": "2026-11-30", "label": "GLM Coding Plan Pro $80/mes",
+             "monthly_fee": 80.0},
+        ]}
+        spend = [row("pi", "2026-11-05", "z-ai/glm-5.3-flash", 30.0),
+                 row("pi", "2026-11-10", "glm-5.3-flash", 20.0),
+                 row("pi", "2026-11-12", "deepseek-v4.1-flash-1017", 99.0),
+                 row("pi", "2026-12-01", "z-ai/glm-5.3-flash", 50.0)]
+        out = sub.compute_subscription(spend, cfg, mapping)
+        p = out["periods"][0]
+        self.assertEqual(p["cost_imputed"], 50.0)  # solo glm dentro del período
+        self.assertEqual(p["utilization"], 0.625)
+        # deepseek queda sin período; los glm cubiertos
+        wo = {m["model"] for m in out["models_without_period"]}
+        self.assertIn("deepseek-v4.1-flash-1017", wo)
+        self.assertNotIn("z-ai/glm-5.3-flash", wo)
+
     def test_models_without_period_populated(self):
         spend = [row("claude-cli", "2026-04-05", "claude-sonnet", 1.0),
                  row("amp", "2026-04-05", "amp", 2.0),

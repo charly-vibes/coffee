@@ -48,6 +48,10 @@ NO_BOUNDS_REASON = "no_period_bounds"
 def _normalize_entry(source, entry):
     return {
         "source": entry.get("source") or source,
+        # coffe-9ev: alcance opcional por familia del model_mapping — las
+        # sesiones del plan pueden fluir por una fuente compartida (GLM vía
+        # pi junto a deepseek), así que el filtro por source solo no alcanza.
+        "provider": entry.get("provider"),
         "label": entry.get("label") or "",
         "monthly_fee": entry.get("monthly_fee"),
         "start": entry.get("start"),
@@ -115,17 +119,27 @@ def compute_subscription(spend, config, mapping):
         return out
 
     covered_sources = {p["source"] for p in periods_cfg}
+    covered_families = {p["provider"] for p in periods_cfg if p.get("provider")}
     out["models_without_period"] = [
         {"model": m, "reason": NO_MODEL_REASON}
         for m in models
         if provider_for(m, mapping) not in covered_sources
+        and provider_for(m, mapping) not in covered_families
     ]
     out["provenance"] = {"subscription": "derived"}
 
     for period in periods_cfg:
-        rows = [r for r in spend
-                if r.get("source") == period["source"]
-                and _in_period(r.get("day") or "", period["start"], period["end"])]
+        provider = period.get("provider")
+        if provider:
+            # coffe-9ev: filtro por familia del model_mapping (la fuente de
+            # sesión es irrelevante para el plan).
+            rows = [r for r in spend
+                    if provider_for(r.get("model") or "", mapping) == provider
+                    and _in_period(r.get("day") or "", period["start"], period["end"])]
+        else:
+            rows = [r for r in spend
+                    if r.get("source") == period["source"]
+                    and _in_period(r.get("day") or "", period["start"], period["end"])]
         cost = round(sum(r["cost_effective"] for r in rows
                          if r.get("cost_effective") is not None), 2)
         fee = period["monthly_fee"]
