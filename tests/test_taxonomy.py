@@ -111,17 +111,22 @@ class TestProviderMapping(unittest.TestCase):
 
 
 class TestPlanMapping(unittest.TestCase):
-    """plan = lane de suscripción; agregador/PAYG ⇒ None (coffe-fj6i)."""
+    """plan = lane de suscripción; agregador/PAYG ⇒ None (coffe-fj6i).
+    La key es la RUTA CRUDA (id configurado en pi), no el provider canónico:
+    'openai-codex' (auth ChatGPT) y 'openai' pelado (API PAYG) comparten
+    provider canónico 'openai' pero lanes distintas."""
 
     def test_plan_lanes(self):
         cases = {
-            ("z.ai", "pi"): "glm-plan",
-            ("qwen", "pi"): "qwen-token-plan-individual",
-            ("kimi", "pi"): "kimi-coding",
+            ("zai", "pi"): "glm-plan",
+            ("qwen-token-plan-individual", "pi"): "qwen-token-plan-individual",
+            ("kimi-coding", "pi"): "kimi-coding",
             ("minimax", "pi"): "minimax-token-plan",
-            ("openai", "codex"): "codex",
+            ("openai-codex", "pi"): "codex",
+            ("openai-codex", "codex"): "codex",
             ("anthropic", "claude-cli"): "claude-cli",
-            ("google", "pi"): "gemini-cli",
+            ("google-gemini-cli", "pi"): "gemini-cli",
+            ("gemini-cli", "pi"): "gemini-cli",
         }
         for (provider, harness), want in cases.items():
             self.assertEqual(usage_state.taxonomy_plan(provider, harness), want,
@@ -132,7 +137,8 @@ class TestPlanMapping(unittest.TestCase):
         self.assertIsNone(usage_state.taxonomy_plan("anthropic", "pi"))
         self.assertIsNone(usage_state.taxonomy_plan("opencode-zen", "omp"))
         self.assertIsNone(usage_state.taxonomy_plan("opencode-zen", "pi"))
-        self.assertIsNone(usage_state.taxonomy_plan("openai", "pi"))
+        self.assertIsNone(usage_state.taxonomy_plan("openai", "pi"))  # PAYG,
+        # a diferencia de ('openai-codex','pi') que va por auth ChatGPT
 
     def test_omp_never_claims_plan_yet(self):
         # route pending (fj6i): ni z.ai vía omp declara plan hoy
@@ -162,6 +168,14 @@ class TestPiRows(unittest.TestCase):
             fake_turn("anthropic", "claude-sonnet-4-6"), FakeAcc())
         self.assertEqual(row["provider"], "anthropic")
         self.assertIsNone(row["plan"])            # coffe-fj6i: NO claude-cli
+
+    def test_openai_codex_via_pi_keeps_codex_lane(self):
+        # la RUTA cruda distingue: 'openai-codex' (auth ChatGPT) → codex;
+        # 'openai' pelado → PAYG. Mismo provider canónico 'openai'.
+        row = usage_pi._pi_row_dict(
+            fake_turn("openai-codex", "gpt-5.3"), FakeAcc())
+        self.assertEqual(row["provider"], "openai")
+        self.assertEqual(row["plan"], "codex")
 
 
 class TestOmpRows(unittest.TestCase):
@@ -215,6 +229,17 @@ class TestClaudeRows(unittest.TestCase):
 
 class TestBuckets(unittest.TestCase):
     """buckets: tools cuenta harness; providers/plans son contadores nuevos."""
+
+    def test_row_without_provider_counts_unknown(self):
+        # review EDGE-001: filas sin telemetría de provider no explotan
+        b = usage_agg.Bucket()
+        b.add({"tool": "pi", "model_raw": "m", "timestamp":
+               "2026-11-30T15:00:00+00:00", "hour": "2026-11-30 15",
+               "input_tokens": 1, "output_tokens": 1,
+               "cache_read_tokens": 0, "cache_write_tokens": 0,
+               "cost_effective": 0.0}, 0.0)
+        self.assertEqual(b.to_dict()["providers"], {"unknown": 1})
+        self.assertEqual(b.to_dict()["plans"], {})
 
     def _row(self, overrides=None):
         base = {
@@ -273,6 +298,38 @@ class TestSpend(unittest.TestCase):
                             plans=("glm-plan", None)))
         self.assertEqual(row["providers"], {"z.ai": 1, "openrouter": 1})
         self.assertIsNone(row["plan"])  # plan+PAYG mezclados = sesión sin lane
+
+    def test_cost_real_keys_on_plan_not_harness(self):
+        # review CORR-001: la atribución de fee sigue la lane. pi con ruta
+        # google-gemini-cli (plan gemini-cli, periodo activo 2026-05) → real 0;
+        # pi con ruta anthropic (plan None → fallback al harness 'pi', sin
+        # sub) → real = efectivo. Mismo harness, distinta lane.
+        rows = [
+            {"source": "pi", "tool": "pi", "provider": "google",
+             "plan": "gemini-cli", "model_raw": "gemini-2.5-flash",
+             "model_family": "gemini", "model_version": "2.5",
+             "project": "charly-coffee",
+             "timestamp": "2026-05-10T14:00:00+00:00",
+             "hour": "2026-05-10 14", "input_tokens": 100,
+             "output_tokens": 10, "cache_read_tokens": 0,
+             "cache_write_tokens": 0, "cost_effective": 0.01,
+             "session_file": "g.jsonl"},
+            {"source": "pi", "tool": "pi", "provider": "anthropic",
+             "plan": None, "model_raw": "claude-sonnet-4-6",
+             "model_family": "claude", "model_version": "sonnet-4.6",
+             "project": "charly-coffee",
+             "timestamp": "2026-05-10T15:00:00+00:00",
+             "hour": "2026-05-10 15", "input_tokens": 100,
+             "output_tokens": 10, "cache_read_tokens": 0,
+             "cache_write_tokens": 0, "cost_effective": 0.02,
+             "session_file": "a.jsonl"},
+        ]
+        g = usage_spend._spend_row(
+            ("pi", "charly-coffee", "g.jsonl"), [rows[0]])
+        a = usage_spend._spend_row(
+            ("pi", "charly-coffee", "a.jsonl"), [rows[1]])
+        self.assertEqual(g["cost_real"], 0.0)   # lane gemini-cli → cubierta
+        self.assertEqual(a["cost_real"], 0.02)  # PAYG → real = efectivo
 
 
 class TestMonthlyEmit(unittest.TestCase):

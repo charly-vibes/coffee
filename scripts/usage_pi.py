@@ -121,7 +121,9 @@ def _pi_row_dict(turn, acc):
         "source": "pi",
         "tool": "pi",  # coffe-c15.5: tool es el harness; el proveedor aparte
         "provider": taxonomy_provider(provider),
-        "plan": taxonomy_plan(taxonomy_provider(provider), "pi"),
+        # la lane sigue la RUTA cruda (openai-codex→codex, anthropic→None:
+        # PAYG), no el provider canónico — coffe-c15.5/fj6i
+        "plan": taxonomy_plan(provider, "pi"),
         "model_raw": model,
         "model_family": fam,
         "model_version": ver,

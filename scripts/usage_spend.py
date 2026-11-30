@@ -42,15 +42,27 @@ def _spend_tokens(rows):
     }
 
 
+def _unique_plan(rows):
+    """coffe-c15.5 (review EXCL-001): lane de la sesión — el único plan no
+    null de las filas, o None si hay mezcla (plan+PAYG) o ninguna."""
+    plans = {r.get("plan") for r in rows}
+    return next(iter(plans)) if len(plans) == 1 else None
+
+
 def _spend_costs(rows):
-    """(cost_effective, cost_real, cost_reason)."""
+    """(cost_effective, cost_real, cost_reason).
+
+    coffe-c15.5 (review CORR-001): la atribución de fee por plan usa la
+    lane de la fila (`plan`), no el harness (`tool`): pi con ruta
+    google-gemini-cli sigue cubierta por la sub gemini-cli y pi con ruta
+    anthropic es PAYG (real=efectivo) aunque ambas tengan tool='pi'."""
     costs = [r.get("cost_effective", 0) or 0 for r in rows]
     if all(c == 0 for c in costs):
         return None, None, ("sin usage.cost en ningún turno (turnos abortados "
                             "o proveedor sin billing por token)")
     cost_eff = round(sum(costs), 8)
     cost_real = round(sum(
-        get_sub_cost(r["tool"], r.get("timestamp", ""),
+        get_sub_cost(r.get("plan") or r["tool"], r.get("timestamp", ""),
                      r.get("cost_effective", 0) or 0)[0]
         for r in rows), 8)
     return cost_eff, cost_real, None
@@ -139,8 +151,7 @@ def _spend_row(key, rows):
             r.get("provider") or "unknown" for r in rows).most_common()),
         # coffe-c15.5: plan solo si TODAS las filas comparten la misma lane
         # (una sesión con plan+PAYG mezclados no declara lane — fj6i)
-        "plan": (list({r.get("plan") for r in rows})[0]
-                 if len({r.get("plan") for r in rows}) == 1 else None),
+        "plan": _unique_plan(rows),
         "model": ({r["model_raw"] for r in rows}.pop()
                   if len({r["model_raw"] for r in rows}) == 1 else "mixed"),
         "n_interactions": len(rows),

@@ -178,7 +178,8 @@ def _agg_row(st, r):
     h = r["hour"]
     d = h[:10]
     m = d[:7]
-    real, _, _ = get_sub_cost(r["tool"], r.get("timestamp", ""),
+    real, _, _ = get_sub_cost(r.get("plan") or r["tool"],
+                              r.get("timestamp", ""),
                               r.get("cost_effective", 0) or 0)
 
     _agg_row_bucket(st, (h, d, m), r, real)

@@ -99,7 +99,7 @@ def _codex_turn_row(ts, u, ctx):
     return {
         "source": "codex", "tool": "codex",
         "provider": taxonomy_provider("openai"),  # coffe-c15.5
-        "plan": taxonomy_plan("openai", "codex"),
+        "plan": taxonomy_plan("openai-codex", "codex"),  # ruta auth ChatGPT
         "model_raw": model,
         "model_family": fam, "model_version": ver,
         "project": proj,

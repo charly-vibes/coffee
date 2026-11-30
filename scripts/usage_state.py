@@ -138,22 +138,29 @@ _TAXONOMY_MODEL_PREFIX_MAP = {
     "qwen": "qwen", "mistral": "mistral", "moonshot": "kimi",
 }
 
-# (provider, harness) → lane de suscripción. Lo que no está acá es
-# PAYG/agregador ⇒ None. omp ausente a propósito (route pending, fj6i).
+# (raw route/provider id, harness) → lane de suscripción. La key es el id
+# CRUDO que configura la ruta en pi (no el provider canónico): 'openai-codex'
+# va por el endpoint de codex con auth ChatGPT (lane codex) mientras 'openai'
+# pelado es API PAYG — el provider canónico 'openai' no puede distinguirlos.
+# Lo que no está acá es PAYG/agregador ⇒ None. omp ausente a propósito
+# (route pending, fj6i): sus rutas no están probadas.
 _TAXONOMY_PLAN_RULES = {
-    ("z.ai", "pi"): "glm-plan",
-    ("qwen", "pi"): "qwen-token-plan-individual",
-    ("kimi", "pi"): "kimi-coding",
+    ("zai", "pi"): "glm-plan",                      # coding/paas/v4 directo
+    ("qwen-token-plan-individual", "pi"): "qwen-token-plan-individual",
+    ("kimi-coding", "pi"): "kimi-coding",
     ("minimax", "pi"): "minimax-token-plan",
-    ("openai", "codex"): "codex",
-    ("anthropic", "claude-cli"): "claude-cli",
-    ("google", "pi"): "gemini-cli",
+    ("openai-codex", "pi"): "codex",                # auth ChatGPT vía codex
+    ("openai-codex", "codex"): "codex",
+    ("anthropic", "claude-cli"): "claude-cli",      # sub del CLI Claude
+    ("google-gemini-cli", "pi"): "gemini-cli",      # auth Google AI Pro
+    ("gemini-cli", "pi"): "gemini-cli",
 }
 
 
 def taxonomy_provider(raw):
     """coffe-c15.5: valor entry.provider de pi → provider canónico.
-    Vacío/None → 'unknown' (fila sin telemetría de ruta)."""
+    Vacío/None → 'unknown' (fila sin telemetría de ruta). Ids desconocidos
+    pasan tal cual (proveedores futuros visibles, sin plan)."""
     if not raw:
         return "unknown"
     return _TAXONOMY_PROVIDER_MAP.get(raw, raw)
@@ -168,10 +175,13 @@ def taxonomy_provider_for_model(model, default):
     return _TAXONOMY_MODEL_PREFIX_MAP.get(prefix, default)
 
 
-def taxonomy_plan(provider, harness):
-    """coffe-c15.5: lane de suscripción para (provider, harness), o None.
-    Un plan solo reclama su propio canal; agregador y PAYG devuelven None."""
-    return _TAXONOMY_PLAN_RULES.get((provider, harness))
+def taxonomy_plan(raw_provider, harness):
+    """coffe-c15.5: lane de suscripción para (id CRUDO de ruta, harness),
+    o None. La lane sigue la RUTA configurada (pi entry.provider; para
+    omp el prefijo del model id): un plan solo reclama su propio canal.
+    agregador y PAYG devuelven None — p.ej. 'anthropic' desde pi es API
+    PAYG aunque ('anthropic','claude-cli') sea la sub del CLI (coffe-fj6i)."""
+    return _TAXONOMY_PLAN_RULES.get((raw_provider, harness))
 
 # coffe-dnx.1: mapeo modelo → (familia, versión) — FALLBACK (máquinas sin
 # config). Misma cadena de patrones que model_details() tenía hardcodeada
