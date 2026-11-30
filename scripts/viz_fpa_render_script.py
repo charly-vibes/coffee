@@ -165,7 +165,13 @@ _PAGE_SCRIPT_VIEWS = """  // ============ F6: vistas, tabs, top-5, export, share
     });
     if (open.length) p.set("open", open.join(","));
     if (closed.length) p.set("closed", closed.join(","));
-    return location.href.split("?")[0] + "?" + p.toString();
+    // coffe-tmm.7 (CORR-002): URL API — la query va ANTES de cualquier
+    // fragmento y la compartida es canónica sin hash de vista (el hash
+    // de un ancla detrás de la query no llega al otro navegador).
+    var u = new URL(location.href);
+    u.search = p.toString();
+    u.hash = "";
+    return u.href;
   }
   var shareBtn = document.getElementById("share-view");
   if (shareBtn) shareBtn.addEventListener("click", function () {

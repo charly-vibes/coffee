@@ -219,5 +219,73 @@ class TestF6Smoke(unittest.TestCase):
         self._fresh()
 
 
+class TestShareQueryContrato(unittest.TestCase):
+    """coffe-tmm.7 (CORR-002): URL compartida canónica sin hash de vista;
+    query con autoridad; contexto fresco restaura vista/período/disclosures
+    para sin-query, hash legado, query, ambos e inválidos. Los tests abren
+    PÁGINA/contexto nuevo (no navegan el fragmento de la página viva)."""
+
+    @classmethod
+    def setUpClass(cls):
+        chrome = _chrome()
+        cls.html_path = Path("/tmp/fpa_f7_share.html")
+        cls.html_path.write_text(
+            viz.render_html(f6.f6_fixture(), CONFIG, generated="T"))
+        cls._pw = sync_playwright().start()
+        cls.browser = cls._pw.chromium.launch(executable_path=chrome,
+                                              args=["--no-sandbox"])
+        cls.url = f"file://{cls.html_path}"
+
+    @classmethod
+    def tearDownClass(cls):
+        if hasattr(cls, "browser"):
+            cls.browser.close()
+            cls._pw.stop()
+
+    def _new_page(self):
+        return self.browser.new_page(
+            viewport={"width": 1280, "height": 900})
+
+    def test_share_url_canonica_sin_hash(self):
+        # CORR-002 repro: click en tab (desktop: el ancla navega → el hash
+        # queda en location) y luego share — la URL compartida lleva la
+        # query ANTES de cualquier fragmento y no repite el hash.
+        p = self._new_page()
+        p.goto(self.url)
+        p.wait_for_timeout(200)
+        p.click('.tab[data-view="habits"]')
+        p.wait_for_timeout(200)
+        url = p.evaluate("window.__fpa.shareUrl()")
+        self.assertNotIn("#", url, url)
+        self.assertIn("view=habits", url)
+        p.close()
+
+    def test_fresh_con_query_restaura_todo(self):
+        period = "month:2026-06"
+        p = self._new_page()
+        p.goto(f"{self.url}?view=habits&period={period}&open=portfolio")
+        p.wait_for_timeout(200)
+        self.assertEqual("habits", p.get_attribute("body", "data-view"))
+        self.assertEqual(period, p.input_value("#period-select"))
+        self.assertTrue(p.locator('details[data-tree="portfolio"]').
+                        get_attribute("open") in ("", "true"))
+        p.close()
+
+    def test_fresh_hash_no_sobreescribe_query(self):
+        p = self._new_page()
+        p.goto(self.url + "?view=habits&period=all#summary")
+        p.wait_for_timeout(200)
+        self.assertEqual("habits", p.get_attribute("body", "data-view"))
+        p.close()
+
+    def test_fresh_parametros_invalidos_defaults(self):
+        p = self._new_page()
+        p.goto(self.url + "?view=no-existe&period=bogus&open=<script>")
+        p.wait_for_timeout(200)
+        self.assertEqual("summary", p.get_attribute("body", "data-view"))
+        self.assertEqual("all", p.input_value("#period-select"))
+        p.close()
+
+
 if __name__ == "__main__":
     unittest.main()

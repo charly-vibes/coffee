@@ -281,6 +281,14 @@ en todo chart (client-side, sin librerías externas) y un control "Share view"
 que copia una URL con periodo, vista y expansión de árbol; al cargar, SHALL
 (debe) restaurar el estado e ignorar parámetros inválidos con defaults.
 
+coffe-tmm.7 (CORR-002): la URL compartida SHALL construirse con la URL API
+(vista/período/open/closed en el QUERY, antes de cualquier fragmento) y SHALL
+ser canónica sin hash de vista. El hash queda como fallback no-JS (anclas
+nativas) y no sobreescribe la query. Un contexto fresco de navegador SHALL
+restaurar exactamente vista, período y disclosures para URL sin query, con
+hash legado, con query, con ambos y con parámetros inválidos (cero pérdidas
+de estado).
+
 #### Scenario: export de tabla
 
 - **WHEN** el usuario activa "Export CSV" en una tabla
@@ -290,6 +298,12 @@ que copia una URL con periodo, vista y expansión de árbol; al cargar, SHALL
 
 - **WHEN** se abre la URL con parámetros de periodo/vista/expansión válidos
 - **THEN** el dashboard restaura exactamente ese estado
+
+#### Scenario: URL compartida canónica sin hash
+
+- **WHEN** la vista actual llegó por un ancla (p. ej. `#habits`) y se comparte
+- **THEN** la URL copiada lleva `?view=habits&period=…` sin `#habits`; en un
+  contexto fresco restaura vista y período (la query detrás de `#` no cuenta)
 
 #### Scenario: parámetros inválidos ignorados
 
