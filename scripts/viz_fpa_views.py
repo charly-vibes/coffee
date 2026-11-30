@@ -162,6 +162,10 @@ def build_views(report, cfg):
         view = {"label": label, "months": window, "has_prior": prior is not None,
                 "kpis": kpis_for_window(ing, window, prior)}
         view["trees"] = _view_trees(trees, window, prior, full)
+        # coffe-tmm.1: el claim usa exactamente la ventana del KPI
+        view["claims"] = build_claims(report, cfg, window)
+        view["claims_reason"] = "" if view["claims"] else (
+            "sin interacciones o sin coste efectivo en el período seleccionado")
         if not full:  # FPA-021/027: el drill Project→Model solo tiene totales
             view["limitation"] = ("el drill Project→Model solo está disponible "
                                   "para el periodo completo (no hay project-by-model por mes)")

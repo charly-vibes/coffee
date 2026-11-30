@@ -142,13 +142,18 @@ def build_headlines(report):
     )]
 
 
-def build_claims(report, cfg):
+def build_claims(report, cfg, window=None):
     """FPA-009: claims narrativos solo con métrica nombrada + threshold.
 
     Un claim se emite solo si la métrica es computable; el threshold viene de
     config y es *assumed*. Sin métrica → el claim no se renderiza.
+    coffe-tmm.1: `window` (lista de ym) restringe la métrica a EXACTAMENTE
+    los meses de la vista KPI seleccionada — el claim ya no conserva el
+    valor del período completo cuando se elige un mes.
     """
     months = [m for m in build_months(report) if m["has_data"]]
+    if window is not None:
+        months = [m for m in months if m["ym"] in window]
     interactions = sum(m["interactions"] for m in months)
     eff = sum(m["cost_effective"] for m in months)
     eff_prov = weakest_eff_prov(m["eff_prov"] for m in months)  # coffe-c15.3

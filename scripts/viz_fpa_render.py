@@ -142,6 +142,56 @@ def _marginalia(report, cfg):
                             "data")}
 
 
+def _period_text(report):
+    """Rango de fechas reales de los datos diarios (alcance declarado)."""
+    daily = sorted(report.get("daily") or {})
+    return f"{daily[0]} → {daily[-1]}" if daily else "n/a"
+
+
+def _scope_note(text, extra=""):
+    """coffe-tmm.1: los bloques de ventana fuente completa declaran su
+    alcance y que el selector de KPIs no los filtra."""
+    extra_html = f' — {esc_html(extra)}' if extra else ""
+    return (f'<p class="scope-note small" data-scope="block"'
+            f' title="el selector de KPIs no filtra este bloque">'
+            f'Alcance: {esc_html(text)}{extra_html}</p>')
+
+
+def _block_scope(model, report):
+    """Texto de alcance por bloque (coffe-tmm.1): fechas reales y la regla
+    del bloque (selector propio, tramo presupuestado, horizonte)."""
+    win = _period_text(report)
+    months_lbl = ", ".join(m["label"] for m in model["months"] if m["has_data"])
+    budget_rows = [r for r in model["budget"]["rows"] if r.get("in_budget")]
+    tramo = (f"{budget_rows[0]['ym']} → {budget_rows[-1]['ym']}"
+             if budget_rows else "ningún tramo presupuestado")
+    tabla = (f"{model['budget']['rows'][0]['ym']} → "
+             f"{model['budget']['rows'][-1]['ym']}")
+    fc = model["forecast"]
+    fc_scope = (f"corte de datos {report['metadata']['date_range']['end']}; "
+                f"proyectado: {', '.join(fc['future_months'])}"
+                if not fc.get("n_a_reason") else "sin forecast (n/a)")
+    bridge = model["bridge"]
+    br = (f"meses {bridge.get('prev_label', 'n/a')} → "
+          f"{bridge.get('cur_label', 'n/a')} (selector propio del bridge)"
+          if not bridge.get("n_a_reason") else "sin bridge (n/a)")
+    return {
+        "budget_bridge": (f"presupuesto: tramo presupuestado {tramo}; "
+                          f"tabla {tabla} (el selector de KPIs no lo filtra)"),
+        "bridge": br,
+        "f4": f"ventana fuente completa ({months_lbl}) — cada alerta cita su mes",
+        "recon": f"ventana fuente completa ({months_lbl}); ledger {win}",
+        "forecast": fc_scope,
+        "gasto": f"datos diarios {win} (el selector de KPIs no lo filtra)",
+        "f5": f"ventana fuente completa {win}",
+        "pareto": f"ventana fuente completa {win}",
+        "timeline": f"ventana fuente completa {win}",
+        "models": "selector propio (todo / YTD / mes) sobre la cohorte",
+        "energy": f"ventana fuente completa {win} (meses parciales sin anualizar)",
+        "notes": f"ventana fuente completa {win}",
+    }
+
+
 def _body_inner(model, report, cfg):
     """Cuerpo <main> (F2-F8) + numeración/export/tipografía (FPA-144, coffe-6lz)."""
     banner = _partial_banner(model)
@@ -149,12 +199,16 @@ def _body_inner(model, report, cfg):
     kpis_html, trees_html = _kpi_and_trees(model)
     blocks = _view_blocks(model, report, cfg)
     marginalia = _marginalia(report, cfg)
+    scope = _block_scope(model, report)
+    all_view = model["views"]["all"]
+    claims_inner = (claims_html
+                    or f'<p class="claim">n/a — {esc_html(all_view["claims_reason"])}</p>')
     body = f"""<main id="main">
   {banner}
   <section id="summary" class="fpa-view" aria-label="Resumen ejecutivo">
     <h2>¿Cuál es el estado de las cosas?</h2>
     {marginalia["summary"]}
-    {claims_html}
+    <div id="claims" data-scope="claims">{claims_inner}</div>
     <h2 class="sub">KPIs del periodo</h2>
     <div class="cards-grid" id="kpi-cards">{kpis_html}</div>
     <p class="small" id="view-limitation" hidden></p>
@@ -163,39 +217,48 @@ def _body_inner(model, report, cfg):
   <section id="cost" class="fpa-view" aria-label="Costo">
     <h2>¿Qué estoy gastando?</h2>
     {marginalia["cost"]}
+    {_scope_note(scope["budget_bridge"])}
     {blocks['budget_bridge']}
+    {_scope_note(scope["bridge"])}
     {blocks['f4']}
+    {_scope_note(scope["recon"])}
     {blocks['recon']}
   </section>
   <section id="gasto" class="fpa-view" aria-label="Gasto diario">
     <h2>¿Cuánto gasté hoy y en qué?</h2>
     {marginalia["gasto"]}
+    {_scope_note(scope["gasto"])}
     {blocks['gasto']}
   </section>
   <section id="breakdown" class="fpa-view" aria-label="Desglose">
     <h2>¿A dónde va el gasto?</h2>
     {marginalia["breakdown"]}
     <div id="tree-box">{trees_html}</div>
+    {_scope_note(scope["pareto"])}
     {blocks['pareto']}
   </section>
   <section id="models" class="fpa-view" aria-label="Modelos">
     <h2>¿Qué modelo me conviene?</h2>
     {marginalia["models"]}
+    {_scope_note(scope["models"])}
     {blocks['models']}
   </section>
   <section id="habits" class="fpa-view" aria-label="Hábitos">
     <h2>¿Cómo trabajo?</h2>
     {marginalia["habits"]}
+    {_scope_note(scope["f5"])}
     {blocks['f5']}
   </section>
   <section id="outlook" class="fpa-view" aria-label="Pronóstico">
     <h2>¿Qué viene después?</h2>
     {marginalia["outlook"]}
+    {_scope_note(scope["forecast"])}
     {blocks['forecast']}
   </section>
   <section id="energy" class="fpa-view" aria-label="Energía">
     <h2>¿Cuánta energía consume?</h2>
     {marginalia["energy"]}
+    {_scope_note(scope["energy"])}
     {blocks['energy']}
   </section>
   <section id="data" class="fpa-view" aria-label="Datos y método">

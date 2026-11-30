@@ -140,10 +140,13 @@ def fig(value_html, provenance, extra_cls=""):
 
 
 def claim_html(c):
-    """FPA-009: claim con métrica y threshold visibles (con provenance)."""
+    """FPA-009: claim con métrica y threshold visibles (con provenance).
+    coffe-c15.3: la métrica lleva su provenance real (eslabón más débil del
+    coste efectivo que la compone), nunca 'reported' de mentira."""
+    mprov = c.get("metric_provenance", "reported")
     return (f'<p class="claim">{c["verdict"]} <strong>{c["text"]}</strong> '
             f'— métrica: <em>{c["metric_name"]}</em> '
-            + fig(fmt_usd(c["metric_value"]), "reported") + prov_tag("reported")
+            + fig(fmt_usd(c["metric_value"]), mprov) + prov_tag(mprov)
             + ' · umbral: '
             + fig(fmt_usd(c["threshold"]), c["threshold_provenance"])
             + prov_tag(c["threshold_provenance"]) + '</p>')

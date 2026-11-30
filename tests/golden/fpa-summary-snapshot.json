@@ -2298,6 +2298,18 @@
   },
   "views": {
     "all": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 20.94140497856021,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -9675,6 +9687,8 @@
       }
     },
     "month:2025-12": {
+      "claims": [],
+      "claims_reason": "sin interacciones o sin coste efectivo en el período seleccionado",
       "has_prior": false,
       "kpis": [
         {
@@ -12928,6 +12942,8 @@
       }
     },
     "month:2026-01": {
+      "claims": [],
+      "claims_reason": "sin interacciones o sin coste efectivo en el período seleccionado",
       "has_prior": true,
       "kpis": [
         {
@@ -16181,6 +16197,8 @@
       }
     },
     "month:2026-02": {
+      "claims": [],
+      "claims_reason": "sin interacciones o sin coste efectivo en el período seleccionado",
       "has_prior": true,
       "kpis": [
         {
@@ -19434,6 +19452,18 @@
       }
     },
     "month:2026-03": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 1.4505494505494505,
+          "text": "Coste por 1k dentro del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✔"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -22687,6 +22717,18 @@
       }
     },
     "month:2026-04": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 75.34981221067342,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -25940,6 +25982,18 @@
       }
     },
     "month:2026-05": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 67.2795803909993,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -29193,6 +29247,18 @@
       }
     },
     "month:2026-06": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 42.432588820738346,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -32446,6 +32512,18 @@
       }
     },
     "month:2026-07": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 5.316404969215636,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -35699,6 +35777,18 @@
       }
     },
     "month:2026-08": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 4.058164354322305,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -38952,6 +39042,18 @@
       }
     },
     "month:2026-09": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 2.603579628470048,
+          "text": "Coste por 1k dentro del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✔"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -42205,6 +42307,18 @@
       }
     },
     "month:2026-10": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 4.237472034720155,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -45454,6 +45568,8 @@
       }
     },
     "q:2025Q4": {
+      "claims": [],
+      "claims_reason": "sin interacciones o sin coste efectivo en el período seleccionado",
       "has_prior": false,
       "kpis": [
         {
@@ -48707,6 +48823,18 @@
       }
     },
     "q:2026Q1": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 0.3006833712984055,
+          "text": "Coste por 1k dentro del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✔"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -51962,6 +52090,18 @@
       }
     },
     "q:2026Q2": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 66.88383170150834,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -55217,6 +55357,18 @@
       }
     },
     "q:2026Q3": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 4.190444987192471,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -58472,6 +58624,18 @@
       }
     },
     "q:2026Q4": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 4.237472034720155,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -61721,6 +61885,8 @@
       }
     },
     "range:2025-12..2026-01": {
+      "claims": [],
+      "claims_reason": "sin interacciones o sin coste efectivo en el período seleccionado",
       "has_prior": false,
       "kpis": [
         {
@@ -64975,6 +65141,8 @@
       }
     },
     "range:2025-12..2026-02": {
+      "claims": [],
+      "claims_reason": "sin interacciones o sin coste efectivo en el período seleccionado",
       "has_prior": false,
       "kpis": [
         {
@@ -68230,6 +68398,18 @@
       }
     },
     "range:2025-12..2026-03": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 0.29959146618247845,
+          "text": "Coste por 1k dentro del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✔"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -71486,6 +71666,18 @@
       }
     },
     "range:2025-12..2026-04": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 68.76299749013984,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -74743,6 +74935,18 @@
       }
     },
     "range:2025-12..2026-05": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 67.81811344768737,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -78001,6 +78205,18 @@
       }
     },
     "range:2025-12..2026-06": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 64.99800727665428,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -81260,6 +81476,18 @@
       }
     },
     "range:2025-12..2026-07": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 40.304188240968934,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -84520,6 +84748,18 @@
       }
     },
     "range:2025-12..2026-08": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 38.3659230829594,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -87781,6 +88021,18 @@
       }
     },
     "range:2025-12..2026-09": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 30.687151620402787,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -91043,6 +91295,18 @@
       }
     },
     "range:2025-12..2026-10": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 20.94140497856021,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -94306,6 +94570,8 @@
       }
     },
     "range:2026-01..2026-02": {
+      "claims": [],
+      "claims_reason": "sin interacciones o sin coste efectivo en el período seleccionado",
       "has_prior": false,
       "kpis": [
         {
@@ -97560,6 +97826,18 @@
       }
     },
     "range:2026-01..2026-03": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 0.3006833712984055,
+          "text": "Coste por 1k dentro del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✔"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -100815,6 +101093,18 @@
       }
     },
     "range:2026-01..2026-04": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 68.78492009723827,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -104071,6 +104361,18 @@
       }
     },
     "range:2026-01..2026-05": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 67.82596117684497,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -107328,6 +107630,18 @@
       }
     },
     "range:2026-01..2026-06": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 65.00469302475088,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -110586,6 +110900,18 @@
       }
     },
     "range:2026-01..2026-07": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 40.30661852826121,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -113845,6 +114171,18 @@
       }
     },
     "range:2026-01..2026-08": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 38.368112778146376,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -117105,6 +117443,18 @@
       }
     },
     "range:2026-01..2026-09": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 30.688526978044443,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -120366,6 +120716,18 @@
       }
     },
     "range:2026-01..2026-10": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 20.941997707363328,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -123628,6 +123990,18 @@
       }
     },
     "range:2026-02..2026-03": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 0.5621805792163544,
+          "text": "Coste por 1k dentro del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✔"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -126882,6 +127256,18 @@
       }
     },
     "range:2026-02..2026-04": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 71.7023928215354,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -130137,6 +130523,18 @@
       }
     },
     "range:2026-02..2026-05": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 68.84265852333623,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -133393,6 +133791,18 @@
       }
     },
     "range:2026-02..2026-06": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 65.8694009432733,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -136650,6 +137060,18 @@
       }
     },
     "range:2026-02..2026-07": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 40.6192082155987,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -139908,6 +140330,18 @@
       }
     },
     "range:2026-02..2026-08": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 38.64963923304683,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -143167,6 +143601,18 @@
       }
     },
     "range:2026-02..2026-09": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 30.86507471432757,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -146427,6 +146873,18 @@
       }
     },
     "range:2026-02..2026-10": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 21.01792112149931,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -149688,6 +150146,18 @@
       }
     },
     "range:2026-03..2026-04": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 73.9099901511583,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -152942,6 +153412,18 @@
       }
     },
     "range:2026-03..2026-05": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 69.57711368964596,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -156197,6 +156679,18 @@
       }
     },
     "range:2026-03..2026-06": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 66.492273295193,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -159453,6 +159947,18 @@
       }
     },
     "range:2026-03..2026-07": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 40.842262836718014,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -162710,6 +163216,18 @@
       }
     },
     "range:2026-03..2026-08": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 38.85038539612364,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -165968,6 +166486,18 @@
       }
     },
     "range:2026-03..2026-09": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 30.990625548068813,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -169227,6 +169757,18 @@
       }
     },
     "range:2026-03..2026-10": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 21.07171845185544,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -172487,6 +173029,18 @@
       }
     },
     "range:2026-04..2026-05": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 70.04018584084018,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -175741,6 +176295,18 @@
       }
     },
     "range:2026-04..2026-06": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 66.88383170150834,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -178996,6 +179562,18 @@
       }
     },
     "range:2026-04..2026-07": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 40.97962874967427,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -182252,6 +182830,18 @@
       }
     },
     "range:2026-04..2026-08": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 38.973719686317715,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -185509,6 +186099,18 @@
       }
     },
     "range:2026-04..2026-09": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 31.066862542682443,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -188767,6 +189369,18 @@
       }
     },
     "range:2026-04..2026-10": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 21.103551804427898,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -192026,6 +192640,18 @@
       }
     },
     "range:2026-05..2026-06": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 63.20413044303557,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -195280,6 +195906,18 @@
       }
     },
     "range:2026-05..2026-07": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 33.66406395240751,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -198535,6 +199173,18 @@
       }
     },
     "range:2026-05..2026-08": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 31.735548680871773,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -201791,6 +202441,18 @@
       }
     },
     "range:2026-05..2026-09": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 24.456924200151235,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -205048,6 +205710,18 @@
       }
     },
     "range:2026-05..2026-10": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 16.280697803541823,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -208306,6 +208980,18 @@
       }
     },
     "range:2026-06..2026-07": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 10.364028392011205,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -211560,6 +212246,18 @@
       }
     },
     "range:2026-06..2026-08": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 9.698599282044064,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -214815,6 +215513,18 @@
       }
     },
     "range:2026-06..2026-09": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 7.212036977771276,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -218071,6 +218781,18 @@
       }
     },
     "range:2026-06..2026-10": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 5.761088473607794,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -221328,6 +222050,18 @@
       }
     },
     "range:2026-07..2026-08": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 5.165240247459693,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -224582,6 +225316,18 @@
       }
     },
     "range:2026-07..2026-09": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 4.190444987192471,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -227837,6 +228583,18 @@
       }
     },
     "range:2026-07..2026-10": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 4.214351610053254,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -231093,6 +231851,18 @@
       }
     },
     "range:2026-08..2026-09": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 2.8415240921787714,
+          "text": "Coste por 1k dentro del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✔"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -234347,6 +235117,18 @@
       }
     },
     "range:2026-08..2026-10": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 3.8109367811110144,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -237602,6 +238384,18 @@
       }
     },
     "range:2026-09..2026-10": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 3.797929461309002,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": true,
       "kpis": [
         {
@@ -240856,6 +241650,8 @@
       }
     },
     "year:2025": {
+      "claims": [],
+      "claims_reason": "sin interacciones o sin coste efectivo en el período seleccionado",
       "has_prior": false,
       "kpis": [
         {
@@ -244109,6 +244905,18 @@
       }
     },
     "year:2026": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 20.941997707363328,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {
@@ -247371,6 +248179,8 @@
       }
     },
     "ytd:2025": {
+      "claims": [],
+      "claims_reason": "sin interacciones o sin coste efectivo en el período seleccionado",
       "has_prior": false,
       "kpis": [
         {
@@ -250624,6 +251434,18 @@
       }
     },
     "ytd:2026": {
+      "claims": [
+        {
+          "metric_name": "coste por 1k interacciones",
+          "metric_provenance": "missing",
+          "metric_value": 20.941997707363328,
+          "text": "Coste por 1k por encima del objetivo",
+          "threshold": 3.0,
+          "threshold_provenance": "assumed",
+          "verdict": "✘"
+        }
+      ],
+      "claims_reason": "",
       "has_prior": false,
       "kpis": [
         {

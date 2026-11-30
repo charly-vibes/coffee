@@ -95,10 +95,29 @@ renderizarse un bloque separado de headline cards que duplique la banda.
 El Dashboard SHALL (debe) mostrar un claim narrativo solo si se computa de una
 métrica nombrada y un threshold, ambos visibles junto al claim.
 
+coffe-tmm.1 (CORR-001, contrato acotado — no introduce filtrado global): el
+claim SHALL recompute su métrica con EXACTAMENTE la ventana del KPI
+seleccionado; sin datos en esa ventana el claim muestra n/a con razón y no se
+fabrica. Los bloques de ventana fuente completa (alertas, economía de planes,
+hábitos, energía, reconciliación, presupuesto, bridge, forecast, gasto
+diario) SHALL declarar su alcance efectivo (fechas reales y qué selector los
+gobierna); el selector de KPIs no los filtra. Las alertas incluyen además el
+mes específico de su evidencia; el presupuesto declara tramo presupuestado y
+período de su tabla; el bridge declara los dos meses de su selector propio;
+el forecast distingue corte de datos, mes parcial y meses proyectados del
+período KPI.
+
 #### Scenario: claim sin soporte se rechaza
 
 - **WHEN** el generador evalúa un claim sin métrica+threshold asociados
 - **THEN** el claim no se renderiza
+
+#### Scenario: claim sigue el período seleccionado
+
+- **WHEN** se selecciona un mes y el KPI coste/1k cambia
+- **THEN** el claim recomputa métrica, veredicto y provenance con los mismos
+  meses que el KPI (cero inconsistencias KPI/claim en todo, un mes, rango
+  multi-mes y sin datos)
 
 ### Requirement: árboles con roll-up verificado
 

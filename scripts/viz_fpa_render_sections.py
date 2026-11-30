@@ -76,10 +76,39 @@ _PAGE_SCRIPT_UI = """(function () {
     return '<tr class="trow" data-key="' + esc(row.key) + '"><td>' + label + '</td>' + cells + '</tr>'
       + row.children.map(function (c) { return treeRows(c, isTime, depth + 1); }).join("");
   }
+  function claimHtml(c) {
+    // coffe-tmm.1: espejo JS de claim_html — métrica recomputada con la
+    // ventana del KPI; provenance de la métrica, nunca 'reported' de mentira
+    var prov = c.metric_provenance || "reported";
+    var val = c.metric_value.toLocaleString("en-US",
+      {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    var thr = c.threshold.toLocaleString("en-US",
+      {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    return '<p class="claim">' + c.verdict + ' <strong>' + esc(c.text) + '</strong>'
+      + ' — métrica: <em>' + esc(c.metric_name) + '</em> '
+      + '<span class="fig" data-provenance="' + prov + '">$' + val + '</span>'
+      + '<span class="prov-tag" title="procedencia: ' + prov + '">' + prov + '</span>'
+      + ' · umbral: '
+      + '<span class="fig" data-provenance="' + c.threshold_provenance + '">$' + thr + '</span>'
+      + '<span class="prov-tag" title="procedencia: ' + c.threshold_provenance + '">'
+      + c.threshold_provenance + '</span></p>';
+  }
   function renderView(key) {
     var v = MODEL.views[key];
     if (!v) return;
     document.getElementById("kpi-cards").innerHTML = v.kpis.map(kpiCard).join("");
+    // coffe-tmm.1: el claim sigue el período seleccionado (misma ventana)
+    var cl = document.getElementById("claims");
+    if (cl) {
+      // coffe-tmm.1: en ventanas ≠ todo el período, el claim declara su
+      // alcance (CORR-001); el default 'all' no gasta línea de viewport.
+      var scopeNote = (key !== "all")
+        ? '<p class="scope-note small" data-scope="claims">Período: '
+          + esc(v.label) + '</p>' : "";
+      cl.innerHTML = (v.claims.map(claimHtml).join("")
+           || '<p class="claim">n/a — ' + esc(v.claims_reason || "sin datos")
+              + '</p>') + scopeNote;
+    }
     var lim = document.getElementById("view-limitation");
     if (v.limitation) { lim.textContent = "Limitación: " + v.limitation; lim.hidden = false; }
     else lim.hidden = true;

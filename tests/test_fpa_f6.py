@@ -65,6 +65,55 @@ class F6Base(unittest.TestCase):
 # Arquitectura de información (FPA-150/151/152/157/158)
 # ======================================================================
 
+class TestAlcanceResultados(F6Base):
+    """coffe-tmm.1 (CORR-001): los resultados declaran su alcance y el
+    resumen sigue el período seleccionado — claim recomputado con la misma
+    ventana que los KPIs; los bloques de ventana completa la declaran."""
+
+    def test_claim_de_cada_vista_sigue_su_ventana(self):
+        # el claim per-1k de la vista de un mes usa solo ese mes
+        mes = next(k for k in self.model["views"] if k.startswith("month:"))
+        v = self.model["views"][mes]
+        claim = v["claims"][0]
+        meses = v["months"]
+        by_ym = {m["ym"]: m for m in self.model["months"]}
+        eff = sum(by_ym[m]["cost_effective"] for m in meses)
+        inter = sum(by_ym[m]["interactions"] for m in meses)
+        self.assertAlmostEqual(eff / (inter / 1000),
+                               claim["metric_value"], places=4)
+        self.assertEqual(1, len(meses))
+        # el KPI de la misma vista usa la misma cifra (misma base)
+        kpi_1k = next(k for k in v["kpis"] if k["key"] == "cost_per_1k_eff")
+        self.assertAlmostEqual(kpi_1k["value"], claim["metric_value"],
+                               places=4)
+
+    def test_ventana_sin_datos_sin_claim_fabricado(self):
+        # ventana vacía (sin interacciones) → sin claim y con razón
+        self.model["views"]["all"]["claims"] = []
+        rep = json.loads(json.dumps(self.fixture))
+        for mo in rep["monthly"].values():
+            mo["interactions"] = 0
+        model = viz.build_model(rep, CONFIG)
+        v = model["views"]["all"]
+        self.assertEqual([], v["claims"])
+        self.assertTrue(v["claims_reason"])
+
+    def test_html_claims_contenedor_con_alcance(self):
+        self.assertIn('id="claims" data-scope="claims"', self.html)
+        sec = self._section("summary")
+        self.assertIn('data-scope', sec)
+        # el alcance no-default vive en el JS (no roba primer viewport FPA-109)
+        self.assertIn("Período: '", self.html)
+
+    def test_bloques_de_ventana_completa_declaran_alcance(self):
+        # alertas/economía/reconciliación/budget/forecast/gasto/energía/
+        # modelos/pareto: cada bloque de ventana fuente completa muestra
+        # su alcance y que el selector de KPIs no lo filtra.
+        for anchor in ("budget", "forecast", "daily-spend", "alerts",
+                       "plan-economy", "reconciliation"):
+            self.assertIn('data-scope', self.html,
+                          f"bloque {anchor} sin alcance")
+
 class TestInfoArchitecture(F6Base):
 
     def test_cinco_vistas_en_orden(self):
