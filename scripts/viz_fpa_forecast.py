@@ -204,8 +204,13 @@ def build_outlook(report, cfg, fc):
     actual_cash = sum(m["cost_cash"] for m in months)
     actual_eff = sum(m["cost_effective"] for m in months)
     rem = fc["remainder"]
-    projected_cash = actual_cash + rem["cash"] + sum(r["cash"] for r in fc["rows"])
-    projected_eff = actual_eff + rem["eff"] + sum(r["eff"] for r in fc["rows"])
+    # coffe-9w0: regen el último día del mes ⇒ mes completo, sin resto
+    # parcial (FPA-075): el proyectado es el real + los meses futuros.
+    projected_cash = actual_cash + sum(r["cash"] for r in fc["rows"])
+    projected_eff = actual_eff + sum(r["eff"] for r in fc["rows"])
+    if rem is not None:
+        projected_cash += rem["cash"]
+        projected_eff += rem["eff"]
     budget_cash, budget_eff = _outlook_budget(cfg, report, fc)
     var_cash = projected_cash - budget_cash
     var_eff = projected_eff - budget_eff

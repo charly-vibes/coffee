@@ -167,7 +167,7 @@ def _session_stats(sessions, commands=None):
             "claude-cli: sesión con herramienta Agent (subagentes); "
             "amp: autónomo por definición (has_agent=True); "
             "pi: sin señal de subagentes (has_agent=False); "
-            "omp: sin señal de subagentes (has_agent=False)"),
+            f"omp: {OMP_AGENT_SEMANTICS}"),
         "by_tool": defaultdict(lambda: {
             "total": 0, "with_agent": 0,
             "resets": {"signal": "", "count": 0}}),

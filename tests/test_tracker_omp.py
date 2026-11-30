@@ -82,6 +82,26 @@ def write_session(tmp, lines, proj="-para-areas-dev-gh-charly-coffee",
 CWD_COFFEE = "/var/home/sasha/para/areas/dev/gh/charly/coffee"
 CWD_FUERA = "/var/home/sasha/para/areas/dev/gh/at/catherine"
 
+
+def subagent_session_line(
+        parent_name="2026-11-11T15-27-59-682Z_01a1cb39.jsonl",
+        cwd=CWD_COFFEE):
+    """Record session de un subagente anidado (formato real 2026-11-11)."""
+    return {"type": "session", "version": 3, "id": SID + "-sub",
+            "timestamp": TS_SESSION, "cwd": cwd,
+            "parentSession": f"/omp/sessions/{parent_name}"}
+
+
+def write_subagent(tmp, lines, proj="-para-areas-dev-gh-charly-coffee",
+                   sess_dir="2026-11-11T15-27-59-682Z_01a1cb39",
+                   name="Planner.jsonl"):
+    """Subagente anidado: <proj>/<sess-dir>/<name>.jsonl (coffe-c15.1)."""
+    d = tmp / proj / sess_dir
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / name
+    p.write_text("\n".join(json.dumps(l) for l in lines) + "\n")
+    return p
+
 BASE_LINES = [
     {"type": "session", "version": 3, "id": SID, "timestamp": TS_SESSION,
      "cwd": CWD_COFFEE},
@@ -171,6 +191,47 @@ class TestExtractOmp(OmpTestBase):
             rows, _ = ut.extract_omp(sessions_dir=Path(td))
             self.assertEqual(len(rows), 1)
             self.assertGreater(rows[0]["cost_effective"], 0)
+
+    def test_nested_subagent_calls_enter_exactly_once(self):
+        # coffe-c15.1: el nivel anidado entra; una llamada espejo
+        # (mismo timestamp+model que el padre) se integra una sola vez.
+        with tempfile.TemporaryDirectory() as td:
+            write_session(Path(td), BASE_LINES)
+            espejo = model_usage_line("2026-11-11T15:29:01.000Z",
+                                      purpose="task-completion-probe")
+            write_subagent(Path(td), [
+                subagent_session_line(),
+                assistant_msg_line("2026-11-11T15:30:00.000Z", (5000, 200),
+                                   cost=0.001),
+                espejo,
+            ])
+            rows, excluded = ut.extract_omp(sessions_dir=Path(td))
+            self.assertEqual(len(excluded), 0)
+            # 2 assistant + 1 model_usage (padre) + 1 assistant (hijo);
+            # el model_usage espejo del hijo se deduplica contra el padre.
+            self.assertEqual(len(rows), 4)
+            self.assertEqual(
+                len([r for r in rows if r["kind"] == "aux_model_call"]), 1)
+            self.assertTrue(
+                any(r["session_file"] == "Planner.jsonl" for r in rows))
+
+    def test_nested_subagent_sessions_counted_and_flagged(self):
+        with tempfile.TemporaryDirectory() as td:
+            write_session(Path(td), BASE_LINES)
+            write_subagent(Path(td), [
+                subagent_session_line(),
+                assistant_msg_line("2026-11-11T15:30:00.000Z", (5000, 200)),
+            ])
+            sessions = ut.extract_omp_sessions(sessions_dir=Path(td))
+            self.assertEqual(len(sessions), 2)
+            by_src = {s["session_file"]: s for s in sessions}
+            sub = by_src["Planner.jsonl"]
+            self.assertTrue(sub["has_agent"])          # es un subagente
+            self.assertEqual(sub["n_turns"], 1)
+            parent = by_src["2026-11-11T15-27-59-682Z_01a1cb39.jsonl"]
+            self.assertTrue(parent["has_agent"])       # su padre lo sabe
+            self.assertIn("subagente", ut.OMP_AGENT_SEMANTICS)
+
 
     def test_window_filter(self):
         from datetime import date

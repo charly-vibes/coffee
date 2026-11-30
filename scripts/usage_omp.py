@@ -33,6 +33,7 @@ class _OmpScan:
 
     def __init__(self):
         self.cwd = None
+        self.parent_session = None  # coffe-c15.1: subagente → archivo padre
         self.session_ts = None
         self.first_ts = None
         self.last_ts = None
@@ -57,6 +58,7 @@ class _OmpScan:
         if typ == "session":
             self.cwd = entry.get("cwd") or self.cwd
             self.session_ts = ts or self.session_ts
+            self.parent_session = entry.get("parentSession") or self.parent_session
         elif typ == "message":
             self.message(entry, ts)
         elif typ == "model_usage":
@@ -96,6 +98,7 @@ class _OmpScan:
     def meta(self):
         return {
             "cwd": self.cwd, "session_ts": self.session_ts,
+            "parent_session": self.parent_session,
             "first_ts": self.first_ts, "last_ts": self.last_ts,
             "first_raw": self.first_raw, "last_raw": self.last_raw,
             "user_ts": self.user_ts, "n_errors": self.n_errors,
@@ -191,18 +194,16 @@ def _omp_call_row(ts, call, proj, fname):
     }
 
 
-def _omp_calls_rows(f, calls, proj, rows):
-    for ts, model, usage, kind in calls:
-        if not in_window(ts):
-            continue  # coffe-snj: ventana
-        rows.append(_omp_call_row(ts, (model, usage, kind), proj, f.name))
-    return rows
-
-
 def _omp_session_rows(sd, ctx):
-    """ctx = (skipped, kinds, excluded_rows, rows)."""
+    """ctx = (skipped, kinds, excluded_rows, rows). Coffe-c15.1: además del
+    archivo directo (<sd>/<ts>_<uuid>.jsonl) camina el nivel anidado
+    (<sd>/<ts>_<uuid>/<Subagente>.jsonl). Dedupe (ts, model) dentro del
+    sd: si el padre espejara una llamada del hijo, entra una sola vez
+    (medido 2026-11-30: 0 colisiones exactas en 177k llamadas, el espejo
+    por segundo es coincidencia, no doble facturación)."""
     skipped, kinds, excluded_rows, rows = ctx
-    for f in sorted(sd.glob("*.jsonl")):
+    seen = set()
+    for f in sorted(sd.glob("*.jsonl")) + sorted(sd.glob("*/*.jsonl")):
         try:
             meta, calls = _omp_scan(f)
         except OSError as e:
@@ -217,7 +218,14 @@ def _omp_session_rows(sd, ctx):
         if kinds is not None:
             _omp_user_kinds(meta["user_ts"], kinds)
         proj = amp_proj_from_uri(cwd) or "omp-unknown"
-        _omp_calls_rows(f, calls, proj, rows)
+        for ts, model, usage, kind in calls:
+            if not in_window(ts):
+                continue  # coffe-snj: ventana
+            key = (ts.isoformat(), model)
+            if key in seen:
+                continue  # coffe-c15.1: una sola vez
+            seen.add(key)
+            rows.append(_omp_call_row(ts, (model, usage, kind), proj, f.name))
     return rows
 
 

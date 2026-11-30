@@ -99,10 +99,14 @@ class TestMonthsMeta(unittest.TestCase):
         end = REPORT["metadata"]["date_range"]["end"]
         meta = viz.build_months(REPORT)
         ultimo = [m for m in meta if m["ym"] == end[:7]][0]
-        self.assertTrue(ultimo["partial"])
-        self.assertEqual(int(end[8:10]), ultimo["elapsed"])
         y, mo = map(int, ultimo["ym"].split("-"))
-        self.assertEqual(calendar.monthrange(y, mo)[1], ultimo["total_days"])
+        total = calendar.monthrange(y, mo)[1]
+        self.assertEqual(total, ultimo["total_days"])
+        # coffe-9w0: coherente con el borde — regen el último día del mes
+        # ⇒ mes completo (partial=False), cualquier otro día ⇒ parcial.
+        self.assertEqual(ultimo["partial"], int(end[8:10]) < total)
+        self.assertEqual(ultimo["elapsed"],
+                         int(end[8:10]) if ultimo["partial"] else total)
 
     def test_meses_completos_no_parciales(self):
         end = REPORT["metadata"]["date_range"]["end"]
