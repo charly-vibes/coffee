@@ -193,7 +193,14 @@ def _period_figs(md, projs):
     }
 
 
-def _dashboard_cash(report):
+def _dashboard_months(report):
+    """Meses has_data — la MISMA base que el dashboard para headline
+    (build_months: interactions > 0)."""
+    return {ym for ym, mo in (report.get("monthly") or {}).items()
+            if (mo.get("interactions") or 0) > 0}
+
+
+def _dashboard_cash(report, months=None):
     """(cash, provenance) del periodo — la MISMA regla que build_months()
     del dashboard (coffe-tmm.8): con ledger *reported* usa el ledger por
     mes (charges_real_by_month, refund ya descontado); sin ledger cae a la
@@ -201,8 +208,7 @@ def _dashboard_cash(report):
     tracker como pago real."""
     md = report.get("metadata") or {}
     by_month = report.get("charges_real_by_month") or {}
-    months = {ym for ym, mo in (report.get("monthly") or {}).items()
-              if (mo.get("interactions") or 0) > 0}
+    months = months if months is not None else _dashboard_months(report)
     if md.get("charges_provenance") == "reported" and isinstance(by_month, dict):
         cash = round(sum(pv.get(ym, 0.0) or 0.0
                          for pv in by_month.values()
@@ -218,9 +224,15 @@ def _headline_money_figs(md, report):
 
     coffe-tmm.8: el cash es el del ledger que usa el dashboard, no
     metadata.cost_total_real (el tracker real mezcla fees implícitos).
+    Ro5 EDGE-002: el efectivo usa la misma base has_data que el headline
+    del dashboard, no el total de metadata (que incluye meses sin
+    interacciones).
     """
-    eff = md.get("cost_total_effective") or 0.0
-    real, real_prov = _dashboard_cash(report)
+    months = _dashboard_months(report)
+    monthly = report.get("monthly") or {}
+    eff = round(sum((monthly[ym].get("cost_effective") or 0.0)
+                    for ym in months), 2)
+    real, real_prov = _dashboard_cash(report, months)
     inter = md.get("total_interactions") or 0
     return {
         "efectivo_total": _money(eff),

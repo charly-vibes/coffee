@@ -59,6 +59,19 @@ puede etiquetarse *reported*. El reporte SHALL emitir por mes y en metadata
 - **THEN** el tag del mes (y de cualquier cifra que derive de él) es
   *assumed*, y el reporte expone la mezcla en `cost_provenance`
 
+#### Scenario: relación con los vocabularios por sesión y por modelo
+
+- **WHEN** un consumidor compara `cost_provenance` (filas/mes/metadata,
+  coffe-c15.3) con `session_spend[].cost_provenance` (reported/mixed/
+  estimated, coffe-dnx.2) o con la fila pi `cost_reported`
+- **THEN** distingue los tres niveles: la fila pi `cost_reported` marca
+  SOLO `totalFromProvider:true` (provider facturó); el
+  `cost_provenance` de sesión deriva de ese flag por sesión
+  (reported/mixed/estimated); el `cost_provenance` canónico de
+  c15.3 describe el ORIGEN del valor por registro (reported/derived/
+  assumed/missing) y alimenta los agregados. Son tres campos distintos
+  con semántica documentada aquí; ninguno puede re-etiquetar a otro.
+
 ### Requirement: meses parciales marcados
 
 Cuando la última fecha del reporte cae antes del fin de su mes, el Dashboard SHALL

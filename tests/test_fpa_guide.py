@@ -243,12 +243,28 @@ class TestFiguresDerivadas(unittest.TestCase):
     def test_figuras_del_reporte(self):
         figs = guide.derive_figures(REPORT, CONFIG)
         md = REPORT["metadata"]
-        self.assertEqual(f"${md['cost_total_effective']:,.2f}",
-                         figs["efectivo_total"])
+        # Ro5 EDGE-002: base has_data (igual que el headline del dashboard),
+        # no metadata.cost_total_effective (suma de buckets sin redondear)
+        eff = sum(mo["cost_effective"] for mo in REPORT["monthly"].values()
+                  if mo["interactions"] > 0)
+        self.assertEqual(f"${eff:,.2f}", figs["efectivo_total"])
         self.assertEqual(f"{md['total_interactions']:,}",
                          figs["interacciones_total"])
         self.assertEqual(str(REPORT["sessions"]["total_sessions"]),
                          figs["sesiones_total"].replace(",", ""))
+
+    def test_efectivo_misma_base_que_el_dashboard(self):
+        # EDGE (Ro5): mes con coste pero 0 interacciones — el dashboard
+        # headline suma solo meses has_data; la guía no puede divergir.
+        rep = json.loads(json.dumps(REPORT))
+        rep["monthly"]["2026-06"]["interactions"] = 0
+        rep["monthly"]["2026-06"]["cost_effective"] = 5.0
+        figs = guide.derive_figures(rep, CONFIG)
+        heads = {h["key"]: h
+                 for h in viz.build_model(rep, CONFIG)["headlines"]}
+        self.assertEqual(heads["cost_effective"]["display"],
+                         figs["efectivo_total"])
+        self.assertNotEqual("$5.00", figs["efectivo_total"])
 
     def test_cash_real_igual_al_dashboard(self):
         """coffe-tmm.8: cash_real_total/apalancamiento de la guía usan la
