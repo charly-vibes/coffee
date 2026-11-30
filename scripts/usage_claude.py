@@ -277,9 +277,8 @@ def extract_claude(skipped=None, kinds=None, excluded=None):
     return merged, excluded_rows
 
 
-_PI_TOOL_MAP = {"openai-codex": "codex", "claude-cli": "claude-cli",
-                "google-gemini-cli": "gemini-cli", "gemini-cli": "gemini-cli",
-                "openrouter": "openrouter", "github-copilot": "copilot",
-                "anthropic": "claude-cli"}
+# coffe-c15.5: el viejo _PI_TOOL_MAP fue eliminado — tool es SOLO el harness;
+# el provider/lane se derivan con taxonomy_provider/taxonomy_plan
+# (usage_state) desde el entry.provider crudo.
 
 usage_state._link(globals())

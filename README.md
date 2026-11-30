@@ -91,7 +91,8 @@ Reglas (evidencia de rutas en `ak/ryan archive/catitas/data/raw/subscription-sub
 - El campo `tool` es SOLO el harness — pi ya no filtra `openrouter`/`copilot`/etc. dentro de `tool`; el router va en `provider`.
 - Un agregador (openrouter, opencode-zen) o una API PAYG (anthropic directa desde pi) **nunca declara plan** (`plan: null`) — un plan solo reclama su propio canal (coffe-fj6i).
 - omp no registra provider: el proveedor se deriva del prefijo del model id (`z-ai/` → `z.ai`), y los model ids pelados (`glm-5.3-flash`) van al gateway del harness (`opencode-zen` — evidencia 2026-11-30). omp no declara plan todavía: decidirlo exige la dimensión route de coffe-fj6i.
-- Emisión: buckets (`hourly`/`daily`/`monthly`/`projects`) llevan `providers` + `plans`; `monthly` además `providers`/`plans` con coste; `session_spend` lleva `providers` (dict) y `plan` (único, `null` si mezcla plan+PAYG).
+- Emisión: buckets (`hourly`/`daily`/`projects`) llevan `providers` + `plans` como contadores `{nombre: n}`; en `monthly` ambos adoptan la forma rica `{interactions, cost_effective, cost_real}` (misma asimetría que ya tenía `tools`); `session_spend` lleva `providers` (dict) y `plan` (único, `null` si mezcla plan+PAYG).
+- **Coste real por lane (review CORR-001)**: la atribución de fee de suscripción usa `plan`, no `tool` — una sesión pi con ruta `google-gemini-cli` sigue cubierta por la sub gemini-cli y una pi con ruta `anthropic` es PAYG (real=efectivo) aunque ambas tengan `tool='pi'`.
 
 ## Uso / Reproducibilidad
 
