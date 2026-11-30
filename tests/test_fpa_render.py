@@ -80,13 +80,18 @@ class TestRender(unittest.TestCase):
 
     def test_mes_parcial_marcado_en_html(self):
         """FPA-004: marker 'n/total' + 'parcial' en el HTML (coffe-6i8: n se
-        deriva del reporte en vez de clavar 19/30)."""
+        deriva del reporte en vez de clavar 19/30). coffe-9w0: regen el
+        último día del mes ⇒ mes completo, sin banner (coherente con el
+        borde; cualquier otro día marca el mes parcial)."""
         end = REPORT["metadata"]["date_range"]["end"]
         meta = viz.build_months(REPORT)
         sep = [m for m in meta if m["ym"] == end[:7]][0]
         html = _rendered()
-        self.assertIn(f"{sep['elapsed']}/{sep['total_days']}", html)
-        self.assertIn("parcial", html.lower())
+        if sep["partial"]:
+            self.assertIn(f"{sep['elapsed']}/{sep['total_days']}", html)
+            self.assertIn("parcial", html.lower())
+        else:
+            self.assertNotIn('class="banner-partial"', html)
 
     def test_resumen_no_vacio(self):
         """FPA-108: el resumen ejecutivo nunca queda vacío."""
