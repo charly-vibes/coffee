@@ -71,6 +71,28 @@ class Bucket:
         return d
 
 
+# coffe-c15.3: provenance del coste efectivo por cifra. reported = el
+# proveedor reportó el costo por registro; derived = lo calculó el
+# harness/otra herramienta (dashboard-cache, 0 declarado); assumed = el
+# tracker estimó con rates de config (coffe-8t8); missing = sin señal.
+# Un agregado toma el tag del eslabón más débil: una sola estimación
+# degrada todo el agregado ("un agregado con estimaciones no puede
+# etiquetarse reported").
+_PROV_WEAKNESS = {"reported": 0, "derived": 1, "assumed": 2, "missing": 3}
+
+
+def weakest_provenance(prov_counter):
+    """Tag del agregado: el más débil presente (None si vacío)."""
+    if not prov_counter:
+        return None
+    return max(prov_counter, key=lambda k: _PROV_WEAKNESS.get(k, 99))
+
+
+def provenance_dict(prov_counter):
+    """{tag: suma de coste efectivo} redondeado, ordenado por tag."""
+    return {k: round(v, 2) for k, v in sorted(prov_counter.items())}
+
+
 class HourlyBucket(Bucket):
     """Bucket horario: además lleva stats detalladas por herramienta."""
 

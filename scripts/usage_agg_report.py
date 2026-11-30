@@ -32,6 +32,9 @@ def _agg_metadata_totals(st, monthly_dicts, sub_fees, tracker_total):
         "total_cache_read_tokens": sum(b.cache_read_tokens for b in st.hourly.values()),
         "total_cache_write_tokens": sum(b.cache_write_tokens for b in st.hourly.values()),
         "cost_total_effective": round(sum(b.cost_effective for b in st.hourly.values()), 2),
+        # coffe-c15.3: provenance del coste efectivo total
+        "cost_provenance": provenance_dict(st.cost_prov),
+        "cost_effective_provenance": weakest_provenance(st.cost_prov),
         # coffe-a31.2: unificada con la suma mensual (antes: sumatoria
         # horaria sin fees implícitos → divergencia 381.62 vs 611.62).
         # Los fees implícitos del calendario quedan identificados aparte

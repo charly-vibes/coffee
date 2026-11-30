@@ -108,6 +108,11 @@ def _agg_bundle(st, interactions, sessions, opts):
     secciones, metadata y cargos)."""
     multitasking, switches_by_day = _agg_multitasking(st, interactions)
     monthly_dicts = {m: b.to_dict(detail=True) for m, b in st.monthly.items()}
+    # coffe-c15.3: provenance del coste efectivo por mes
+    for m, mo in monthly_dicts.items():
+        pc = st.month_cost_prov.get(m)
+        mo["cost_provenance"] = provenance_dict(pc or {})
+        mo["cost_effective_provenance"] = weakest_provenance(pc)
     sub_fees, tracker_total, charges = _agg_fees_and_charges(st, monthly_dicts,
                                                              opts)
     charges_by_month, charges_total, charges_ok, charges_reason = charges

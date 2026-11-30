@@ -83,21 +83,27 @@ def _pi_usage_tokens(usage):
 
 
 def _pi_cost(usage, fam_ver, ts, toks):
-    """Costo del turno: reported (cost.total) o estimado (coffe-8t8: los
-    logs de gemini-cli (Pi) no traen cost → estimación pay-per-token con
-    los rates vigentes en la fecha (FPA-016). Sin tokens no hay base de
-    estimación: queda 0.0 real). Devuelve (cost, cost_info)."""
+    """Costo del turno: reported (cost.total presente, incluido 0 —
+    coffe-c15.2: OpenRouter reporta ~0 por ruta agregadora y los planes
+    reportan 0 por cobertura; estimar ahí inventa gasto a precio de
+    lista) o estimado (coffe-8t8: logs de gemini-cli (Pi) sin cost →
+    estimación pay-per-token con los rates vigentes en la fecha,
+    FPA-016; también un dict de coste SIN clave "total" es desconocido).
+    Sin tokens no hay base de estimación: queda 0.0.
+    Devuelve (cost, cost_info, provenance)."""
     fam, ver = fam_ver
     inp, out, cache_r, cache_w = toks
     cost_info = usage.get("cost", {})
     if isinstance(cost_info, dict):
-        cost = cost_info.get("total", 0) or 0
-    else:
-        cost = cost_info or 0
-    if not cost and (inp or out or cache_r):
+        if "total" in cost_info:
+            return cost_info["total"] or 0, cost_info, "reported"
+    elif cost_info:
+        return cost_info or 0, cost_info, "reported"  # numérico crudo
+    if inp or out or cache_r:
         cost = estimate_cost(fam, ver, inp, out, cache_r or 0, cache_w or 0,
                              when=ts.date())
-    return cost, cost_info
+        return cost, cost_info, "assumed"
+    return 0.0, cost_info, "missing"
 
 
 def _pi_kinds(msg, ts, kinds):
@@ -114,7 +120,7 @@ def _pi_row_dict(turn, acc):
     provider = entry.get("provider", msg.get("provider", ""))
     fam, ver = model_details(model)
     toks = _pi_usage_tokens(usage)
-    cost, cost_info = _pi_cost(usage, (fam, ver), ts, toks)
+    cost, cost_info, cost_prov = _pi_cost(usage, (fam, ver), ts, toks)
     inp, out, cache_r, cache_w = toks
     acc.track_model(model)
     return {
@@ -135,6 +141,7 @@ def _pi_row_dict(turn, acc):
         "cache_read_tokens": cache_r or 0,
         "cache_write_tokens": cache_w or 0,
         "cost_effective": cost,
+        "cost_provenance": cost_prov,  # coffe-c15.3
         "kind": "tool_call" if _pi_has_tool_call(msg) else "assistant_turn",
         "session_file": turn.fname,  # add-session-spend-report
         # coffe-dnx.2: señales de calidad/enrutamiento

@@ -34,13 +34,30 @@ y nunca sumarlas.
 
 ### Requirement: provenance en toda figura
 
-Toda figura SHALL (debe) llevar un tag de procedencia: *reported* (del JSON) o
-*assumed* (de la configuración).
+Toda figura SHALL (debe) llevar un tag de procedencia. Canónico (coffe-c15.3,
+resuelve la contradicción previa *reported*="del JSON" vs coste efectivo
+marcado *assumed*): el tag describe el ORIGEN del valor, no el medio —
+*reported* (el proveedor lo reportó por registro: el
+costo de `cost.total` en el log, o una factura del ledger), *derived* (lo
+calculó el harness/otra herramienta a partir de sus datos, p. ej. el
+dashboard-cache de Claude o un 0 declarado), *assumed* (el tracker lo estimó
+con rates de configuración, coffe-8t8), *missing* (sin señal). Un agregado
+SHALL llevar el tag del eslabón más débil de sus componentes: una sola
+estimación degrada el agregado completo; un agregado con estimaciones no
+puede etiquetarse *reported*. El reporte SHALL emitir por mes y en metadata
+`cost_provenance` (sumas de coste efectivo por tag) y
+`cost_effective_provenance` (tag del agregado).
 
 #### Scenario: cifra asumida marcada
 
-- **WHEN** se renderiza una cifra derivada de config (p.ej. precio de plan)
+- **WHEN** se renderiza una cifra derivada de config (p. ej. precio de plan)
 - **THEN** lleva el tag *assumed* junto al valor
+
+#### Scenario: agregado con mezcla reportado/estimado
+
+- **WHEN** el coste efectivo de un mes mezcla filas *reported* y *assumed*
+- **THEN** el tag del mes (y de cualquier cifra que derive de él) es
+  *assumed*, y el reporte expone la mezcla en `cost_provenance`
 
 ### Requirement: meses parciales marcados
 
@@ -684,7 +701,7 @@ y 100% de acierto de caché y el escenario base el factor nominal (10%).
 
 El Dashboard SHALL (debe) incluir una vista "Proyectos: timeline" que
 renderice, para un proyecto seleccionado, la serie mensual del reporte —
-coste efectivo (*assumed*) y volumen de tokens por mes — como área SVG inline
+coste efectivo (tag de provenance por coffe-c15.3) y volumen de tokens por mes — como área SVG inline
 pre-calculada en Python, con selector de proyecto, toggle coste/tokens,
 tooltips, deep-link y export CSV/SVG.
 
@@ -717,7 +734,7 @@ tooltips, deep-link y export CSV/SVG.
 El Dashboard SHALL (debe) incluir una vista "Gasto diario" que, a partir de
 `project_daily_spend` del reporte, muestre para el día (o rango) seleccionado
 el gasto total con delta vs. media de los 7 días previos y el desglose por
-proyecto en tabla (coste efectivo *assumed*, coste real sub_cost y tokens),
+proyecto en tabla (coste efectivo con provenance por coffe-c15.3, coste real sub_cost y tokens),
 siguiendo las convenciones del dashboard: provenance, lenguaje llano,
 deep-link, export CSV y pre-cálculo en Python.
 

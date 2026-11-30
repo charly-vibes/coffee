@@ -107,6 +107,7 @@ def _claude_row_from_entry(entry, ts, proj, fname):
         "cache_read_tokens": cache_r,
         "cache_write_tokens": cache_c,
         "cost_effective": cost,
+        "cost_provenance": "assumed",  # coffe-c15.3: estimación coffe-8t8
         "kind": _kind_of_claude(entry, msg),
         "session_file": fname,  # add-session-spend-report
     }
@@ -215,6 +216,7 @@ def _claude_merge_cache(jsonl_rows, lookup):
         lk = (row["timestamp"], row["model_raw"], row["project"])
         if lk in lookup:
             row["cost_effective"] = lookup[lk]
+            row["cost_provenance"] = "derived"  # coffe-c15.3: cost del cache
             row["source"] = "claude_cache_merged"
         merged.append(row)
     return merged
@@ -238,6 +240,7 @@ def _claude_cache_only_row(ts, model, proj, cost):
         "cache_read_tokens": 0,
         "cache_write_tokens": 0,
         "cost_effective": cost,
+        "cost_provenance": "derived",  # coffe-c15.3: cost del cache
         "kind": "assistant_turn",
         # add-session-spend-report: sin archivo de sesión → fila con
         # session_id de reserva (hash), nunca atribuida a una sesión ajena

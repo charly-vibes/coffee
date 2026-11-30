@@ -182,6 +182,7 @@ class TestExtractOmp(OmpTestBase):
             self.assertEqual(sum(r["cost_effective"] for r in rows), 0.0031)
 
     def test_cost_fallback_estimates_without_cost(self):
+        # costo AUSENTE (sin bloque cost) → estimación coffe-8t8
         line = assistant_msg_line("2026-11-11T15:28:57.060Z", (1000, 50), cost=0)
         line["message"]["usage"].pop("cost")
         with tempfile.TemporaryDirectory() as td:
@@ -232,6 +233,18 @@ class TestExtractOmp(OmpTestBase):
             self.assertTrue(parent["has_agent"])       # su padre lo sabe
             self.assertIn("subagente", ut.OMP_AGENT_SEMANTICS)
 
+
+    def test_cero_reportado_no_se_estima(self):
+        # coffe-c15.2: cost.total presente (aun 0) es *reported* — la
+        # ruta OpenRouter factura ~0; estimarlo inventa gasto.
+        line = assistant_msg_line("2026-11-11T15:28:57.060Z", (1000, 50),
+                                  cost=0)
+        with tempfile.TemporaryDirectory() as td:
+            write_session(Path(td), [
+                {"type": "session", "version": 3, "id": SID,
+                 "timestamp": TS_SESSION, "cwd": CWD_COFFEE}, line])
+            rows, _ = ut.extract_omp(sessions_dir=Path(td))
+            self.assertEqual(0.0, rows[0]["cost_effective"])
 
     def test_window_filter(self):
         from datetime import date

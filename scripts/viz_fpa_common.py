@@ -194,6 +194,18 @@ def _month_cash(mo, ym, state, cash_by_ym):
     return mo["cost_real"], "assumed", state["reason"], None
 
 
+# coffe-c15.3: tag del eslabón más débil para agregados de coste efectivo
+_EFF_PROV_WEAKNESS = {"reported": 0, "derived": 1, "assumed": 2, "missing": 3}
+
+
+def weakest_eff_prov(tags):
+    """De un conjunto de tags por mes, el más débil; None si no hay señal."""
+    tags = [t for t in tags if t]
+    if not tags:
+        return None
+    return max(tags, key=lambda t: _EFF_PROV_WEAKNESS.get(t, 99))
+
+
 def build_months(report):
     """Meta por mes: interacciones, costes separados (FPA-002), parcial (FPA-004).
 
@@ -230,5 +242,7 @@ def build_months(report):
             "elapsed": last.day if partial else total_days,
             "partial": partial,
             "has_data": mo["interactions"] > 0,
+            # coffe-c15.3: provenance del coste efectivo del mes
+            "eff_prov": mo.get("cost_effective_provenance"),
         })
     return months

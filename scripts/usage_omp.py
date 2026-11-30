@@ -153,25 +153,34 @@ def _omp_row_usage(usage):
 
 
 def _omp_row_cost(usage, ts, fam_ver, toks):
+    """Coffe-c15.2: cost.total presente (aun 0) es *reported* — la ruta
+    OpenRouter factura ~0 por llamada agregadora; estimarlo a precio de
+    lista inventa gasto. Estimación coffe-8t8 solo si el costo falta."""
     cost_info = usage.get("cost")
-    cost = cost_info.get("total") if isinstance(cost_info, dict) else None
-    if cost or not any(toks[:3]):
-        return cost or 0
+    if isinstance(cost_info, dict):
+        if "total" in cost_info:
+            return cost_info["total"] or 0, "reported"
+    elif cost_info:
+        return cost_info or 0, "reported"  # numérico crudo
+    if not any(toks[:3]):
+        return 0, "missing"
     fam, ver = fam_ver
     return estimate_cost(fam, ver, toks[0], toks[1], toks[2], toks[3],
-                         when=ts.date())
+                         when=ts.date()), "assumed"
 
 
 def _omp_row_tokens(model, usage, ts):
     fam_ver = model_details(model)
     toks = _omp_row_usage(usage)
-    return (*fam_ver, *toks, _omp_row_cost(usage, ts, fam_ver, toks))
+    cost, prov = _omp_row_cost(usage, ts, fam_ver, toks)
+    return (*fam_ver, *toks, cost, prov)
 
 
 def _omp_call_row(ts, call, proj, fname):
     """call = (model, usage, kind)."""
     model, usage, kind = call
-    fam, ver, inp, out, cache_r, cache_w, cost = _omp_row_tokens(model, usage, ts)
+    fam, ver, inp, out, cache_r, cache_w, cost, prov = _omp_row_tokens(
+        model, usage, ts)
     return {
         "source": "omp",
         "tool": "omp",
@@ -189,6 +198,7 @@ def _omp_call_row(ts, call, proj, fname):
         "cache_read_tokens": cache_r,
         "cache_write_tokens": cache_w,
         "cost_effective": cost,
+        "cost_provenance": prov,  # coffe-c15.3
         "kind": kind,
         "session_file": fname,  # add-session-spend-report
     }

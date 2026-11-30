@@ -31,13 +31,16 @@ def _month_word(n):
     return f"{n} {'mes' if n == 1 else 'meses'} de datos"
 
 
-def _head_eff(n, eff):
-    """Celda cost_effective."""
+def _head_eff(n, eff, prov):
+    """Celda cost_effective. coffe-c15.3: la cifra es una mezcla (reported/
+    derived/assumed por fila) — el tag es el eslabón más débil, nunca
+    'reported' si hay componentes estimados."""
+    prov = prov or "missing"
     if eff > 0:
-        return ("cost_effective", "Coste efectivo", eff, "reported",
+        return ("cost_effective", "Coste efectivo", eff, prov,
                 f"estimación API-equivalente en {_month_word(n)} "
                 f"(≈ {fmt_usd(eff / n)}/mes)", None, fmt_usd)
-    return ("cost_effective", "Coste efectivo", None, "reported", "",
+    return ("cost_effective", "Coste efectivo", None, prov, "",
             "sin meses con datos en el reporte", fmt_usd)
 
 
@@ -66,33 +69,36 @@ def _head_cash(report, cash, n, cash_reported):
             interp, reason, fmt_usd)
 
 
-def _head_leverage(eff, cash):
+def _head_leverage(eff, cash, prov):
     """Celda leverage (requiere efectivo y cash > 0)."""
+    prov = prov or "missing"
     if eff > 0 and cash > 0:
         lev = eff / cash
-        return ("leverage", "Leverage", lev, "reported",
+        return ("leverage", "Leverage", lev, prov,
                 f"el coste efectivo equivale a {lev:.1f}× el cash cost",
                 None, lambda v: f"{v:.1f}×")
-    return ("leverage", "Leverage", None, "reported", "",
+    return ("leverage", "Leverage", None, prov, "",
             "requiere coste efectivo y cash mayores que 0", fmt_usd)
 
 
-def _head_per_1k(interactions, eff):
+def _head_per_1k(interactions, eff, prov):
     """Celda cost_per_1k."""
+    prov = prov or "missing"
     if interactions > 0 and eff > 0:
         per_1k = eff / (interactions / 1000)
         return ("cost_per_1k", "Coste por 1k interacciones", per_1k,
-                "reported",
+                prov,
                 f"por cada {fmt_int(1000)} interacciones "
                 f"({fmt_int(interactions)} en el periodo)", None, fmt_usd)
     reason = ("sin interacciones en el periodo" if interactions == 0
               else "sin coste efectivo")
-    return ("cost_per_1k", "Coste por 1k interacciones", None, "reported",
+    return ("cost_per_1k", "Coste por 1k interacciones", None, prov,
             "", reason, fmt_usd)
 
 
-def _head_outcome(report, eff):
+def _head_outcome(report, eff, prov):
     """Celda outcome: coste efectivo por commit, donde haya datos (FPA-007)."""
+    prov = prov or "missing"
     commits = sum(
         (o.get("commits", 0) or 0)
         for m in report["monthly"].values() if m["interactions"] > 0
@@ -100,11 +106,11 @@ def _head_outcome(report, eff):
     )
     if commits > 0 and eff > 0:
         return ("outcome", "Coste efectivo por commit", eff / commits,
-                "reported", f"{fmt_int(commits)} commits en el periodo",
+                prov, f"{fmt_int(commits)} commits en el periodo",
                 None, fmt_usd)
     reason = ("el reporte no registra commits/releases" if commits == 0
               else "sin coste efectivo")
-    return ("outcome", "Coste efectivo por commit", None, "reported", "",
+    return ("outcome", "Coste efectivo por commit", None, prov, "",
             reason, fmt_usd)
 
 
@@ -123,14 +129,16 @@ def build_headlines(report):
     eff = sum(m["cost_effective"] for m in months)
     cash = sum(m["cost_cash"] for m in months)
     n = len(months)
+    # coffe-c15.3: provenance del coste efectivo = eslabón más débil
+    eff_prov = weakest_eff_prov(m["eff_prov"] for m in months)
     cash_reported = all(m["cash_provenance"] == "reported" for m in months) \
         if months else False
     return [_head(t) for t in (
-        _head_eff(n, eff),
+        _head_eff(n, eff, eff_prov),
         _head_cash(report, cash, n, cash_reported),
-        _head_leverage(eff, cash),
-        _head_per_1k(interactions, eff),
-        _head_outcome(report, eff),
+        _head_leverage(eff, cash, eff_prov),
+        _head_per_1k(interactions, eff, eff_prov),
+        _head_outcome(report, eff, eff_prov),
     )]
 
 
@@ -143,6 +151,7 @@ def build_claims(report, cfg):
     months = [m for m in build_months(report) if m["has_data"]]
     interactions = sum(m["interactions"] for m in months)
     eff = sum(m["cost_effective"] for m in months)
+    eff_prov = weakest_eff_prov(m["eff_prov"] for m in months)  # coffe-c15.3
     claims = []
     target = cfg["budgets"]["target_per_1k"]  # assumed (config)
     if interactions > 0 and eff > 0:
@@ -153,6 +162,7 @@ def build_claims(report, cfg):
                      else "Coste por 1k por encima del objetivo"),
             "metric_name": "coste por 1k interacciones",
             "metric_value": per_1k,
+            "metric_provenance": eff_prov or "missing",  # coffe-c15.3
             "threshold": target,
             "threshold_provenance": "assumed",
             "verdict": "✔" if inside else "✘",

@@ -96,9 +96,27 @@ class TestHeadlines(unittest.TestCase):
         self.assertAlmostEqual(eff / cash, heads["leverage"]["value"], places=2)
 
     def test_toda_headline_tiene_provenance(self):
-        """FPA-003: reported o assumed, nunca vacío."""
+        """FPA-003: tag del vocabulario c15.3, nunca vacío."""
         for h in viz.build_headlines(REPORT):
-            self.assertIn(h["provenance"], ("reported", "assumed"), h["key"])
+            self.assertIn(h["provenance"],
+                          ("reported", "derived", "assumed", "missing"),
+                          h["key"])
+
+    def test_headlines_declaran_provenance_del_coste_efectivo(self):
+        """coffe-c15.3: las celdas que derivan del coste efectivo llevan el
+        eslabón más débil; nunca 'reported' si hay componentes estimados."""
+        rep = json.loads(json.dumps(REPORT))
+        for mo in rep["monthly"].values():
+            mo["cost_effective_provenance"] = "assumed"
+        heads = {h["key"]: h for h in viz.build_headlines(rep)}
+        self.assertEqual("assumed", heads["cost_effective"]["provenance"])
+        self.assertEqual("assumed", heads["cost_per_1k"]["provenance"])
+        # y sin señal (reporte viejo) no se bendice como reported
+        rep2 = json.loads(json.dumps(REPORT))
+        for mo in rep2["monthly"].values():
+            mo.pop("cost_effective_provenance", None)
+        heads2 = {h["key"]: h for h in viz.build_headlines(rep2)}
+        self.assertEqual("missing", heads2["cost_effective"]["provenance"])
 
     def test_outcome_sin_datos_es_na_con_razon(self):
         """FPA-008: n/a con razón, nunca vacío ni cero inventado."""

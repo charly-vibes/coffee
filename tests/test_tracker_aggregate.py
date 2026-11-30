@@ -196,6 +196,7 @@ class TestPiCostEstimate(unittest.TestCase):
                                     100, 0, when=ts)
         self.assertEqual(expected, rows[0]["cost_effective"])
         self.assertGreater(rows[0]["cost_effective"], 0)
+        self.assertEqual("assumed", rows[0]["cost_provenance"])  # coffe-c15.3
 
     def test_cost_presente_pasa_directo(self):
         rows = self._extract({"input_tokens": 1000, "output_tokens": 500,
@@ -206,6 +207,92 @@ class TestPiCostEstimate(unittest.TestCase):
         rows = self._extract({"input_tokens": 0, "output_tokens": 0,
                               "cost": {}})
         self.assertEqual(0.0, rows[0]["cost_effective"])
+
+    def test_cero_reportado_no_se_estima(self):
+        # coffe-c15.2: total=0 del provider es 0 *reported* (ruta
+        # agregadora / :free); estimarlo inventa gasto pay-per-token.
+        rows = self._extract({"input_tokens": 1000, "output_tokens": 500,
+                              "cost": {"total": 0}})
+        self.assertEqual(0.0, rows[0]["cost_effective"])
+        self.assertEqual("reported", rows[0]["cost_provenance"])  # coffe-c15.3
+
+    def test_total_from_provider_false_es_reportado_cero(self):
+        # plan (qwen-token-plan-individual): 0 por cobertura del plan,
+        # nunca estimación a precio de lista.
+        rows = self._extract({"input_tokens": 1000, "output_tokens": 500,
+                              "cost": {"total": 0, "totalFromProvider": False}})
+        self.assertEqual(0.0, rows[0]["cost_effective"])
+
+    def test_coste_ausente_sin_clave_total_se_estima(self):
+        # dict de coste SIN "total" (breakdown parcial) sigue siendo
+        # desconocido → estimación (coffe-8t8), no 0 reportado.
+        rows = self._extract({"input_tokens": 1000, "output_tokens": 500,
+                              "cost": {"input": 0.1}})
+        self.assertGreater(rows[0]["cost_effective"], 0)
+        self.assertEqual("assumed", rows[0]["cost_provenance"])  # coffe-c15.3
+
+
+class TestCostProvenance(unittest.TestCase):
+    """coffe-c15.3: provenance del coste efectivo por cifra.
+
+    Un agregado toma el eslabón más débil: una sola fila estimada degrada
+    el tag a assumed; un 0 reportado no degrada; filas sin coste no cuentan.
+    """
+
+    @staticmethod
+    def _row(ts, cost, prov, tool="pi", model="m1", proj="charly-coffee"):
+        base = {
+            "source": tool, "tool": tool, "provider": "p", "plan": None,
+            "model_raw": model, "model_family": "gemini",
+            "model_version": "gemini-3-pro", "project": proj,
+            "timestamp": ts, "hour": ts[:13], "input_tokens": 100,
+            "output_tokens": 10, "cache_read_tokens": 0,
+            "cache_write_tokens": 0, "cost_effective": cost,
+            "kind": "assistant_turn", "session_file": "s.jsonl",
+        }
+        if prov is not None:
+            base["cost_provenance"] = prov
+        return base
+
+    def _aggregate(self, rows):
+        return ut.aggregate(rows, [])
+
+    def test_agregado_con_estimacion_no_es_reported(self):
+        rows = [
+            self._row("2026-05-10T14:23:00+00:00", 0.5, "reported"),
+            self._row("2026-05-10T15:23:00+00:00", 0.25, "assumed"),
+        ]
+        rep = self._aggregate(rows)
+        meta = rep["metadata"]
+        self.assertEqual("assumed", meta["cost_effective_provenance"])
+        self.assertAlmostEqual(0.5, meta["cost_provenance"]["reported"], places=2)
+        self.assertAlmostEqual(0.25, meta["cost_provenance"]["assumed"], places=2)
+        mayo = rep["monthly"]["2026-05"]
+        self.assertEqual("assumed", mayo["cost_effective_provenance"])
+
+    def test_agregado_solo_reported_es_reported(self):
+        rows = [self._row("2026-05-10T14:23:00+00:00", 0.5, "reported")]
+        meta = self._aggregate(rows)["metadata"]
+        self.assertEqual("reported", meta["cost_effective_provenance"])
+
+    def test_cero_reportado_no_degrada_el_agregado(self):
+        rows = [
+            self._row("2026-05-10T14:23:00+00:00", 0.5, "reported"),
+            self._row("2026-05-10T15:23:00+00:00", 0.0, "reported"),
+        ]
+        meta = self._aggregate(rows)["metadata"]
+        self.assertEqual("reported", meta["cost_effective_provenance"])
+        # el 0 reportado suma 0: el dict refleja el coste con signal
+        self.assertAlmostEqual(0.5, meta["cost_provenance"]["reported"],
+                               places=2)
+        self.assertNotIn("assumed", meta["cost_provenance"])
+
+    def test_filas_sin_provenance_cuentan_como_missing(self):
+        # filas viejas/fixtures sin el campo: no se bendicen como reported
+        rows = [self._row("2026-05-10T14:23:00+00:00", 0.5, None)]
+        meta = self._aggregate(rows)["metadata"]
+        self.assertEqual("missing", meta["cost_effective_provenance"])
+        self.assertAlmostEqual(0.5, meta["cost_provenance"]["missing"], places=2)
 
 
 class TestGolden(unittest.TestCase):

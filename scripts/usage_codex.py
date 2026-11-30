@@ -108,6 +108,7 @@ def _codex_turn_row(ts, u, ctx):
         "cache_read_tokens": cached,
         "cache_write_tokens": u.get("cache_write_input_tokens") or 0,
         "cost_effective": cost,
+        "cost_provenance": "assumed",  # coffe-c15.3: sin cost en el log
         "session_file": fname,  # add-session-spend-report
     }
 

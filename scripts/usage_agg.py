@@ -24,6 +24,11 @@ class _AggState:
         self.day_projects = defaultdict(set)   # día -> proyectos distintos activos
         self.proj_day = defaultdict(Counter)   # proyecto -> {día: interacciones}
         self.row_kinds = defaultdict(Counter)  # FPA-140: kinds desde filas
+        # coffe-c15.3: provenance del coste efectivo (sumas por tag); solo
+        # filas con coste > 0 alimentan el tag del agregado (un 0 reportado
+        # no degrada, una estimación sí).
+        self.cost_prov = Counter()
+        self.month_cost_prov = defaultdict(Counter)
         # FPA-011/019: breakdown mensual por tool y modelo
         self.month_tools = defaultdict(lambda: defaultdict(lambda: {
             "interactions": 0, "cost_effective": 0.0, "cost_real": 0.0,
@@ -189,6 +194,11 @@ def _agg_row(st, r):
     _agg_month_model(st, m, r)
     _agg_month_provider(st, m, r, real)  # coffe-c15.5
     _agg_month_plan(st, m, r, real)      # coffe-c15.5
+    eff = r.get("cost_effective", 0) or 0
+    if eff:
+        prov = r.get("cost_provenance") or "missing"
+        st.cost_prov[prov] += eff
+        st.month_cost_prov[m][prov] += eff
     pmo = st.project_models[proj][r["model_raw"]]
     pmo["interactions"] += 1
     pmo["cost_effective"] += r.get("cost_effective", 0) or 0

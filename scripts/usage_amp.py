@@ -43,6 +43,7 @@ def _amp_row(ts, proj, session):
         "input_tokens": 0, "output_tokens": 0,
         "cache_read_tokens": 0, "cache_write_tokens": 0,
         "cost_effective": 0,
+        "cost_provenance": "derived",  # coffe-c15.3: 0 declarado (sin costo)
         "session_file": session,  # add-session-spend-report (hilo amp = sesión)
     }
 
