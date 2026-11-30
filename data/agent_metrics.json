@@ -24,7 +24,7 @@
         "source": "pi",
         "turn_level": true,
         "abort_signal": true,
-        "sessions": 3242,
+        "sessions": 3243,
         "cost_parity": "sum(tasks.cost) por modelo == suma de las filas session_spend de pi (sesiones no-fork)",
         "note": "solo sesiones on-disk (pi rota las viejas; arranca 2026-04)"
       },
@@ -69,7 +69,7 @@
     "min_commit_days": 5,
     "min_returning_months": 2,
     "bulk_day_interactions": 5000,
-    "orphan_turns": 549731,
+    "orphan_turns": 550063,
     "preamble_prompts_skipped": 61
   },
   "days": [
@@ -2022,13 +2022,13 @@
       "retry": 1
     },
     "2026-11-30": {
-      "prompts": 89,
-      "tasks": 89,
-      "turns": 1043,
-      "agent_s": 9698.5,
+      "prompts": 90,
+      "tasks": 90,
+      "turns": 1061,
+      "agent_s": 9949.9,
       "aborted": 1,
       "errors": 2,
-      "tool_errors": 41,
+      "tool_errors": 43,
       "retry": 1
     },
     "2026-06-08": {
@@ -9153,6 +9153,7 @@
       175,
       175,
       175,
+      176,
       176,
       176,
       176,
@@ -16548,6 +16549,7 @@
       349,
       51,
       107,
+      251,
       160,
       79,
       3,
@@ -23854,6 +23856,7 @@
       349,
       51,
       107,
+      251,
       160,
       79,
       3,
@@ -24022,6 +24025,7 @@
       3
     ],
     "src": [
+      1,
       1,
       1,
       1,
@@ -38466,6 +38470,7 @@
       23,
       23,
       23,
+      23,
       9,
       9,
       9,
@@ -45772,6 +45777,7 @@
       4,
       0,
       0,
+      4,
       0,
       0,
       0,
@@ -53075,6 +53081,7 @@
       2216,
       2216,
       2217,
+      2218,
       2218,
       2218,
       2218,
@@ -60384,6 +60391,7 @@
       0.05438177,
       0.01314598,
       0.02689121,
+      0.10764315,
       0.0,
       0.0,
       0.0,
@@ -103381,6 +103389,12 @@
         "cache_write": 0
       },
       {
+        "in": 36151,
+        "out": 12537,
+        "cache_read": 3198400,
+        "cache_write": 0
+      },
+      {
         "in": 44,
         "out": 10069,
         "cache_read": 2405663,
@@ -116414,6 +116428,13 @@
       }
     },
     {
+      "name": "charly/campanas",
+      "first_commit": "2026-11-30",
+      "days_by_month": {
+        "2026-11": 1
+      }
+    },
+    {
       "name": "charly/canticos",
       "first_commit": "2026-04-02",
       "days_by_month": {
@@ -116574,7 +116595,7 @@
         "2026-08": 1,
         "2026-09": 8,
         "2026-10": 8,
-        "2026-11": 12
+        "2026-11": 13
       }
     },
     {
@@ -117313,9 +117334,9 @@
     "latency": {
       "sources": {
         "pi": {
-          "turns_total": 300055,
-          "turns_with_duration": 57089,
-          "coverage_pct": 19.0,
+          "turns_total": 300231,
+          "turns_with_duration": 57265,
+          "coverage_pct": 19.1,
           "models": {
             "MiniMax-M2.7": {
               "n": 2826,
@@ -117567,11 +117588,11 @@
               "coverage_pct": 100.0
             },
             "glm-5.3-flash": {
-              "n": 7398,
-              "p50_ms": 6317.5,
-              "p90_ms": 21804.300000000007,
-              "p95_ms": 31630.249999999985,
-              "turns_total": 7398,
+              "n": 7574,
+              "p50_ms": 6304.0,
+              "p90_ms": 21739.899999999998,
+              "p95_ms": 31550.499999999993,
+              "turns_total": 7574,
               "coverage_pct": 100.0
             },
             "google/gemini-2.0-flash-001": {
@@ -118123,11 +118144,11 @@
           "coverage_pct": 3.3
         },
         "glm": {
-          "n": 36883,
-          "p50_ms": 7432.0,
-          "p90_ms": 27206.0,
-          "p95_ms": 40424.0,
-          "turns_total": 197502,
+          "n": 37059,
+          "p50_ms": 7421.0,
+          "p90_ms": 27171.600000000013,
+          "p95_ms": 40321.799999999974,
+          "turns_total": 197678,
           "coverage_pct": 18.7
         },
         "kimi": {
@@ -118185,7 +118206,7 @@
       "coverage": [
         {
           "source": "pi",
-          "coverage_pct": 19.0,
+          "coverage_pct": 19.1,
           "reason": null
         },
         {
@@ -118200,13 +118221,13 @@
         "omp": {
           "method": "reported-resolvedModelIsFallback",
           "events": 24,
-          "denominator": 2073,
-          "rate": 0.0116
+          "denominator": 2079,
+          "rate": 0.0115
         },
         "pi": {
           "method": "proxy-mid-task-switch",
           "events": 260,
-          "denominator": 299875,
+          "denominator": 300048,
           "rate": 0.0009
         },
         "claude-cli": {
@@ -118391,9 +118412,9 @@
           "start": "2026-11-30",
           "end": "2026-12-30",
           "monthly_fee": 80,
-          "cost_imputed": 9.54,
-          "utilization": 0.1192,
-          "headroom_daily": 2.27
+          "cost_imputed": 13.56,
+          "utilization": 0.1695,
+          "headroom_daily": 2.14
         }
       ],
       "models_without_period": [
@@ -118786,7 +118807,7 @@
         },
         {
           "source": "pi",
-          "coverage_pct": 19.0,
+          "coverage_pct": 19.1,
           "reason": null
         }
       ],
@@ -119686,13 +119707,13 @@
         },
         {
           "day": "2026-11-30",
-          "minutes_error_adjacent": 93.564,
-          "minutes_idle": 1525.071
+          "minutes_error_adjacent": 95.455,
+          "minutes_idle": 1590.125
         }
       ],
       "totals": {
-        "minutes_error_adjacent": 11718.477,
-        "minutes_idle": 177358.713
+        "minutes_error_adjacent": 11720.368,
+        "minutes_idle": 177423.767
       },
       "provenance": {
         "stall": "derived"

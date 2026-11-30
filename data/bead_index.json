@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-11-30T22:50:33.675185+00:00",
+    "generated_at": "2026-11-30T23:48:33.350236+00:00",
     "repo_roots": [
       "~/para/areas/dev/gh"
     ],
@@ -328,6 +328,20 @@
       }
     },
     {
+      "name": "charly/campanas",
+      "months": {
+        "2026-11": {
+          "created": 4,
+          "started": 1,
+          "closed": 0,
+          "lead_time_p50_min": null,
+          "lead_time_n": 0,
+          "completeness": null,
+          "reopened": null
+        }
+      }
+    },
+    {
       "name": "charly/canticos",
       "months": {
         "2026-10": {
@@ -400,12 +414,12 @@
           "reopened": null
         },
         "2026-11": {
-          "created": 80,
-          "started": 24,
-          "closed": 33,
-          "lead_time_p50_min": 23.8,
-          "lead_time_n": 23,
-          "completeness": 0.697,
+          "created": 81,
+          "started": 25,
+          "closed": 34,
+          "lead_time_p50_min": 14.7,
+          "lead_time_n": 24,
+          "completeness": 0.7059,
           "reopened": null
         }
       }
@@ -873,12 +887,12 @@
           "reopened": null
         },
         "2026-11": {
-          "created": 72,
+          "created": 73,
           "started": 46,
-          "closed": 60,
+          "closed": 61,
           "lead_time_p50_min": 22.7,
           "lead_time_n": 45,
-          "completeness": 0.75,
+          "completeness": 0.7377,
           "reopened": null
         }
       }
@@ -2329,7 +2343,7 @@
     },
     {
       "name": "at/bogart",
-      "issues": 532
+      "issues": 536
     },
     {
       "name": "at/catherine",
