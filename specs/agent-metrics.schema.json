@@ -552,10 +552,11 @@
               "type": "array",
               "items": {
                 "type": "object",
-                "required": ["ts", "provider", "signature", "source"],
+                "required": ["ts", "provider", "lane", "signature", "source"],
                 "properties": {
                   "ts": {"type": "string"},
                   "provider": {"type": "string"},
+                  "lane": {"type": "string"},
                   "signature": {"type": "string"},
                   "source": {"type": "string"}
                 },
@@ -565,6 +566,32 @@
             "counts": {
               "type": "object",
               "additionalProperties": {"type": "integer", "minimum": 0}
+            },
+            "headroom": {
+              "type": "object",
+              "description": "coffe-v7wn.2: headroom restante por lane y ventana, transcrita de config/fpa.json quota_signatures.windows (fuentes point-in-time; n/a con razón cuando la lane no expone la ventana, p.ej. QwenCloud RPC solo per1MonthPercentage).",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "required": ["provenance"],
+                  "properties": {
+                    "provenance": {"type": ["string", "null"]},
+                    "reason": {"type": ["string", "null"]},
+                    "limit": {"type": "number"},
+                    "used": {"type": "number"},
+                    "remaining": {"type": "number"},
+                    "value": {"type": ["number", "null"]},
+                    "per1MonthPercentage": {"type": "number",
+                                            "minimum": 0, "maximum": 1},
+                    "expires": {"type": "string"},
+                    "observed_at": {"type": "string"},
+                    "snapshot_at": {"type": "string"},
+                    "source": {"type": "string"}
+                  },
+                  "additionalProperties": false
+                }
+              }
             },
             "sources_without_signature": {
               "type": "array",
@@ -716,6 +743,51 @@
             "value": {"const": null},
             "reason": {"const": "no_ttft_in_local_logs"},
             "provenance": {"$ref": "#/properties/ops/$defs/provenance"}
+          },
+          "additionalProperties": false
+        },
+        "cost_per_bead": {
+          "type": "object",
+          "description": "coffe-v7wn.5: métrica 11 — coste por bead aceptada (cerrada Y cohort no ambigua de la atribución) por mes de cierre, con método de atribución dominante y % de filas temporales excluidas del coste. Cifras de agent_metrics_attr (accepted_beads en data/task_beads.json); sin beads aceptadas → null con razón, nunca 0 (FPA-008).",
+          "required": [
+            "months",
+            "beads_accepted_total",
+            "beads_accepted_by_day",
+            "temporal_rows_excluded_pct",
+            "provenance",
+            "coverage"
+          ],
+          "properties": {
+            "months": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["month", "beads_accepted", "cost", "cost_per_bead"],
+                "properties": {
+                  "month": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$"},
+                  "beads_accepted": {"type": "integer", "minimum": 0},
+                  "cost": {"type": ["number", "null"], "minimum": 0},
+                  "cost_per_bead": {"type": ["number", "null"], "minimum": 0},
+                  "dominant_method": {"enum": ["explicit", "git", null]},
+                  "reason": {"type": "string"}
+                },
+                "additionalProperties": false
+              }
+            },
+            "beads_accepted_total": {"type": "integer", "minimum": 0},
+            "beads_accepted_by_day": {
+              "type": "object",
+              "additionalProperties": {"type": "integer", "minimum": 0}
+            },
+            "dominant_method": {"enum": ["explicit", "git", null]},
+            "temporal_rows_excluded_pct": {
+              "type": ["number", "null"],
+              "minimum": 0,
+              "maximum": 100
+            },
+            "reason": {"type": "string"},
+            "provenance": {"$ref": "#/properties/ops/$defs/provenance"},
+            "coverage": {"$ref": "#/properties/ops/$defs/coverage"}
           },
           "additionalProperties": false
         },
