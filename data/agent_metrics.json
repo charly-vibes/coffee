@@ -24,7 +24,7 @@
         "source": "pi",
         "turn_level": true,
         "abort_signal": true,
-        "sessions": 3262,
+        "sessions": 3263,
         "cost_parity": "sum(tasks.cost) por modelo == suma de las filas session_spend de pi (sesiones no-fork)",
         "note": "solo sesiones on-disk (pi rota las viejas; arranca 2026-04)"
       },
@@ -69,7 +69,7 @@
     "min_commit_days": 5,
     "min_returning_months": 2,
     "bulk_day_interactions": 5000,
-    "orphan_turns": 551990,
+    "orphan_turns": 552021,
     "preamble_prompts_skipped": 61
   },
   "days": [
@@ -765,21 +765,21 @@
       }
     },
     "glm-5.3-flash": {
-      "attempts": 383,
-      "logical": 349,
+      "attempts": 386,
+      "logical": 352,
       "retries": 34,
       "class_n": {
         "glue": 39,
         "judgment": 13,
         "repair-only": 23,
-        "unknown": 308
+        "unknown": 311
       },
-      "retry_rate": 0.0888,
+      "retry_rate": 0.0881,
       "class_share": {
-        "glue": 0.1018,
-        "judgment": 0.0339,
-        "repair-only": 0.0601,
-        "unknown": 0.8042
+        "glue": 0.101,
+        "judgment": 0.0337,
+        "repair-only": 0.0596,
+        "unknown": 0.8057
       }
     },
     "google/gemini-2.0-flash-001": {
@@ -3367,12 +3367,12 @@
       "retry": 1
     },
     "2026-12-01": {
-      "prompts": 46,
-      "tasks": 46,
-      "turns": 373,
-      "agent_s": 3607.5,
+      "prompts": 49,
+      "tasks": 49,
+      "turns": 391,
+      "agent_s": 3715.4,
       "aborted": 2,
-      "errors": 12,
+      "errors": 15,
       "tool_errors": 5,
       "retry": 1
     },
@@ -10601,6 +10601,9 @@
       176,
       176,
       176,
+      177,
+      177,
+      177,
       177,
       177,
       177,
@@ -18013,6 +18016,9 @@
       395,
       50,
       528,
+      55,
+      51,
+      2,
       160,
       79,
       3,
@@ -25379,6 +25385,9 @@
       440,
       50,
       545,
+      65,
+      53,
+      2,
       160,
       79,
       3,
@@ -25547,6 +25556,9 @@
       3
     ],
     "src": [
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -40111,6 +40123,9 @@
       23,
       23,
       23,
+      23,
+      23,
+      23,
       9,
       9,
       9,
@@ -47477,6 +47492,9 @@
       2,
       0,
       6,
+      2,
+      2,
+      2,
       0,
       0,
       0,
@@ -54842,6 +54860,9 @@
       2234,
       2234,
       2234,
+      2235,
+      2235,
+      2235,
       2235,
       2236,
       2237,
@@ -62209,6 +62230,9 @@
       0.15808858,
       0.02665834,
       0.15253927,
+      0.01569541,
+      0.01498487,
+      0.0,
       0.0,
       0.0,
       0.0,
@@ -105566,6 +105590,24 @@
         "cache_write": 0
       },
       {
+        "in": 2487,
+        "out": 1430,
+        "cache_read": 486912,
+        "cache_write": 0
+      },
+      {
+        "in": 4215,
+        "out": 3703,
+        "cache_read": 416704,
+        "cache_write": 0
+      },
+      {
+        "in": 0,
+        "out": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      {
         "in": 44,
         "out": 10069,
         "cache_read": 2405663,
@@ -106563,6 +106605,9 @@
       }
     ],
     "att": [
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -121292,6 +121337,9 @@
       1,
       1,
       1,
+      1,
+      1,
+      1,
       1
     ],
     "cls": [
@@ -128486,6 +128534,9 @@
       "unknown",
       "unknown",
       "glue",
+      "unknown",
+      "unknown",
+      "unknown",
       "unknown",
       "unknown",
       "unknown",
@@ -141705,8 +141756,8 @@
   ],
   "models_acceptance": {
     "definition": "coffe-x4k: acceptance_rate = tareas con bead no-temporal atribuida cuyas beads son todas aceptadas (cerrada en el ledger Y cohort no ambigua, coffe-v7wn.5) / tareas con bead; rework_multiplier = tareas_con_bead / beads distintas (proxy honesto de rework: el ledger no guarda transiciones, CLRT-001). Filas solo-temporal fuera del denominador. Gate del promotion: acceptance dentro de 10 pts del baseline Y rework_multiplier < 2×.",
-    "tasks_with_bead": 1616,
-    "n_tasks": 7364,
+    "tasks_with_bead": 1619,
+    "n_tasks": 7367,
     "by_model": {
       "?": {
         "tasks_total": 14,
@@ -141925,12 +141976,12 @@
         "reason": "sin_bead_atribuido"
       },
       "glm-5.3-flash": {
-        "tasks_total": 383,
-        "tasks_with_bead": 70,
+        "tasks_total": 386,
+        "tasks_with_bead": 73,
         "beads": 22,
         "accepted_first_pass": 32,
-        "acceptance_rate": 0.4571,
-        "rework_multiplier": 3.1818,
+        "acceptance_rate": 0.4384,
+        "rework_multiplier": 3.3182,
         "reason": null
       },
       "google/gemini-2.0-flash-001": {
@@ -143361,8 +143412,8 @@
     "latency": {
       "sources": {
         "pi": {
-          "turns_total": 301740,
-          "turns_with_duration": 58774,
+          "turns_total": 301771,
+          "turns_with_duration": 58805,
           "coverage_pct": 19.5,
           "models": {
             "MiniMax-M2.7": {
@@ -143615,11 +143666,11 @@
               "coverage_pct": 100.0
             },
             "glm-5.3-flash": {
-              "n": 9083,
-              "p50_ms": 6271.0,
-              "p90_ms": 21722.0,
-              "p95_ms": 31775.09999999999,
-              "turns_total": 9083,
+              "n": 9114,
+              "p50_ms": 6243.5,
+              "p90_ms": 21715.100000000017,
+              "p95_ms": 31782.900000000005,
+              "turns_total": 9114,
               "coverage_pct": 100.0
             },
             "google/gemini-2.0-flash-001": {
@@ -144171,11 +144222,11 @@
           "coverage_pct": 3.3
         },
         "glm": {
-          "n": 38568,
-          "p50_ms": 7364.5,
-          "p90_ms": 26995.300000000003,
-          "p95_ms": 40131.700000000026,
-          "turns_total": 199187,
+          "n": 38599,
+          "p50_ms": 7357.0,
+          "p90_ms": 26992.600000000013,
+          "p95_ms": 40115.49999999999,
+          "turns_total": 199218,
           "coverage_pct": 19.4
         },
         "kimi": {
@@ -144635,13 +144686,13 @@
         "omp": {
           "method": "reported-resolvedModelIsFallback",
           "events": 24,
-          "denominator": 2221,
-          "rate": 0.0108
+          "denominator": 2235,
+          "rate": 0.0107
         },
         "pi": {
           "method": "proxy-mid-task-switch",
           "events": 260,
-          "denominator": 301557,
+          "denominator": 301595,
           "rate": 0.0009
         },
         "claude-cli": {
@@ -149221,6 +149272,83 @@
           "source": "pi"
         },
         {
+          "ts": "2026-12-01T20:20:52.425000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:21:00.106000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:21:03.007000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:21:08.488000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:21:20.989000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:21:23.880000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:22:07.632000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:30:03.270000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:30:06.406000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:30:11.977000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:30:21.745000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
           "ts": "2026-11-13T13:38:35.748000+00:00",
           "provider": "openrouter",
           "lane": "openrouter",
@@ -150496,6 +150624,90 @@
         },
         {
           "ts": "2026-12-01T19:26:54.391000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:20:46.959000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:20:50.344000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:20:56.406000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:21:06.455000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:21:23.162000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:21:26.499000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:21:36.867000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:21:49.688000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:21:53.037000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:21:58.851000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:22:08.667000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T20:29:58.088000+00:00",
           "provider": "glm-plan",
           "lane": "glm-plan",
           "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
@@ -154788,7 +155000,7 @@
       ],
       "counts": {
         "openrouter": 559,
-        "glm-plan": 564,
+        "glm-plan": 587,
         "minimax-token-plan": 75,
         "poolside": 222,
         "kimi-coding": 24
@@ -154981,9 +155193,9 @@
           "start": "2026-11-30",
           "end": "2026-12-30",
           "monthly_fee": 80,
-          "cost_imputed": 23.62,
-          "utilization": 0.2953,
-          "headroom_daily": 1.82
+          "cost_imputed": 24.87,
+          "utilization": 0.3109,
+          "headroom_daily": 1.78
         },
         {
           "source": "qwen-token-plan-individual",
@@ -156389,13 +156601,13 @@
         },
         {
           "day": "2026-12-01",
-          "minutes_error_adjacent": 100.057,
-          "minutes_idle": 606.374
+          "minutes_error_adjacent": 112.398,
+          "minutes_idle": 645.774
         }
       ],
       "totals": {
-        "minutes_error_adjacent": 11831.23,
-        "minutes_idle": 178318.676
+        "minutes_error_adjacent": 11843.571,
+        "minutes_idle": 178358.076
       },
       "provenance": {
         "stall": "derived"
@@ -156423,17 +156635,17 @@
     "runway": {
       "channels": {
         "glm-plan": {
-          "turns_total": 9113,
-          "turns_credits": 8522,
+          "turns_total": 9177,
+          "turns_credits": 8548,
           "turns_skipped": 0,
           "reason": null,
           "windows": {
             "5h": {
-              "burn_credits_per_min": 14.819485190412161,
-              "credits_in_window": 4445.302175999999,
-              "elapsed_active_minutes": 299.9633333333333,
+              "burn_credits_per_min": 8.012740833449861,
+              "credits_in_window": 2401.867809,
+              "elapsed_active_minutes": 299.7560833333334,
               "headroom_remaining": 11826.0,
-              "runway_minutes": 798.0034291374121,
+              "runway_minutes": 1475.899476322929,
               "provenance": {
                 "burn": "derived",
                 "headroom": "reported",
@@ -156443,11 +156655,11 @@
               "snapshot_at": "2026-11-30T19:12:18Z"
             },
             "week": {
-              "burn_credits_per_min": 3.492610050180391,
-              "credits_in_window": 35204.557686,
-              "elapsed_active_minutes": 10079.727533333333,
+              "burn_credits_per_min": 3.5136214044558844,
+              "credits_in_window": 35096.134458,
+              "elapsed_active_minutes": 9988.593083333333,
               "headroom_remaining": 59826.0,
-              "runway_minutes": 17129.30992594207,
+              "runway_minutes": 17026.877148497046,
               "provenance": {
                 "burn": "derived",
                 "headroom": "reported",
@@ -156591,7 +156803,7 @@
         "openrouter": {
           "capture": null,
           "interactions_offpeak": 0,
-          "interactions_total": 242616,
+          "interactions_total": 242628,
           "window": null,
           "reason": "no_discount_window_time_independent"
         },
@@ -156619,7 +156831,7 @@
         "typesafe": {
           "capture": null,
           "interactions_offpeak": 0,
-          "interactions_total": 1036,
+          "interactions_total": 1042,
           "window": null,
           "reason": "no_discount_window_time_independent"
         },
@@ -156633,7 +156845,7 @@
         "z.ai": {
           "capture": null,
           "interactions_offpeak": 0,
-          "interactions_total": 32133,
+          "interactions_total": 33158,
           "window": null,
           "reason": "no_discount_window_time_independent"
         },
@@ -156647,7 +156859,7 @@
         "opencode-zen": {
           "capture": null,
           "interactions_offpeak": 0,
-          "interactions_total": 29622,
+          "interactions_total": 29624,
           "window": null,
           "reason": "no_discount_window_time_independent"
         },
@@ -157575,7 +157787,7 @@
             "pricing_version": null
           },
           "glm-5.3-flash": {
-            "share_out": 0.005203781876124713,
+            "share_out": 0.00535869815460536,
             "est_share_cost_out": null,
             "est_reason": "no_pricing_for_model_version",
             "pricing_family": "glm",
@@ -157631,7 +157843,7 @@
             "pricing_version": null
           },
           "jev-1.14.0": {
-            "share_out": 0.08052621882297875,
+            "share_out": 0.08037065424601537,
             "est_share_cost_out": null,
             "est_reason": "no_pricing_for_model_version",
             "pricing_family": "other",
@@ -157775,7 +157987,7 @@
       },
       "stall": {
         "events_night": 151,
-        "events_total": 1444,
+        "events_total": 1467,
         "by_lane": {
           "poolside": 107,
           "openrouter": 44

@@ -46,17 +46,17 @@ los cuida `tests/test_site_nav.py`.
 | Archivo | Tamaño | Contenido |
 |---------|--------|-----------|
 | `data/usage_report_v3.json` | 10.7M | **Reporte principal.** Interacciones del scope in-scope (charly/sk/ak, coffe-vp8). Incluye hourly, daily, monthly, projects, sessions, skills, commands, multitasking, project_daily (matriz para el Gantt), energía estimada por modelo (coffe-7mj, *assumed*) y context_metrics por sesión de Pi (epic add-context-dashboard: pico por segmento de compactación, atribución de chars por fuente, models_turns, coste por sesión con null con razón; estimación chars/chars_per_token — *assumed*, default 4, subestima ~25% el contexto real: español/código ~3 chars/token; ver ratio de validación en context_metrics.meta). Última regeneración: ver CHECK-DOCS. |
-| `data/fpa-dashboard.html` | 11.9M | **Dashboard principal — Uso y costos de IA.** Resumen ejecutivo, KPIs, presupuestos, bridge precio-volumen-mix (con selector de mes), forecast, alertas, economía de suscripción, patrones de uso. 7 vistas (una a la vez a todo ancho, tabs + deep-link por hash; Resumen, Costo, Desglose, Modelos — scorecard de cohorte con veredicto de la regla de decisión, coffe-dnx.6/8) + selector de periodo; export CSV/SVG; share-URL; disclosure por defecto solo en la sección primaria de cada vista; marginalia con guía a 4 niveles. En <https://charly-vibes.github.io/coffee/data/fpa-dashboard.html>. |
+| `data/fpa-dashboard.html` | 11.9M | **Dashboard principal — Uso y costos de IA.** Resumen ejecutivo, KPIs, presupuestos, bridge precio-volumen-mix (con selector de mes), forecast, alertas, economía de suscripción, patrones de uso. 9 vistas (una a la vez a todo ancho, tabs + deep-link por query `?view=…` — hash solo legado, coffe-tmm.12; Resumen, Costo, Desglose, Modelos — scorecard de cohorte con veredicto de la regla de decisión, coffe-dnx.6/8; Gasto diario, Hábitos, Outlook, Energía, Data) + selector de periodo; export CSV/SVG; share-URL; disclosure por defecto solo en la sección primaria de cada vista; marginalia con guía a 4 niveles. En <https://charly-vibes.github.io/coffee/data/fpa-dashboard.html>. |
 | `data/context-dashboard.html` | 350K | **Dashboard de contexto** (Pi-only): distribución del pico por sesión, composición por fuente, tiempo mes×modelo, coste, ley de crecimiento y patologías. En <https://charly-vibes.github.io/coffee/data/context-dashboard.html>. |
 | `data/fpa-guide.html` | 38K | **Guía de análisis.** Los 22 análisis del dashboard explicados a 4 niveles (ELI5 → experto), en español, con grounding verificado por `--check-docs`. En <https://charly-vibes.github.io/coffee/data/fpa-guide.html>. |
 | `data/gantt-multitasking.html` | 155K | **Visualización Gantt.** Actividad por proyecto/día, fila de concurrencia diaria, toggle interacciones/presencia, tooltips. Abrir en navegador (o en <https://charly-vibes.github.io/coffee/data/gantt-multitasking.html>). |
 | `data/agent_metrics.json` | 2.5M | **Dataset del comportamiento del agente.** `daily` (prompts/turnos/segundos/abortos/errores/reintentos), `tasks` (series paralelas `day`/`s`/`sp`/`src`/`model`/`f` más `att`/`log` de reintentos (coffe-wdr), `cls` de taxonomía glue/judgment/repair (coffe-d7b) y `tokens` por tarea (coffe-o50) para percentiles exactos), `models_stats` (retry y shares por clase), `models_acceptance` (first-pass acceptance y rework por modelo, coffe-x4k), `models_attention` (minutos humanos por accepted ticket vs budget, coffe-93vb), `repos` (días con commit por mes), `ops` (10 slices: latency, completion+intervention, fallback, quota, subscription, concurrency, runway, offpeak, costshape, nightlane) y `metadata.coverage` por fuente (pi, claude-cli con y sin señal de aborto; amp/omp/codex fuera con razón). |
-| `data/agent-dashboard.html` | 583K | **Dashboard Comportamiento del agente.** Métricas del talk de Ronacher por período (prompts/día, P90 de tarea, horas de agente, abortos/reintentos, repos creados/mantenidos, escala) + detalle mensual, tabla por modelo y cobertura de fuentes. En <https://charly-vibes.github.io/coffee/data/agent-dashboard.html>. |
-| `data/ddl_effect.json` | 148K | **Efecto del toolset ddl.** Panel repo × mes (adopción, dosis, recovery, latencia, CI, proxies git, ah findings) + ITS/DiD/dosis-respuesta con provenance por cifra (coffe-q9z). |
+| `data/agent-dashboard.html` | 613K | **Dashboard Comportamiento del agente.** Métricas del talk de Ronacher por período (prompts/día, P90 de tarea, horas de agente, abortos/reintentos, repos creados/mantenidos, escala) + detalle mensual, tabla por modelo y cobertura de fuentes. En <https://charly-vibes.github.io/coffee/data/agent-dashboard.html>. |
+| `data/ddl_effect.json` | 147K | **Efecto del toolset ddl.** Panel repo × mes (adopción, dosis, recovery, latencia, CI, proxies git, ah findings) + ITS/DiD/dosis-respuesta con provenance por cifra (coffe-q9z). |
 | `data/task_beads.json` | 699K | **Join tareas ↔ beads** (coffe-v7wn.5): cada tarea con su bead atribuida (explicit/git/temporal con confianza), coste por bead y accepted_beads del ledger. Lo leen ops.cost_per_bead, ops.completion y el estimador v0. |
 | `data/bead_index.json` | 57K | Agregados repo × mes desde `.beads/issues.jsonl` sin texto de issues (coffe-dnx.4); lo valida el nightly con `--validate-bead`. |
 | `data/model_eval.json` | 88B | Esqueleto de corridas del evaluador de modelos (`scripts/model-eval.py`, coffe-dnx.7/.9): vacío hasta la primera corrida. |
-| `data/ddl-dashboard.html` | 132K | **Dashboard ddl.** 6 vistas (adopción, dosis-respuesta, pre/post+DiD, lazo de feedback, errores, calidad) + disclosure de confusores (coffe-31l..46h). En <https://charly-vibes.github.io/coffee/data/ddl-dashboard.html>. |
+| `data/ddl-dashboard.html` | 133K | **Dashboard ddl.** 6 vistas (adopción, dosis-respuesta, pre/post+DiD, lazo de feedback, errores, calidad) + disclosure de confusores (coffe-31l..46h). En <https://charly-vibes.github.io/coffee/data/ddl-dashboard.html>. |
 
 ### Documentos
 
@@ -152,12 +152,12 @@ El deploy es vía **GitHub Actions** (no hay branch `gh-pages`): `.github/workfl
 ## Estado de los datos
 
 <!-- CHECK-DOCS:BEGIN -->
-- Interacciones: 386,981
+- Interacciones: 388,026
 - Proyectos: 125
-- Costo efectivo: $2,510.91
+- Costo efectivo: $2,514.87
 - Costo real: $1,540.20
 - Cash real (ledger): $1,516.72
-- Sesiones: 4,523
+- Sesiones: 4,536
 - Periodo: 2025-12-23 → 2026-12-01
 <!-- CHECK-DOCS:END -->
 
@@ -244,7 +244,7 @@ Cifras headline (guard `--check-docs`; bloque generado por `viz-agent.py
 --update-docs`):
 
 <!-- AGENT-DOCS:BEGIN -->
-- Prompts por día activo: 41,3
+- Prompts por día activo: 41,4
 - Duración de tarea P90: 2,6 min
 - Horas de agente por día activo: 0,83
 - Repos creados en el período: 97
@@ -442,7 +442,7 @@ Con los datos actuales podemos generar:
 - Sesiones con contexto: 2663
 - Excluidas (patológicas): 34
 - Stubs: 0
-- Pico p50 (tok): 72342
+- Pico p50 (tok): 72385
 - Ratio validación: 1.28
 - Factor chars/token: 4
 <!-- CTX-DOCS:END -->

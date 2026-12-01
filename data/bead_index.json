@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-01T19:23:29.270309+00:00",
+    "generated_at": "2026-12-01T20:29:18.976583+00:00",
     "repo_roots": [
       "~/para/areas/dev/gh"
     ],
@@ -360,7 +360,7 @@
         "2026-12": {
           "created": 5,
           "started": 0,
-          "closed": 1,
+          "closed": 2,
           "lead_time_p50_min": null,
           "lead_time_n": 0,
           "completeness": 0.0,
@@ -442,11 +442,11 @@
         },
         "2026-11": {
           "created": 81,
-          "started": 41,
-          "closed": 54,
-          "lead_time_p50_min": 44.3,
-          "lead_time_n": 40,
-          "completeness": 0.7407,
+          "started": 54,
+          "closed": 66,
+          "lead_time_p50_min": 48.5,
+          "lead_time_n": 52,
+          "completeness": 0.7879,
           "reopened": null
         },
         "2026-12": {
