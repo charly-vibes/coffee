@@ -125,6 +125,11 @@ def _claude_row_from_entry(entry, ts, proj, fname):
         "cost_provenance": "assumed",  # coffe-c15.3: estimación coffe-8t8
         "kind": _kind_of_claude(entry, msg),
         "session_file": fname,  # add-session-spend-report
+        # coffe-c15.9: requestId = respuesta API — claude escribe 1 línea
+        # por bloque de la misma respuesta (13 pares de la auditoría: mismo
+        # requestId+msg.id, tokens idénticos) → dedupa; requestId distinto
+        # es llamada real y cuenta
+        "row_id": entry.get("requestId") or "",
     }
 
 
@@ -220,7 +225,8 @@ def _claude_jsonl_rows(skipped, kinds, excluded_rows):
             excluded_rows.append(_claude_excluded_row(proj, projects_dir,
                                                       skipped))
             continue
-        for f in pd.glob("*.jsonl"):
+        # coffe-c15.9: sorted — sobreviviente del dedupe determinista
+        for f in sorted(pd.glob("*.jsonl")):
             _claude_file_rows(f, proj, (rows, kinds, skipped))
     return rows
 

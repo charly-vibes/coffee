@@ -15,10 +15,16 @@ from usage_state import _REPO_ROOT  # noqa: F401  (constante de módulo, antes d
 
 
 def _spend_groups(interactions):
+    # coffe-c15.9: la clave es la sesión (tool + session_file), SIN project
+    # — un hilo amp que tocó varios repos se partía en una fila por repo
+    # con el MISMO session_id (auditoría: 3.140 filas / 3.050 ids). Rows
+    # sin session_file (claude_cache_only) conservan project en la clave:
+    # son pseudo-sesiones por repo y nunca se fusionan entre repos.
     groups = defaultdict(list)
     for r in interactions:
-        groups[(r["tool"], clean_proj_name(r.get("project", "unknown")),
-                r.get("session_file"))].append(r)
+        sfile = r.get("session_file")
+        groups[(r["tool"], sfile or "",
+                "" if sfile else clean_proj_name(r.get("project", "unknown")))].append(r)
     return groups
 
 
@@ -130,16 +136,30 @@ def _spend_routing(rows):
     return chain, (max(0, max(idxs) - 1) if idxs else 0)
 
 
+def _spend_projects(rows):
+    """coffe-c15.9: proyectos de la sesión — ({proj: filas}) ordenado.
+    Sesión mono-repo → 1 entrada; hilo multi-repo → varias (el desglose
+    hace explícito lo que la clave vieja partía en filas por repo)."""
+    by_proj = defaultdict(list)
+    for r in rows:
+        by_proj[clean_proj_name(r.get("project", "unknown"))].append(r)
+    return dict(sorted(by_proj.items()))
+
+
 def _spend_row(key, rows):
-    tool, proj, sfile = key
+    tool, sfile, proj_fallback = key
     rows.sort(key=lambda r: r["timestamp"])
-    session_id, fallback = _spend_identity(tool, proj, sfile, rows)
+    session_id, fallback = _spend_identity(tool, proj_fallback, sfile, rows)
+    projs = _spend_projects(rows)
     tokens_sum = _spend_tokens(rows)
     total_tok = sum(tokens_sum.values())
     row = {
         "session_id": session_id,
         "session_id_fallback": fallback,
-        "project": proj,
+        # coffe-c15.9: proyecto único, o "mixed" con desglose `projects`
+        # (interacciones/coste/tokens por repo) — una fila por sesión,
+        # nunca filas inventadas por repo
+        "project": (next(iter(projs)) if len(projs) == 1 else "mixed"),
         "day": rows[0]["hour"][:10],  # día local (misma TZ que los buckets)
         "start": rows[0]["timestamp"],
         "end": max(r["timestamp"] for r in rows),
@@ -166,19 +186,32 @@ def _spend_row(key, rows):
     row.update(_spend_quality(rows))
     chain, model_switches = _spend_routing(rows)
     row.update({"model_chain": chain, "model_switches": model_switches})
+    if len(projs) > 1:  # coffe-c15.9: desglose solo si la sesión es mixed
+        row["projects"] = {
+            p: {"interactions": len(rs),
+                "cost_effective": round(sum(r.get("cost_effective", 0) or 0
+                                            for r in rs), 8),
+                "tokens": _spend_tokens(rs)}
+            for p, rs in projs.items()}
     return row
 
 
 def _session_spend(interactions):
     """add-session-spend-report: filas por sesión con coste y tokens.
 
-    Agrupa rows por (tool, project, session_file) — el archivo ES la sesión
-    en pi/claude/codex (stem = uuid nativo) y el hilo en amp. Rows sin
-    session_file (claude_cache_only) → session_id de reserva (hash),
-    session_id_fallback: true. Sesión atribuida al día local de su primera
-    interacción (los buckets diarios reparten por interacción — asimetría
-    documentada en README). Coste ausente (todos los turnos a 0.0 sin
-    tokens) → null con cost_reason, mismo patrón que context_metrics.
+    coffe-c15.9: UNA fila por sesión — agrupa rows por (tool,
+    session_file), SIN project: el archivo ES la sesión en pi/claude/codex
+    (stem = uuid nativo) y el hilo en amp, y un hilo que tocó varios repos
+    era partido en una fila por repo con el mismo session_id. Sesión
+    mono-repo → `project` normal; hilo multi-repo → UNA fila con
+    `project: "mixed"` + desglose `projects` por repo (interacciones/
+    coste/tokens), con tokens/costes/cadena de modelos agregados de todas
+    sus filas. Rows sin session_file (claude_cache_only) → session_id de
+    reserva (hash con project en la seed), session_id_fallback: true.
+    Sesión atribuida al día local de su primera interacción (los buckets
+    diarios reparten por interacción — asimetría documentada en README).
+    Coste ausente (todos los turnos a 0.0 sin tokens) → null con
+    cost_reason, mismo patrón que context_metrics.
     """
     out = [_spend_row(key, rows) for key, rows in _spend_groups(interactions).items()]
     out.sort(key=lambda r: (r["day"], r["project"], r["session_id"]))

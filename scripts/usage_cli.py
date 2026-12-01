@@ -92,11 +92,23 @@ def _main_extract(excluded):
 
 
 def _main_unique(interactions):
-    # Dedup across sources
+    # Dedup across sources.
+    # coffe-c15.9: la clave lleva la identidad nativa del evento. row_id
+    # (requestId de claude / entry id de pi) cuando la fuente lo trae: la
+    # MISMA respuesta API logueada N veces (claude escribe 1 línea por
+    # bloque; un fork pi copia entries verbatim) dedupa UNA vez, y dos
+    # llamadas reales al mismo ms (ids distintos) cuentan. Sin row_id,
+    # archivo de sesión + archivo tocado (amp): eventos de sesiones
+    # distintas al mismo ms ya no se descartan. Sin identidad nativa
+    # (claude_cache_only) la clave base dedupa como siempre.
     seen = set()
     unique = []
     for r in sorted(interactions, key=lambda x: x["timestamp"]):
-        key = (r["timestamp"], r["tool"], r["model_raw"], r.get("source", ""), r.get("project", ""))
+        rid = r.get("row_id") or ""
+        native = rid if rid else (r.get("session_file") or "",
+                                  r.get("change_file") or "")
+        key = (r["timestamp"], r["tool"], r["model_raw"], r.get("source", ""),
+               r.get("project", ""), native)
         if key not in seen:
             seen.add(key)
             unique.append(r)

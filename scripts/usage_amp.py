@@ -33,7 +33,7 @@ def amp_proj_from_uri(uri):
     return clean_proj_name(rest[0]) if rest and rest[0] else None
 
 
-def _amp_row(ts, proj, session):
+def _amp_row(ts, proj, session, change_file):
     return {
         "source": "amp", "tool": "amp",
         "provider": "ampcode", "plan": None,  # coffe-c15.5 (sub amp fuera de config)
@@ -45,12 +45,15 @@ def _amp_row(ts, proj, session):
         "cost_effective": 0,
         "cost_provenance": "derived",  # coffe-c15.3: 0 declarado (sin costo)
         "session_file": session,  # add-session-spend-report (hilo amp = sesión)
+        # coffe-c15.9: archivo tocado — identidad del evento (el hilo toca
+        # varios archivos al mismo ms y cada evento cuenta)
+        "change_file": change_file,
     }
 
 
 def _amp_file_hit(f):
-    """(ts, proyecto derivado) por archivo tocado, o None si fuera de
-    scope/ventana o ilegible."""
+    """(ts, proyecto derivado, archivo tocado) por evento, o None si fuera
+    de scope/ventana o ilegible."""
     try:
         entry = json.loads(f.read_text())
     except (json.JSONDecodeError, OSError, ValueError, TypeError, KeyError) as e:
@@ -61,7 +64,7 @@ def _amp_file_hit(f):
         return None
     ts = parse_ts(entry.get("timestamp"))
     if ts and in_window(ts):  # coffe-snj: ventana
-        return (ts, amp_proj_from_uri(uri) or "amp-unknown")
+        return (ts, amp_proj_from_uri(uri) or "amp-unknown", f.name)
     return None
 
 
@@ -79,8 +82,8 @@ def extract_amp():
         if not td.is_dir():
             continue
         hits = [h for h in (_amp_file_hit(f) for f in td.iterdir()) if h]
-        for ts, proj in hits:
-            rows.append(_amp_row(ts, proj, td.name))
+        for ts, proj, change_file in hits:
+            rows.append(_amp_row(ts, proj, td.name, change_file))
     return rows
 
 usage_state._link(globals())

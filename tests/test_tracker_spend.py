@@ -221,6 +221,88 @@ class TestSessionSpend(unittest.TestCase):
             self.assertAlmostEqual(total_pds, total_ss, places=8,
                                    msg=f"día {day}: session_spend no cuadra")
 
+    def test_hilo_multirepo_es_una_fila_project_mixed_con_desglose(self):
+        # coffe-c15.9: hilo amp que tocó 2 repos — UNA fila (la clave vieja
+        # (tool, project, session_file) lo partía en 2 con el mismo
+        # session_id), project "mixed" + desglose por repo
+        rows = [
+            row('2026-05-10T14:23:00+00:00', 'T-hilo',
+                overrides=dict(tool="amp", source="amp", model_raw="amp",
+                               project="charly-coffee")),
+            row('2026-05-10T15:40:00+00:00', 'T-hilo',
+                overrides=dict(tool="amp", source="amp", model_raw="amp",
+                               project="charly-atril", input_tokens=200,
+                               output_tokens=100, cache_read_tokens=0,
+                               cache_write_tokens=0, cost_effective=0.0)),
+        ]
+        ss = ut.aggregate(rows, [])["session_spend"]
+        self.assertEqual(1, len(ss))
+        s = ss[0]
+        self.assertEqual("T-hilo", s["session_id"])
+        self.assertFalse(s["session_id_fallback"])
+        self.assertEqual("mixed", s["project"])
+        self.assertEqual(2, s["n_interactions"])
+        # tokens/costes agregados de TODAS sus filas
+        self.assertEqual(
+            {"in": 1200, "out": 600, "cache_read": 100, "cache_write": 20},
+            s["tokens"])
+        self.assertAlmostEqual(0.01, s["cost_effective"], places=8)
+        # desglose por repo: interacciones + coste + tokens
+        self.assertEqual(
+            {"charly-atril", "charly-coffee"}, set(s["projects"].keys()))
+        self.assertEqual(1, s["projects"]["charly-coffee"]["interactions"])
+        self.assertAlmostEqual(
+            0.01, s["projects"]["charly-coffee"]["cost_effective"], places=8)
+        self.assertEqual(
+            {"in": 1000, "out": 500, "cache_read": 100, "cache_write": 20},
+            s["projects"]["charly-coffee"]["tokens"])
+        self.assertEqual(1, s["projects"]["charly-atril"]["interactions"])
+        self.assertEqual(0.0, s["projects"]["charly-atril"]["cost_effective"])
+
+    def test_sesion_monorepo_sin_cambio_y_sin_desglose(self):
+        # coffe-c15.9: sesión mono-repo igual que hoy, sin clave projects
+        s = self.by_id["019eaaaa-1111-2222-3333-444444444444"]
+        self.assertEqual("charly-coffee", s["project"])
+        self.assertNotIn("projects", s)
+
+    def test_cache_only_fallback_no_fusiona_proyectos(self):
+        # rows sin session_file: pseudo-sesión por proyecto (hash con
+        # project en la seed), nunca fusionadas entre repos
+        rows = [
+            row('2026-05-10T14:23:00+00:00',
+                overrides=dict(source="claude_cache_only",
+                               project="charly-coffee")),
+            row('2026-05-10T14:23:00+00:00',
+                overrides=dict(source="claude_cache_only",
+                               project="charly-atril")),
+        ]
+        ss = ut.aggregate(rows, [])["session_spend"]
+        self.assertEqual(2, len(ss))
+        self.assertEqual({"charly-atril", "charly-coffee"},
+                         {s["project"] for s in ss})
+        self.assertTrue(all(s["session_id_fallback"] for s in ss))
+        # ids de reserva distintos: la seed del hash incluye el proyecto
+        # (sin sesión nativa, pseudo-sesiones de repos distintos nunca
+        # comparten id — como hoy)
+        self.assertEqual(2, len({s["session_id"] for s in ss}))
+
+    def test_orden_dia_project_session_id_con_mixed(self):
+        # el sort key (day, project, session_id) sigue funcionando: la fila
+        # mixed ("mixed" > "charly-coffee") ordena entre las reales
+        rows = [
+            row('2026-05-10T14:23:00+00:00', 'T-hilo',
+                overrides=dict(tool="amp", source="amp", model_raw="amp",
+                               project="charly-coffee")),
+            row('2026-05-10T15:40:00+00:00', 'T-hilo',
+                overrides=dict(tool="amp", source="amp", model_raw="amp",
+                               project="charly-atril")),
+            row('2026-05-10T16:10:00+00:00', '019ezzzz.jsonl',
+                overrides=dict(project="charly-coffee")),
+        ]
+        ss = ut.aggregate(rows, [])["session_spend"]
+        self.assertEqual(["charly-coffee", "mixed"],
+                         [s["project"] for s in ss])
+
     def test_schema_requiere_session_spend(self):
         schema = json.loads(SCHEMA_PATH.read_text())
         self.assertIn("session_spend", schema["required"])

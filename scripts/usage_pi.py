@@ -149,6 +149,12 @@ def _pi_row_dict(turn, acc):
         "cost_provenance": cost_prov,  # coffe-c15.3
         "kind": "tool_call" if _pi_has_tool_call(msg) else "assistant_turn",
         "session_file": turn.fname,  # add-session-spend-report
+        # coffe-c15.9: id nativo del entry — un fork pi copia entries
+        # verbatim (mismo id, cabecera de sesión nueva) → el dedupe global
+        # colapsa la copia; dos llamadas reales al mismo ms tienen ids
+        # distintos y cuentan. El archivo NO sirve: el fork renombra el
+        # archivo (patrón de forks de agent_metrics_turns, vía contenido).
+        "row_id": turn.entry.get("id") or "",
         # coffe-dnx.2: señales de calidad/enrutamiento
         "duration_ms": (int(msg["durationMs"])
                         if isinstance(msg.get("durationMs"), (int, float))
@@ -259,7 +265,10 @@ def extract_pi(skipped=None, kinds=None, excluded=None, sessions_dir=None):
         if not is_charly(proj):
             excluded_rows.append(_pi_excluded_row(proj, sd, skipped))
             continue
-        for f in sd.glob("*.jsonl"):
+        # coffe-c15.9: sorted — el walk determinista hace que el
+        # sobreviviente del dedupe de forks sea el archivo original
+        # (prefijo de timestamp menor), no el orden del directorio
+        for f in sorted(sd.glob("*.jsonl")):
             parser = _PiFileParser((f.name, proj, rows, kinds))
             try:
                 parser.run(f)
