@@ -55,6 +55,23 @@ def _unique_plan(rows):
     return next(iter(plans)) if len(plans) == 1 else None
 
 
+def _unique_lane(rows):
+    """coffe-q0l: lane (batch/sync) de la sesión — (lane, reason). El
+    ÚNICO lane no-null de las filas gana (filas sin señal no votan);
+    lanes distintas → ("mixed", razón con las lanes en conflicto); sin
+    señal en ninguna fila → (None, None). MISMA convención que
+    _unique_plan para plan: nunca se inventa un valor — hoy ningún
+    runner escribe la señal (la lee usage_omp del record "session"), así
+    que la fila normalmente NO declara lane."""
+    lanes = {r.get("lane") for r in rows if r.get("lane")}
+    if len(lanes) == 1:
+        return next(iter(lanes)), None
+    if len(lanes) > 1:
+        return ("mixed", "lanes mezcladas en la sesión: "
+                + "+".join(sorted(lanes)))
+    return None, None
+
+
 def _spend_costs(rows):
     """(cost_effective, cost_real, cost_reason).
 
@@ -151,6 +168,7 @@ def _spend_row(key, rows):
     rows.sort(key=lambda r: r["timestamp"])
     session_id, fallback = _spend_identity(tool, proj_fallback, sfile, rows)
     projs = _spend_projects(rows)
+    lane, lane_reason = _unique_lane(rows)  # coffe-q0l
     tokens_sum = _spend_tokens(rows)
     total_tok = sum(tokens_sum.values())
     row = {
@@ -186,6 +204,12 @@ def _spend_row(key, rows):
     row.update(_spend_quality(rows))
     chain, model_switches = _spend_routing(rows)
     row.update({"model_chain": chain, "model_switches": model_switches})
+    # coffe-q0l: lane batch/sync — las claves SOLO se emiten con señal
+    # (ausente hoy: ningún runner la escribe; nunca un "sync" por defecto)
+    if lane is not None:
+        row["lane"] = lane
+        if lane_reason is not None:
+            row["lane_reason"] = lane_reason
     if len(projs) > 1:  # coffe-c15.9: desglose solo si la sesión es mixed
         row["projects"] = {
             p: {"interactions": len(rs),
@@ -211,7 +235,10 @@ def _session_spend(interactions):
     Sesión atribuida al día local de su primera interacción (los buckets
     diarios reparten por interacción — asimetría documentada en README).
     Coste ausente (todos los turnos a 0.0 sin tokens) → null con
-    cost_reason, mismo patrón que context_metrics.
+    cost_reason, mismo patrón que context_metrics. coffe-q0l: `lane`
+    (batch/sync) del endpoint usado por el runner — el único lane no-null
+    de sus filas, "mixed"+lane_reason si difieren, claves ausentes si
+    ninguna fila trae la señal (hoy: ningún runner la escribe).
     """
     out = [_spend_row(key, rows) for key, rows in _spend_groups(interactions).items()]
     out.sort(key=lambda r: (r["day"], r["project"], r["session_id"]))

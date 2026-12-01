@@ -54,6 +54,8 @@ class _OmpScan:
     def __init__(self):
         self.cwd = None
         self.parent_session = None  # coffe-c15.1: subagente → archivo padre
+        self.lane = None  # coffe-q0l: lane batch/sync del record "session"
+        self.route_decision = None  # coffe-9j3: routing cheap-first del runner
         self.session_ts = None
         self.first_ts = None
         self.last_ts = None
@@ -79,6 +81,12 @@ class _OmpScan:
             self.cwd = entry.get("cwd") or self.cwd
             self.session_ts = ts or self.session_ts
             self.parent_session = entry.get("parentSession") or self.parent_session
+            # coffe-q0l: primera señal no-null gana (un archivo con varios
+            # records "session" no mezcla lanes)
+            self.lane = _omp_lane(entry) or self.lane
+            # coffe-9j3: primera señal no-null gana (misma convención que lane)
+            self.route_decision = (_omp_route_decision(entry)
+                                   or self.route_decision)
         elif typ == "message":
             self.message(entry, ts)
         elif typ == "model_usage":
@@ -122,8 +130,55 @@ class _OmpScan:
             "first_ts": self.first_ts, "last_ts": self.last_ts,
             "first_raw": self.first_raw, "last_raw": self.last_raw,
             "user_ts": self.user_ts, "n_errors": self.n_errors,
-            "tools": self.tools,
+            "tools": self.tools, "lane": self.lane,
+            "route_decision": self.route_decision,  # coffe-9j3 (None hoy)
         }
+
+
+def _omp_lane(rec):
+    """coffe-q0l: lane (batch/sync) desde el record "session" — lectura
+    DEFENSIVA: el runner omp todavía NO escribe esta señal (formato
+    verificado 2026-11-11: ni batch/lane/endpoint), así que hoy devuelve
+    None. Convención si algún día aparece: key "lane" explícita gana
+    ("batch"/"sync", case-insensitive), luego "batch" (bool: false =
+    sync), luego "endpoint" (URL con sabor "batch" → batch; un endpoint
+    neutro NO permite inferir sync). Un valor no interpretable no se
+    inventa: lane queda ausente (None)."""
+    for key in ("lane", "batch", "endpoint"):
+        v = rec.get(key)
+        if key == "batch" and isinstance(v, bool):
+            return "batch" if v else "sync"
+        s = v.strip().lower() if isinstance(v, str) else ""
+        if "batch" in s:
+            return "batch"
+        if key in ("lane", "batch") and s == "sync":
+            return "sync"
+    return None
+
+
+def _omp_route_decision(rec):
+    """coffe-9j3: decisión de routing cheap-first desde el record "session"
+    — lectura DEFENSIVA, patrón _omp_lane (coffe-q0l: plumbing hoy, señal
+    futura). El runner omp todavía NO escribe la señal, así que hoy
+    devuelve None. Convención si algún día aparece: key "route_decision"
+    o "routing" con valor en {cheap_first, escalated, direct_strong}
+    (case-insensitive, espacios tolerados); un string crudo no matcheado
+    se PRESERVA tal cual (no se inventa ni se descarta — el vocabulario
+    del runner puede crecer antes que este parser); key "escalated" solo
+    acepta bool True → "escalated" (False NO permite inferir
+    cheap_first). Sin señal o valor vacío/no-string → None."""
+    for key in ("route_decision", "routing"):
+        v = rec.get(key)
+        if not isinstance(v, str):
+            continue
+        s = v.strip().lower()
+        if s in ("cheap_first", "escalated", "direct_strong"):
+            return s
+        if s:
+            return v.strip()  # crudo no matcheado: se preserva
+    if rec.get("escalated") is True:
+        return "escalated"
+    return None
 
 
 def _omp_scan(f):
@@ -201,8 +256,12 @@ def _omp_row_tokens(model, usage, ts, host=None):
     return (*fam_ver, *toks, cost, prov)
 
 
-def _omp_call_row(ts, call, proj, fname):
-    """call = (model, usage, kind, provider). coffe-v7wn.1: el provider
+def _omp_call_row(ts, call, proj, fname, lane=None, route_decision=None):
+    """call = (model, usage, kind, provider); lane = batch/sync del record
+    "session" (coffe-q0l, None hoy — el runner no la escribe); coffe-9j3:
+    route_decision = decisión de routing cheap-first del record "session"
+    (None hoy — el runner tampoco la escribe). coffe-v7wn.1:
+    el provider
     crudo del record es la RUTA; provider canónico y plan siguen la ruta
     cuando existe. Solo filas legacy sin provider caen al prefijo del
     model id (default zen) y no reclaman plan.
@@ -237,6 +296,8 @@ def _omp_call_row(ts, call, proj, fname):
         "cost_provenance": prov,  # coffe-c15.3
         "kind": kind,
         "session_file": fname,  # add-session-spend-report
+        "lane": lane,  # coffe-q0l: batch/sync del endpoint usado (None hoy)
+        "route_decision": route_decision,  # coffe-9j3: routing cheap-first (None hoy)
     }
 
 
@@ -267,6 +328,8 @@ def _omp_session_rows(sd, ctx):
         if kinds is not None:
             _omp_user_kinds(meta["user_ts"], kinds)
         proj = amp_proj_from_uri(cwd) or "omp-unknown"
+        lane = meta.get("lane")  # coffe-q0l: batch/sync del record session
+        route_decision = meta.get("route_decision")  # coffe-9j3 (None hoy)
         for ts, model, usage, kind, provider in calls:
             if not in_window(ts):
                 continue  # coffe-snj: ventana
@@ -277,7 +340,8 @@ def _omp_session_rows(sd, ctx):
                 continue  # coffe-c15.1: una sola vez
             seen.add(key)
             rows.append(_omp_call_row(ts, (model, usage, kind, provider),
-                                      proj, f.name))
+                                      proj, f.name, lane=lane,
+                                      route_decision=route_decision))
     return rows
 
 

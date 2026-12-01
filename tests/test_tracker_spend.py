@@ -13,6 +13,7 @@ Run: python3 tests/test_tracker_spend.py
 
 import importlib.util
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -313,6 +314,134 @@ class TestSchemaDailySpend(unittest.TestCase):
     def test_schema_requiere_project_daily_spend(self):
         schema = json.loads(SCHEMA_PATH.read_text())
         self.assertIn("project_daily_spend", schema["required"])
+
+
+# ============================ coffe-q0l: lane batch/sync ============================
+
+class TestSpendLane(unittest.TestCase):
+    """coffe-q0l: lane (batch/sync) de la sesión en session_spend.
+
+    Convención (misma que _unique_plan para plan): el ÚNICO lane no-null
+    de las filas; lanes distintas → "mixed" + lane_reason; sin señal en
+    ninguna fila (el runner omp aún no la escribe) → la fila NO lleva
+    lane/lane_reason (ausente, no un "sync" inventado por defecto).
+    """
+
+    def _by_id(self, rows):
+        return {s["session_id"]: s
+                for s in ut.aggregate(rows, [])["session_spend"]}
+
+    def test_sesion_batch_declara_lane(self):
+        rows = [
+            row('2026-05-10T14:23:00+00:00', '019eq0l0.jsonl',
+                overrides=dict(project="charly-coffee", lane="batch")),
+            row('2026-05-10T15:40:00+00:00', '019eq0l0.jsonl',
+                overrides=dict(project="charly-coffee", lane="batch")),
+        ]
+        s = self._by_id(rows)["019eq0l0"]
+        self.assertEqual("batch", s["lane"])
+        self.assertNotIn("lane_reason", s)  # razón solo si mixed
+
+    def test_lanes_distintas_es_mixed_con_razon(self):
+        rows = [
+            row('2026-05-10T14:23:00+00:00', '019eq0l1.jsonl',
+                overrides=dict(project="charly-coffee", lane="batch")),
+            row('2026-05-10T15:40:00+00:00', '019eq0l1.jsonl',
+                overrides=dict(project="charly-coffee", lane="sync")),
+        ]
+        s = self._by_id(rows)["019eq0l1"]
+        self.assertEqual("mixed", s["lane"])
+        self.assertIn("batch", s["lane_reason"])
+        self.assertIn("sync", s["lane_reason"])
+
+    def test_unico_lane_no_null_gana_sobre_filas_sin_senal(self):
+        rows = [
+            row('2026-05-10T14:23:00+00:00', '019eq0l2.jsonl',
+                overrides=dict(project="charly-coffee", lane="sync")),
+            row('2026-05-10T15:40:00+00:00', '019eq0l2.jsonl',
+                overrides=dict(project="charly-coffee")),
+        ]
+        self.assertEqual("sync", self._by_id(rows)["019eq0l2"]["lane"])
+
+    def test_sin_senal_lane_ausente(self):
+        # estado HOY: ningún extractor escribe lane → sin claves
+        rows = [row('2026-05-10T14:23:00+00:00', '019eq0l3.jsonl',
+                    overrides=dict(project="charly-coffee"))]
+        s = self._by_id(rows)["019eq0l3"]
+        self.assertNotIn("lane", s)
+        self.assertNotIn("lane_reason", s)
+
+
+class TestOmpLaneParse(unittest.TestCase):
+    """coffe-q0l: parseo DEFENSIVO de la señal lane en el record "session"
+    de omp. El runner aún no la escribe (formato verificado 2026-11-11:
+    ni batch/lane/endpoint) → lane None; si algún día aparece, se mapea
+    sin crash y sin inventar valores no interpretables."""
+
+    def setUp(self):
+        self._old_filter = ut.CHARLY_FILTER
+        ut.CHARLY_FILTER = True
+        self._old_since, self._old_until = ut.SINCE, ut.UNTIL
+        ut.SINCE = ut.UNTIL = None
+
+    def tearDown(self):
+        ut.CHARLY_FILTER = self._old_filter
+        ut.SINCE, ut.UNTIL = self._old_since, self._old_until
+
+    @staticmethod
+    def _lines(session_extra=None):
+        session = {"type": "session", "id": "q0l",
+                   "timestamp": "2026-11-11T15-27-59.682Z",
+                   "cwd": "/var/home/sasha/para/areas/dev/gh/charly/coffee"}
+        if session_extra:
+            session.update(session_extra)
+        msg = {"type": "message", "id": "a1",
+               "timestamp": "2026-11-11T15:28:57.060Z",
+               "message": {"role": "assistant", "model": "z-ai/glm-5.3-flash",
+                           "usage": {"input": 100, "output": 10, "cacheRead": 0,
+                                     "cacheWrite": 0,
+                                     "cost": {"total": 0.001}}}}
+        return [session, msg]
+
+    def _extract(self, session_extra):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td) / "2026-11-11T15-27-59-682Z_q0l"
+            d.mkdir()
+            (d / "sess.jsonl").write_text(
+                "\n".join(json.dumps(l) for l in self._lines(session_extra)) + "\n")
+            return ut.extract_omp(sessions_dir=Path(td))
+
+    def test_sin_senal_lane_none_sin_crash(self):
+        # fixture SIN batch/lane/endpoint (formato real de hoy)
+        rows, _ = self._extract(None)
+        self.assertTrue(rows)
+        self.assertTrue(all(r.get("lane") is None for r in rows))
+
+    def test_senal_del_record_session_propaga_a_las_filas(self):
+        rows, _ = self._extract({"lane": "batch"})
+        self.assertEqual("batch", rows[0]["lane"])
+
+    def test_lane_explicito(self):
+        self.assertEqual("batch", ut._omp_lane({"lane": "batch"}))
+        self.assertEqual("batch", ut._omp_lane({"lane": "Batch"}))
+        self.assertEqual("sync", ut._omp_lane({"lane": "sync"}))
+
+    def test_batch_bool(self):
+        self.assertEqual("batch", ut._omp_lane({"batch": True}))
+        self.assertEqual("sync", ut._omp_lane({"batch": False}))
+
+    def test_endpoint_con_sabor_batch(self):
+        self.assertEqual("batch", ut._omp_lane(
+            {"endpoint": "https://batch.api.example.com/v1"}))
+        # endpoint neutro: NO permite inferir sync → None (no se inventa)
+        self.assertIsNone(
+            ut._omp_lane({"endpoint": "https://api.example.com/v1"}))
+
+    def test_valor_no_interpretable_no_se_inventa(self):
+        self.assertIsNone(ut._omp_lane({"lane": "experimental"}))
+        self.assertIsNone(ut._omp_lane({"endpoint": 42}))
+        self.assertIsNone(ut._omp_lane({}))
+        self.assertIsNone(ut._omp_lane({"lane": None}))
 
 
 if __name__ == "__main__":

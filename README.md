@@ -392,7 +392,10 @@ ambas requeridas):
   por repo. Coste ausente → `null` +
   `cost_reason` (misma cadena canónica de context_metrics), nunca 0 fake.
   `session_id_fallback: true` cuando el log no trae identificador nativo
-  (claude_cache_only: hash de reserva).
+  (claude_cache_only: hash de reserva). `lane` (coffe-q0l): `batch`/`sync`
+  del endpoint que usó el runner — el único lane no-null de sus filas,
+  `mixed` + `lane_reason` si difieren; clave ausente hoy (ningún runner
+  escribe la señal todavía: el dato queda vacío hasta entonces).
 
 **Asimetría documentada (sesiones que cruzan medianoche):** la fila de
 `session_spend` se atribuye al día local de su primera interacción
