@@ -660,7 +660,25 @@
                   "pricing": {"type": "string"},
                   "promo": {"type": "boolean"},
                   "sessions_in_period": {"type": ["integer", "null"]},
-                  "reason": {"type": "string"}
+                  "reason": {"type": "string"},
+                  "credit_grant": {
+                    "type": "object",
+                    "description": "coffe-suvp: grant prepagado de créditos API del ciclo (paridad 1:1, expira al fin del ciclo, no rollover).",
+                    "required": ["amount", "provider", "period"],
+                    "properties": {
+                      "amount": {"type": "number", "minimum": 0},
+                      "provider": {"type": "string"},
+                      "period": {"type": "string", "pattern": "^(monthly|[0-9]{4}-[0-9]{2})$"}
+                    },
+                    "additionalProperties": false
+                  },
+                  "grant_provenance": {"type": "string"},
+                  "net_cost": {"type": ["number", "null"], "minimum": 0},
+                  "utilization_net": {"type": ["number", "null"]},
+                  "interactions": {"type": "integer"},
+                  "unattributed": {"type": "boolean"},
+                  "unattributed_reason": {"type": ["string", "null"],
+                                          "description": "coffe-nk7a: razón por la que el gasto del período no se atribuye a sesiones (hallazgo del nightly)."}
                 },
                 "additionalProperties": false
               }

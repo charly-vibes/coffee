@@ -33,6 +33,7 @@ tracker; mergea ops.subscription y valida contra el schema.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -47,15 +48,46 @@ NO_CONFIG_REASON = "no_subscription_config"
 NO_MODEL_REASON = "no_subscription_for_model"
 NO_FEE_REASON = "no_monthly_fee"
 NO_BOUNDS_REASON = "no_period_bounds"
+# coffe-nk7a: tramo de una fuente trackeada que ningún período del calendario
+# cubre. El compute solo ve config + session_spend (NO el ledger), así que la
+# razón declara solo lo verificable aquí; el cruce contra
+# charges_real_by_month vive en la reconciliación (tests + docs).
+NO_PERIOD_REASON = "no_period_in_calendar"
 # coffe-9of8: lane de créditos (qwen-token-plan-individual). El pipeline no
 # expone rates de crédito por turno ni hora de consumo por sesión, así que la
 # utilización crediticia no es computable: n/a honesto, NUNCA proxy en dólares.
 NO_CREDIT_RATES_REASON = "no_per_token_credit_rates"
+# coffe-suvp: período del grant — "monthly" o "YYYY-MM".
+_YYYY_MM = re.compile(r"^[0-9]{4}-[0-9]{2}$")
 
 
 # ----------------------------------------------------------------------
 # Config: bloque subscriptions
 # ----------------------------------------------------------------------
+
+def _normalize_credit_grant(entry, source):
+    """coffe-suvp: credit_grant opcional {amount, provider, period} — grant
+    prepagado de créditos API que la suscripción otorga por ciclo (ChatGPT
+    Pro 100/200/500 → $100/$200/$500/mes; Claude Max/Ultra $100/$200/mo).
+    Paridad 1:1 (sin descuento), expira al fin del ciclo, sin rollover.
+    Malformado → None con warning loud (patrón del repo: stderr)."""
+    g = entry.get("credit_grant")
+    if g is None:
+        return None
+    ok = (isinstance(g, dict)
+          and isinstance(g.get("amount"), (int, float))
+          and not isinstance(g.get("amount"), bool)
+          and g["amount"] >= 0
+          and isinstance(g.get("provider"), str)
+          and isinstance(g.get("period"), str)
+          and (g["period"] == "monthly" or _YYYY_MM.match(g["period"])))
+    if not ok:
+        print(f"subscription[{source}]: credit_grant malformado "
+              f"(se ignora): {g!r}", file=sys.stderr)
+        return None
+    return {"amount": float(g["amount"]), "provider": g["provider"],
+            "period": g["period"]}
+
 
 def _normalize_entry(source, entry):
     return {
@@ -72,6 +104,9 @@ def _normalize_entry(source, entry):
         # config; night_factors/ventana se consumen vía night_factor()).
         "credits": entry.get("credits"),
         "promo": entry.get("promo"),
+        # coffe-suvp: grant prepagado de créditos API (None si ausente o
+        # malformado — malformado avisa por stderr).
+        "credit_grant": _normalize_credit_grant(entry, entry.get("source") or source),
     }
 
 
@@ -224,6 +259,18 @@ def compute_subscription(spend, config, mapping):
         cost = round(sum(r["cost_effective"] for r in rows
                          if r.get("cost_effective") is not None), 2)
         fee = period["monthly_fee"]
+        # coffe-suvp: grant de créditos prepagados del ciclo (paridad 1:1,
+        # expira al fin del ciclo → no cubre más que el costo del período;
+        # no rollover). No reemplaza utilization/shadow-price base: agrega
+        # net_cost y utilization_net al lado. Provenance config-only.
+        grant = period.get("credit_grant")
+        grant_out = None
+        net_cost = None
+        utilization_net = None
+        if grant is not None:
+            amount_usable = min(grant["amount"], cost)
+            grant_out = dict(grant)
+            net_cost = round(max(0.0, cost - amount_usable), 2)
         period_out = {
             "source": period["source"],
             "label": period["label"],
@@ -234,9 +281,17 @@ def compute_subscription(spend, config, mapping):
             "utilization": None,
             "headroom_daily": None,
         }
+        if grant_out is not None:
+            period_out["credit_grant"] = grant_out
+            period_out["grant_provenance"] = "assumed (config)"
+            period_out["net_cost"] = net_cost
         reasons = []
         if isinstance(fee, (int, float)) and fee > 0:
             period_out["utilization"] = round(cost / fee, 4)
+            if net_cost is not None:
+                # coffe-suvp: shadow price neto (costo post-grant / fee).
+                utilization_net = round(net_cost / fee, 4)
+                period_out["utilization_net"] = utilization_net
         else:
             reasons.append(NO_FEE_REASON)
         days = _days_in_period(period)
@@ -258,6 +313,62 @@ def compute_subscription(spend, config, mapping):
         else:
             out["coverage"].append({"source": f"{period['source']} {period['label']}",
                                     "coverage_pct": 0.0, "reason": NO_BOUNDS_REASON})
+
+    # coffe-nk7a: filas de una fuente trackeada (tiene períodos en el
+    # calendario) que NINGÚN período cubre — hoy caen silenciosamente fuera
+    # de todo cost_imputed (y no aparecen en models_without_period porque el
+    # source sí está configurado). Entrada explícita por (fuente, mes) con
+    # unattributed: true + unattributed_reason, ADITIVA: períodos existentes,
+    # utilization y credit_grant quedan intactos. Los días en la frontera
+    # compartida de dos períodos siguen contando en ambos (semántica actual).
+    def _row_covered(r):
+        day = r.get("day") or ""
+        fam = None
+        for p in periods_cfg:
+            if p.get("provider"):
+                # coffe-9ev: los períodos provider-scoped cubren por familia
+                # del model_mapping, fuente de sesión irrelevante.
+                if fam is None:
+                    fam = provider_for(r.get("model") or "", mapping)
+                if fam == p["provider"] and _in_period(day, p["start"], p["end"]):
+                    return True
+            elif (p["source"] == r.get("source")
+                  and _in_period(day, p["start"], p["end"])):
+                return True
+        return False
+
+    uncovered = {}
+    for r in spend:
+        src = r.get("source")
+        fam = provider_for(r.get("model") or "", mapping)
+        if (src not in covered_sources and fam not in covered_families) \
+                or _row_covered(r):
+            continue
+        uncovered.setdefault((src, (r.get("day") or "")[:7]), []).append(r)
+    for (src, month), rows in sorted(uncovered.items()):
+        cost = round(sum(r["cost_effective"] for r in rows
+                         if r.get("cost_effective") is not None), 2)
+        interactions = sum(int(r["n_interactions"]) for r in rows
+                           if isinstance(r.get("n_interactions"), (int, float))
+                           and not isinstance(r.get("n_interactions"), bool))
+        if not cost and not interactions:
+            continue  # sin volumen no hay nada que surfacear
+        days = sorted({r["day"] for r in rows if r.get("day")})
+        out["periods"].append({
+            "source": src,
+            "label": f"unattributed {month}" if month else "unattributed",
+            "start": days[0] if days else None,
+            "end": days[-1] if days else None,
+            "monthly_fee": None,
+            "cost_imputed": cost,
+            "interactions": interactions,
+            "utilization": None,
+            "headroom_daily": None,
+            "unattributed": True,
+            "unattributed_reason": NO_PERIOD_REASON,
+            # `reason` duplica la razón para el render (n/a: <reason>)
+            "reason": NO_PERIOD_REASON,
+        })
     return out
 
 
@@ -281,7 +392,8 @@ def main():
            else f"n/a ({p.get('reason', NO_FEE_REASON)})")
         for p in periods)
     print(f"ops.subscription: {len(periods)} períodos; utilización {util_txt or 'n/a (sin config)'}; "
-          f"{len(sub['models_without_period'])} modelos sin período")
+          f"{len(sub['models_without_period'])} modelos sin período; "
+          f"{sum(1 for p in periods if p.get('unattributed'))} tramos unattributed")
     return 0
 
 
@@ -315,15 +427,30 @@ def render_section(ops):
         util_txt = (f"{util * 100:.1f}%".replace(".", ",") if util is not None
                     else f"n/a: {p.get('reason', NO_FEE_REASON)}")
         head = p.get("headroom_daily")
+        # coffe-suvp: columnas de grant/net solo cuando hay períodos con
+        # credit_grant; sin grants el render queda idéntico a antes.
+        grant = p.get("credit_grant")
+        if grant is not None:
+            net_util = p.get("utilization_net")
+            net_util_txt = (f"{net_util * 100:.1f}%".replace(".", ",")
+                            if net_util is not None else "—")
+            grant_txt = (f"${_fmt_money(grant['amount'])} ({grant['provider']}, "
+                         f"{grant['period']})")
+            net_txt = f"${_fmt_money(p.get('net_cost'))} / {net_util_txt}"
+        else:
+            grant_txt = "—"
+            net_txt = "—"
         rows.append(
             f"<tr><td>{p['source']}</td><td>{p['label']} ({_fmt_dates(p)})</td>"
             f"<td>${_fmt_money(p.get('monthly_fee'))}</td>"
             f"<td>${_fmt_money(p.get('cost_imputed'))}</td>"
             f"<td>{util_txt}</td>"
-            f"<td>{'—' if head is None else '$' + _fmt_money(head) + '/día'}</td></tr>")
+            f"<td>{'—' if head is None else '$' + _fmt_money(head) + '/día'}</td>"
+            f"<td>{grant_txt}</td><td>{net_txt}</td></tr>")
     if rows:
         table = ('<table><thead><tr><th>Fuente</th><th>Período</th><th>Cuota</th>'
                  '<th>Coste imputado</th><th>Utilización</th><th>Headroom/día</th>'
+                 '<th>Créditos grant</th><th>Neto</th>'
                  '</tr></thead><tbody>\n' + "\n".join(rows) + "\n</tbody></table>")
     else:
         table = '<p class="reason">Sin períodos de suscripción configurados en config/fpa.json.</p>'
@@ -337,7 +464,10 @@ def render_section(ops):
             + '<p class="reason">Coste notional imputado de session_spend '
             '(usage_report_v3, lane notional) contra la cuota mensual reportada '
             'en config; utilization = coste imputado / cuota. Headroom/día = '
-            'sobrante no gastado por día del período.</p></section>')
+            'sobrante no gastado por día del período. Las entradas '
+            '"unattributed AAAA-MM" (coffe-nk7a) son gasto de una fuente con '
+            'calendario que ningún período cubre: sin cuota ni utilización, '
+            'con unattributed_reason.</p></section>')
 
 
 if __name__ == "__main__":

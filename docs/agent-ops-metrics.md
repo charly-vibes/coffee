@@ -21,7 +21,7 @@ quedan en manos del operador.
 | Latencia p50/p95 por modelo | `ops.latency` | cobertura pi 18.2% de turnos, 100% para zai/minimax/qwen/kimi |
 | Concurrency (agents/requests p95) | `ops.concurrency` | diario |
 | Stall minutes | `ops.stall` | idle + error-adjacent |
-| Subscription utilization | `ops.subscription` | cost_imputed/monthly_fee — **solo claude-cli/codex hoy** |
+| Subscription utilization | `ops.subscription` | cost_imputed/monthly_fee — **solo claude-cli/codex hoy**; períodos con `credit_grant` en config también exponen `net_cost` y `utilization_net` (coffe-suvp: grant prepagado de créditos API, paridad 1:1, expira al fin del ciclo sin rollover; `amount_usable = min(amount, cost_imputed)`; provenance `assumed (config)`). Tramos de una fuente con calendario que ningún período cubre → entrada explícita `unattributed: true` + `unattributed_reason: no_period_in_calendar` (coffe-nk7a), con `cost_imputed`/`interactions` del tramo y sin fee ni utilization — antes caían silenciosamente fuera de todo período |
 | Cache share | `session_spend.cache_share` | ~98–99% para glm/deepseek |
 
 ## B. Faltantes para la decisión de plan (prioridad 1)
@@ -189,6 +189,24 @@ Ambas ya medidas en `ops.costshape` (coffe-2h7, slice `scripts/agent_metrics_ops
 3. **Tarifas off-peak**: agregar variante off-peak/peak o tasa blended;
    con captura ~100% off-peak, la honesta es la off-peak (incluido en el
    ticket de rates).
+4. **Junio 2026 claude-cli "sin cargo y sin período" (coffe-nk7a, resuelto
+   sin backfill)**: el ticket reportaba 7,849 interacciones / $345.04
+   imputados en junio con `charges_real_by_month` sin entrada 2026-06.
+   Investigación (data/charges.json capture 2026-09-20; calendario
+   config/fpa.json; dossier `subscription-subsidies.org` 2026-11-30): el
+   último cargo claude-cli es Pro $20 del 2026-05-19 y NO hay cargos
+   claude en 2026-06/07 (ni suscripción, ni api_cycle $0, ni créditos
+   PAYG — últimos créditos feb); el uso real de junio termina el
+   2026-06-19 (usage_report_v3), i.e. todo cae DENTRO del período Pro
+   2026-05-19→06-19. El cargo se asienta por FECHA de factura (mayo,
+   prepay) mientras la cobertura corre hasta 06-19 — el "mes sin cargo"
+   es un artefacto de fecha de asiento, no un cargo perdido. Después del
+   06-19 no hay uso claude-cli en el reporte y no hay evidencia de tail
+   de Pro, gracia ni ciclo API facturado: NO se fabrica período en
+   config (el calendario queda intacto) y el entregable es el estado
+   `unattributed` para tramos realmente sin cobertura — que hoy surfacea
+   la sesión huérfana de claude-cli 2026-10-20 (1 interacción, $0) y el
+   tráfico GLM pre-plan de pi/omp (ago–nov) que ningún período cubre.
 
 ## Decision rules (del sweep, para el dashboard)
 
