@@ -58,7 +58,14 @@ def _eff_record_state(key, h, tool, span):
         return None
     if not span[0] <= day < span[1]:
         return None
-    st = h.get("tools", {}).get(tool) or {}
+    # coffe-wy4b: los ids de plan son lanes de suscripción, no harnesses —
+    # viven en el bucket plans_detail; solo los reportes legacy sin la clave
+    # caen al camino viejo tools. Si plans_detail existe y el plan no está,
+    # presente=False (n/a con razón, no fabricar datos).
+    if "plans_detail" not in h:
+        st = h.get("tools", {}).get(tool) or {}
+    else:
+        st = (h.get("plans_detail") or {}).get(tool) or {}
     return st.get("cost_eff", 0.0) or 0.0, bool(st)
 
 def _eff_cost_in_period(report, tool, start, end):

@@ -35,6 +35,10 @@ def _charged_fixture():
     periodo (dic-2025) → n/a con razón en el periodo (FPA-008).
     """
     fx = f2.f2_fixture()
+    # coffe-wy4b: copiar providers (compartidos por referencia con
+    # PROVEEDORES_F2) para que un test no contamine al siguiente.
+    for mo in fx["monthly"].values():
+        mo["providers"] = json.loads(json.dumps(mo["providers"]))
     fx["metadata"]["charges_provenance"] = "reported"
     fx["metadata"]["charges_source"] = "data/charges.json"
     fx["metadata"]["charges_total_real"] = 170.0
@@ -59,7 +63,7 @@ class TestVerifyPlanSinPlan(unittest.TestCase):
         return viz.build_alerts(fx, CONFIG, today=TODAY)
 
     def test_sin_plan_activo_fira(self):
-        """claude jun: efectivo $60 y el calendario no cubre el mes."""
+        """claude jun: efectivo anthropic $65 y el calendario no cubre el mes."""
         alerts = self._alerts(_charged_fixture())
         ev = [a for a in alerts if a["rule"] == "verify-plan"
               and a["evidence"]["month"] == "2026-06"]
@@ -67,11 +71,13 @@ class TestVerifyPlanSinPlan(unittest.TestCase):
         self.assertEqual("high", ev[0]["severity"])
         self.assertEqual(0.0, ev[0]["evidence"]["plan_fee"])
         self.assertIsNone(ev[0]["evidence"]["multiple"])
-        self.assertAlmostEqual(60.0, ev[0]["evidence"]["claude_eff"])
+        self.assertAlmostEqual(65.0, ev[0]["evidence"]["claude_eff"])
 
     def test_sin_plan_y_sin_uso_no_fira(self):
         """Sin uso de Claude en el mes no hay nada que verificar."""
         fx = _charged_fixture()
+        # coffe-wy4b: el efectivo de Claude sale de providers (anthropic)
+        fx["monthly"]["2026-06"]["providers"]["anthropic"]["cost_effective"] = 0.0
         fx["monthly"]["2026-06"]["tools"]["claude-cli"]["cost_effective"] = 0.0
         fx["monthly"]["2026-06"]["models"] = {}
         alerts = self._alerts(fx)
@@ -91,7 +97,7 @@ class TestVerifyPlanSinPlan(unittest.TestCase):
         """may: cubierto por el calendario corregido ($20 de Pro tras el
         19-05) → el multiple > umbral sigue disparando como antes."""
         fx = _charged_fixture()
-        fx["monthly"]["2026-05"]["tools"]["claude-cli"]["cost_effective"] = 3000.0
+        fx["monthly"]["2026-05"]["providers"]["anthropic"]["cost_effective"] = 3000.0
         alerts = viz.build_alerts(fx, CONFIG, today=TODAY)
         ev = [a for a in alerts if a["rule"] == "verify-plan"
               and a["evidence"]["month"] == "2026-05"]

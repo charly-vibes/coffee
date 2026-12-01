@@ -130,7 +130,8 @@ def _delta_display(delta):
 def _checked_trees(report, cfg):
     """Árboles con roll-up verificado (FPA-101; falla ruidosa si se rompe)."""
     trees = {"time": build_time_tree(report, cfg), "tool": build_tool_tree(report),
-             "portfolio": build_portfolio_tree(report, cfg)}
+             "portfolio": build_portfolio_tree(report, cfg),
+             "provider": build_provider_tree(report)}
     for name, tree in trees.items():
         bad = check_rollup(tree)
         if bad:
@@ -144,14 +145,17 @@ def _view_trees(trees, window, prior, full):
             window, prior, _cost_of(trees["time"], window), is_time=True)),
         "tool": _tree_rows_ctx(trees["tool"], _TreeCtx(
             window, prior, _cost_of(trees["tool"], window))),
+        "provider": _tree_rows_ctx(trees["provider"], _TreeCtx(
+            window, prior, _cost_of(trees["provider"], window))),
         "portfolio": _tree_rows_ctx(trees["portfolio"], _TreeCtx(
             window, prior, _cost_of(trees["portfolio"], window), full=full)),
     }
 
 def build_views(report, cfg):
     """FPA-026: una vista pre-calculada por ventana (todo, año, trimestre, mes).
-    Cada vista trae KPIs con delta vs ventana previa, las tres columnas de
-    árboles y su limitación si aplica (FPA-027)."""
+    Cada vista trae KPIs con delta vs ventana previa, las columnas de
+    árboles (time, tool, provider — coffe-wy4b — y portfolio) y su
+    limitación si aplica (FPA-027)."""
     months_all = [m["ym"] for m in build_months(report)]
     ing = kpi_ingredients(report, cfg)
     months = [m for m in months_all if m in ing]

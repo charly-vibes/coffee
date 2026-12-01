@@ -69,6 +69,8 @@ def _kpi_and_trees(model):
                      all_view["trees"]["time"], TreeSectionOpts(is_time=True))
         + tree_section("tool", "Árbol Tool (Tool → Model)",
                        all_view["trees"]["tool"])
+        + tree_section("provider", "Árbol Provider (proveedor que sirvió los tokens)",
+                       all_view["trees"]["provider"])
         + tree_section("portfolio", "Árbol Portfolio (Categoría → Proyecto)",
                        all_view["trees"]["portfolio"], TreeSectionOpts(open_=True)))
     return kpis_html, trees_html

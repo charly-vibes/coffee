@@ -33,8 +33,10 @@ viz = _load("viz_fpa_f2", "scripts/viz-fpa.py")
 CONFIG = json.loads((REPO / "config" / "fpa.json").read_text())
 
 
-def _month(interactions=100, cost_eff=50.0, cost_cash=20.0, tools=None):
+def _month(interactions=100, cost_eff=50.0, cost_cash=20.0, tools=None,
+           providers=None):
     tools = tools if tools is not None else {}
+    providers = providers if providers is not None else {}
     return {
         "interactions": interactions, "input_tokens": 1000 * interactions,
         "output_tokens": 500 * interactions, "cache_read_tokens": 400 * interactions,
@@ -42,6 +44,7 @@ def _month(interactions=100, cost_eff=50.0, cost_cash=20.0, tools=None):
         "cost_effective": cost_eff, "cost_real": cost_cash,
         "tools": tools,
         "models": flat_models(tools),
+        "providers": providers,
         "subscription_fees": cost_cash,
     }
 
@@ -83,6 +86,17 @@ def _f2_tools():
     }
 
 
+# coffe-wy4b: providers por mes del fixture F2 (shape plano, sin models),
+# consistentes con los costes de _f2_monthly (roll-up del árbol Provider).
+PROVEEDORES_F2 = {
+    "2026-05": {"anthropic": {"interactions": 60, "cost_effective": 40.0, "cost_real": 0.0},
+                "openai": {"interactions": 40, "cost_effective": 10.0, "cost_real": 20.0}},
+    "2026-06": {"anthropic": {"interactions": 100, "cost_effective": 65.0, "cost_real": 25.0}},
+    "2026-07": {"anthropic": {"interactions": 30, "cost_effective": 30.0, "cost_real": 0.0},
+                "openai": {"interactions": 70, "cost_effective": 0.0, "cost_real": 0.0}},
+}
+
+
 def _f2_monthly(tools_by_month):
     """Monthly del fixture: tres meses con tokens_by_model (cache-hit rate
     FPA-043, ratio out/in FPA-044) y interaction_kinds por mes."""
@@ -92,7 +106,8 @@ def _f2_monthly(tools_by_month):
               "2026-07": (100, 30.0, 0.0)}
     for ym, tools in tools_by_month.items():
         n, eff, cash = costes[ym]
-        months[ym] = _month(n, eff, cash, tools=tools)
+        months[ym] = _month(n, eff, cash, tools=tools,
+                            providers=PROVEEDORES_F2[ym])
     # tokens_by_model por mes (cache-hit rate FPA-043, ratio out/in FPA-044)
     months["2026-05"]["tokens_by_model"] = {
         "claude-sonnet-4-6": {"in": 40000, "out": 20000, "cache_read": 32000, "cache_write": 8000},
@@ -219,6 +234,42 @@ class TestToolTree(F2Base):
     def test_rollup_tool_model(self):
         """FPA-025: tool = suma de sus modelos, root = suma de tools."""
         self.assertEqual([], viz.check_rollup(viz.build_tool_tree(self.fixture)))
+
+
+class TestProviderTree(F2Base):
+    """coffe-wy4b: árbol Provider (quien sirvió los tokens), sin drill."""
+
+    def test_estructura_y_valores_por_mes(self):
+        tree = viz.build_provider_tree(self.fixture)
+        self.assertEqual("Todos los proveedores", tree["label"])
+        self.assertEqual([], tree["children"][0]["children"])  # sin drill
+        nodes = {c["key"]: c for c in tree["children"]}
+        self.assertEqual({"provider:anthropic", "provider:openai"},
+                         set(nodes))
+        ant = nodes["provider:anthropic"]
+        self.assertEqual(40.0, ant["by_month"]["2026-05"]["cost"])
+        self.assertEqual(60, ant["by_month"]["2026-05"]["interactions"])
+        self.assertEqual(30, ant["by_month"]["2026-07"]["interactions"])
+        self.assertEqual({"anthropic"}, {c["label"] for c in
+                                         viz.build_provider_tree(self.fixture)
+                                         ["children"][:1]})
+
+    def test_orden_por_coste_desc_y_rollup(self):
+        tree = viz.build_provider_tree(self.fixture)
+        costs = [viz._cost_of(c) for c in tree["children"]]
+        self.assertEqual([135.0, 10.0], costs)  # anthropic > openai
+        self.assertEqual([], viz.check_rollup(tree))
+
+    def test_reporte_legacy_sin_providers(self):
+        """Reporte viejo sin la clave monthly[ym]["providers"] → root solo,
+        roll-up vacío, sin crash."""
+        legacy = f2_fixture()
+        for mo in legacy["monthly"].values():
+            mo.pop("providers", None)
+        tree = viz.build_provider_tree(legacy)
+        self.assertEqual("Todos los proveedores", tree["label"])
+        self.assertEqual([], tree["children"])
+        self.assertEqual([], viz.check_rollup(tree))
 
 
 class TestTimeTree(F2Base):

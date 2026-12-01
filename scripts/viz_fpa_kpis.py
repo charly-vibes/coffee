@@ -21,7 +21,10 @@ def kpi_ingredients(report, cfg):
     return ing
 
 def _hourly_month(report, ym):
-    """Interacciones por tool, excluidas sin tokens y multitasking del mes."""
+    """Interacciones por tool, excluidas sin tokens y multitasking del mes.
+
+    tool aquí es harness a propósito; las lanes viven en providers/plans
+    (coffe-c15.5)."""
     inter_by_tool, notokens_inter, mt_inter = {}, 0, 0
     for h, hb in report.get("hourly", {}).items():
         if h[:7] != ym:

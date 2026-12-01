@@ -93,7 +93,7 @@ def timeline_html(usage):
 
     return f'''<details class="tree" data-tree="timeline" id="timeline">
 <summary><h2>Timeline de tools y models</h2></summary>
-{_table(tl["tools"], "Por tool (FPA-119)")}
+{_table(tl["tools"], "Por tool = harness (FPA-119)")}
 {_table(tl["models"], "Por model (FPA-119)")}
 <p class="small">Umbral de gap: {tl["gap_days"]} días (config, assumed) —
 {note}</p>
@@ -143,7 +143,7 @@ def concurrency_html(usage):
 <li>Switches de proyecto por hora activa ({esc_html(sw["measure"])}): {sw_txt}</li>
 </ul>
 <p>Share de sesiones con Agent (FPA-121): {fig(share, "reported")}</p>
-<p class="small">Por tool: {per_tool} —
+<p class="small">Por tool (harness): {per_tool} —
 {esc_html(a.get("agent_semantics") or "")}</p>
 {monthly}
 </details>'''

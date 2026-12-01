@@ -43,11 +43,21 @@ def load_json(path):
 
 
 def build_stats(report, charges):
-    """Deriva las cifras del índice desde el reporte (función pura)."""
+    """Deriva las cifras del índice desde el reporte (función pura).
+
+    Los proveedores son los REALES del reporte mensual (monthly[].providers);
+    charges["providers"] está keyed por lane/harness (coffe-wy4b), así que
+    solo sirve de fallback para reportes legacy sin providers mensuales
+    (comportamiento viejo intacto); sin providers ni charges → 0."""
     meta = report["metadata"]
     end = meta["date_range"]["end"]
     y, m, _ = end.split("-")
-    n_proveedores = len(charges["providers"]) if charges else 0
+    real = {p for mo in report.get("monthly", {}).values()
+            for p in (mo.get("providers") or {})}
+    if real:
+        n_proveedores = len(real)
+    else:
+        n_proveedores = len(charges["providers"]) if charges else 0
     return {
         "interacciones": meta["total_interactions"],
         "proyectos": meta["total_projects"],
@@ -167,7 +177,8 @@ def main():
         sys.exit(f"ERROR: falta {REPORT}; corré antes scripts/usage-tracker.py")
     charges = load_json(CHARGES)
     if charges is None:
-        print(f"WARNING: falta {CHARGES}; el índice sale sin proveedores", file=sys.stderr)
+        print(f"WARNING: falta {CHARGES}; para reportes legacy sin providers "
+              "mensuales el índice sale sin proveedores", file=sys.stderr)
     stats = build_stats(report, charges)
     cfg = load_json(CONFIG) or {}
     site_name = cfg.get("site_name", "Uso y costos de IA")

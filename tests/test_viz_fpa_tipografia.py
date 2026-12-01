@@ -143,7 +143,7 @@ class TestFpaDisclosure(unittest.TestCase):
             "models-scorecard"}
     # Resto de secciones disclosure → colapsadas por defecto
     CLOSED = {"bridge", "alerts", "plan-economy", "reconciliation",
-              "time", "tool", "pareto", "weekly", "skills-commands",
+              "time", "tool", "provider", "pareto", "weekly", "skills-commands",
               "sessions", "concurrency", "lifecycle", "timeline"}
 
     def setUp(self):

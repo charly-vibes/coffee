@@ -99,6 +99,8 @@ class HourlyBucket(Bucket):
     def __init__(self):
         super().__init__()
         self.tool_stats = defaultdict(Bucket)
+        # coffe-wy4b: detalle por lane de suscripción (restante de coffe-c15.5)
+        self.plan_stats = defaultdict(Bucket)
 
     def add(self, r, real_cost):
         super().add(r, real_cost)
@@ -110,6 +112,17 @@ class HourlyBucket(Bucket):
         ts.cache_write_tokens += r.get("cache_write_tokens", 0) or 0
         ts.cost_effective += r.get("cost_effective", 0) or 0
         ts.cost_real += real_cost
+        # coffe-wy4b: filas sin plan no emiten (misma regla que _agg_month_plan:
+        # un aggregator/PAYG no es lane de suscripción)
+        if r.get("plan"):
+            ps = self.plan_stats[r["plan"]]
+            ps.interactions += 1
+            ps.input_tokens += r.get("input_tokens", 0) or 0
+            ps.output_tokens += r.get("output_tokens", 0) or 0
+            ps.cache_read_tokens += r.get("cache_read_tokens", 0) or 0
+            ps.cache_write_tokens += r.get("cache_write_tokens", 0) or 0
+            ps.cost_effective += r.get("cost_effective", 0) or 0
+            ps.cost_real += real_cost
         return self
 
     def to_dict(self):
@@ -119,6 +132,12 @@ class HourlyBucket(Bucket):
             "cache_read": b.cache_read_tokens, "cache_write": b.cache_write_tokens,
             "cost_eff": round(b.cost_effective, 8), "cost_real": round(b.cost_real, 8),
         } for t, b in self.tool_stats.items()}
+        # coffe-wy4b: misma forma y redondeo que tools, keyed por plan
+        d["plans_detail"] = {p: {
+            "req": b.interactions, "in": b.input_tokens, "out": b.output_tokens,
+            "cache_read": b.cache_read_tokens, "cache_write": b.cache_write_tokens,
+            "cost_eff": round(b.cost_effective, 8), "cost_real": round(b.cost_real, 8),
+        } for p, b in self.plan_stats.items()}
         return d
 
 def _length_bucket(n):

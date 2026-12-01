@@ -23,9 +23,23 @@ FIXTURE_REPORT = {
         "date_range": {"start": "2026-01-11", "end": "2026-09-20"},
         "total_interactions": 141851,
         "total_projects": 42,
-    }
+    },
+    # providers reales por mes (coffe-wy4b): NO son las lanes de charges
+    "monthly": {
+        "2026-08": {"providers": {"amp": {}, "openrouter": {}}},
+        "2026-09": {"providers": {"amp": {}, "claude-cli": {},
+                                  "codex": {}, "openrouter": {}}},
+    },
 }
 FIXTURE_CHARGES = {"description": "ledger", "providers": {"claude-cli": [], "codex": []}}
+# shape legacy: sin providers mensuales
+LEGACY_REPORT = {
+    "metadata": {
+        "date_range": {"start": "2026-01-11", "end": "2026-09-20"},
+        "total_interactions": 141851,
+        "total_projects": 42,
+    }
+}
 
 # Nombre llano del dashboard (coffe-gen.2): valor del config real.
 SITE_NAME = "Uso y costos de IA"
@@ -38,10 +52,16 @@ class TestBuildStats(unittest.TestCase):
         self.assertEqual(s["proyectos"], 42)
         self.assertEqual(s["actualizado"], "2026-09-20")
         self.assertEqual(s["edicion"], "Septiembre 2026")
+        self.assertEqual(s["proveedores"], 4)  # reales del reporte, no las 2 lanes de charges
+
+    def test_legacy_report_without_monthly_providers_uses_charges(self):
+        """Reporte legacy sin providers mensuales → camino viejo de charges."""
+        s = viz_index.build_stats(LEGACY_REPORT, FIXTURE_CHARGES)
         self.assertEqual(s["proveedores"], 2)
 
     def test_without_charges_zero_providers(self):
-        s = viz_index.build_stats(FIXTURE_REPORT, None)
+        """Sin providers mensuales y sin charges → 0."""
+        s = viz_index.build_stats(LEGACY_REPORT, None)
         self.assertEqual(s["proveedores"], 0)
 
 

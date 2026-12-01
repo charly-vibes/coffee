@@ -90,14 +90,19 @@ class TestVerifyPlan(unittest.TestCase):
 
     def setUp(self):
         self.fx = f2.f2_fixture()
+        # coffe-wy4b: el fixture comparte PROVEEDORES_F2 (dict module-level)
+        # por referencia; copiar para que un test no contamine al siguiente.
+        for mo in self.fx["monthly"].values():
+            mo["providers"] = json.loads(json.dumps(mo["providers"]))
 
     def _with_claude_cost(self, cost, jun=None, jul=None):
         fx = self.fx
-        fx["monthly"]["2026-05"]["tools"]["claude-cli"]["cost_effective"] = cost
+        # coffe-wy4b: el efectivo de Claude sale de providers (anthropic)
+        fx["monthly"]["2026-05"]["providers"]["anthropic"]["cost_effective"] = cost
         if jun is not None:
-            fx["monthly"]["2026-06"]["tools"]["claude-cli"]["cost_effective"] = jun
+            fx["monthly"]["2026-06"]["providers"]["anthropic"]["cost_effective"] = jun
         if jul is not None:
-            fx["monthly"]["2026-07"]["tools"]["claude-cli"]["cost_effective"] = jul
+            fx["monthly"]["2026-07"]["providers"]["anthropic"]["cost_effective"] = jul
         return fx
 
     def test_no_fira_bajo_umbral(self):
@@ -136,6 +141,59 @@ class TestVerifyPlan(unittest.TestCase):
             self.assertEqual("high", a["severity"])
             self.assertEqual(0.0, a["evidence"]["plan_fee"])
             self.assertIsNone(a["evidence"]["multiple"])
+
+
+class TestVerifyPlanProviders(unittest.TestCase):
+    """coffe-wy4b: el efectivo de Claude sale de la dimensión PROVIDER
+    (quien sirvió/facturó los tokens, usage_state.py: claude-cli →
+    anthropic), no de monthly tools (que es HARNESS). Shape nuevo:
+    monthly[ym]["providers"]["anthropic"]["cost_effective"].
+
+    Edge: provider ausente en el shape nuevo = 0.0 real (mes sin tráfico
+    de ese provider), SIN fallback a hourly."""
+
+    def setUp(self):
+        self.fx = f2.f2_fixture()
+        # coffe-wy4b: el fixture comparte PROVEEDORES_F2 (dict module-level)
+        # por referencia; copiar para que un test no contamine al siguiente.
+        for mo in self.fx["monthly"].values():
+            mo["providers"] = json.loads(json.dumps(mo["providers"]))
+
+    def _with_providers(self, may=None, jun=None):
+        for ym in ("2026-05", "2026-06", "2026-07"):
+            self.fx["monthly"][ym]["providers"] = {}
+        if may is not None:
+            self.fx["monthly"]["2026-05"]["providers"]["anthropic"] = {
+                "interactions": 10, "cost_effective": may, "cost_real": may}
+        if jun is not None:
+            self.fx["monthly"]["2026-06"]["providers"]["anthropic"] = {
+                "interactions": 10, "cost_effective": jun, "cost_real": jun}
+        return self.fx
+
+    def test_provider_dispara_sobre_umbral(self):
+        """3000 efectivo via providers["anthropic"] ÷ $20 = 150× > 25×."""
+        fx = self._with_providers(may=3000.0)
+        alerts = viz.build_alerts(fx, CONFIG, today=TODAY)
+        ev = _by_rule(alerts, "verify-plan")
+        may = next(a for a in ev if a["evidence"]["month"] == "2026-05")
+        self.assertEqual(150.0, may["evidence"]["multiple"])
+        self.assertEqual(3000.0, may["evidence"]["claude_eff"])
+
+    def test_provider_ausente_es_cero_sin_fallback(self):
+        """Providers sin anthropic → 0.0 aunque hourly tenga cost_eff."""
+        fx = self._with_providers(may=0.0)
+        alerts = viz.build_alerts(fx, CONFIG, today=TODAY)
+        ev = [a for a in _by_rule(alerts, "verify-plan")
+              if a["evidence"]["month"] == "2026-05"]
+        self.assertEqual(0, len(ev))
+
+    def test_provider_ausente_no_rescata_mes_sin_plan(self):
+        """jun/jul sin anthropic en providers y sin plan activo → sin alerta."""
+        fx = self._with_providers(may=40.0)  # jun/jul sin anthropic
+        alerts = viz.build_alerts(fx, CONFIG, today=TODAY)
+        meses = {a["evidence"]["month"] for a in _by_rule(alerts, "verify-plan")}
+        self.assertNotIn("2026-06", meses)
+        self.assertNotIn("2026-07", meses)
 
 
 class TestReconciliation(unittest.TestCase):

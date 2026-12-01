@@ -122,6 +122,36 @@ def build_tool_tree(report):
     return root
 
 
+def _provider_tree_month(providers, root, ym, mo):
+    """Un mes con datos → nodos provider con sus valores del mes.
+
+    coffe-wy4b: el shape mensual trae providers planos
+    `monthly[ym]["providers"] = {provider: {interactions, cost_effective,
+    cost_real}}`, SIN nesting de models (a diferencia de tools), así que
+    el árbol no lleva hijos de drill.
+    """
+    for pid, ps in mo.get("providers", {}).items():
+        node = providers.setdefault(pid, _node(f"provider:{pid}", pid))
+        _node_add(node, ym, _nv(ps["cost_effective"], ps["interactions"]))
+        _node_add(root, ym, _nv(ps["cost_effective"], ps["interactions"]))
+
+
+def build_provider_tree(report):
+    """coffe-wy4b: árbol Provider (quien sirvió los tokens) con valores por
+    mes. El shape mensual no anida models bajo providers, así que el árbol
+    no lleva drill; el selector de periodo (FPA-026) recompute sumando
+    meses pre-calculados. En reportes legacy la clave no existe → root solo.
+    """
+    root = _node("provider:__all__", "Todos los proveedores")
+    providers = {}
+    for ym, mo in sorted(report["monthly"].items()):
+        if mo["interactions"] == 0:  # FPA-017: mes sin datos no aporta
+            continue
+        _provider_tree_month(providers, root, ym, mo)
+    root["children"] = sorted(providers.values(), key=lambda n: -_cost_of(n))
+    return root
+
+
 def _time_month_budget(meta, start, cash_budget):
     """Presupuesto pro-rata del mes (coffe-9p4); None fuera de la ventana."""
     if not (start and meta["ym"] >= start and cash_budget):

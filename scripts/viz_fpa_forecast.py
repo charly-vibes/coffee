@@ -250,16 +250,27 @@ def _th(cfg, key, default):
     return float(cfg.get("alert_thresholds", {}).get(key, default))
 
 
-def _tool_eff_month(report, ym, tool):
-    """Coste efectivo de `tool` en el mes: shape nuevo (dict con
-    cost_effective) o fallback a hourly per-tool cost_eff."""
-    st = report.get("monthly", {}).get(ym, {}).get("tools", {}).get(tool)
+def _provider_eff_month(report, ym, provider):
+    """Coste efectivo del `provider` en el mes (coffe-wy4b): el efectivo
+    de Claude debe salir de la dimensión PROVIDER (quien sirvió/facturó
+    los tokens, usage_state.py: claude-cli → anthropic), no de monthly
+    tools que es la dimensión HARNESS.
+
+    Shape nuevo (monthly[ym] tiene "providers"): providers[provider]
+    ["cost_effective"]; provider ausente = 0.0 real (mes sin tráfico de
+    ese provider), sin fallback a hourly. Shape legacy (sin "providers"):
+    camino viejo intacto — tools[claude-cli] dict con cost_effective o
+    suma de hourly per-tool cost_eff del mes."""
+    m = report.get("monthly", {}).get(ym, {})
+    if "providers" in m:
+        return (m["providers"].get(provider) or {}).get("cost_effective") or 0.0
+    st = m.get("tools", {}).get("claude-cli")
     if isinstance(st, dict) and st.get("cost_effective") is not None:
         return st["cost_effective"] or 0.0
     total = 0.0
     for key, h in (report.get("hourly") or {}).items():
         if key[:7] == ym:
-            total += (h.get("tools", {}).get(tool) or {}).get("cost_eff", 0.0) or 0.0
+            total += (h.get("tools", {}).get("claude-cli") or {}).get("cost_eff", 0.0) or 0.0
     return total
 
 
@@ -285,7 +296,7 @@ def _check_verify_plan(report, cfg, months, alerts):
     # coffe-9of8: lane notional — fee None ⇒ aporte cash 0
     tiene_calendario = any((e.get("monthly_fee") or 0) > 0 for e in calendario)
     for m in months:
-        eff = _tool_eff_month(report, m["ym"], "claude-cli")
+        eff = _provider_eff_month(report, m["ym"], "anthropic")
         if not eff:
             continue
         fee = _plan_fee_for_month(cfg, m["ym"])

@@ -115,6 +115,7 @@ _PAGE_SCRIPT_UI = """(function () {
     var box = document.getElementById("tree-box");
     box.innerHTML = treeBlock("time", "Árbol Time (Año → Trimestre → Mes)", v.trees.time, true)
       + treeBlock("tool", "Árbol Tool (Tool → Model)", v.trees.tool, false)
+      + treeBlock("provider", "Árbol Provider (proveedor que sirvió los tokens)", v.trees.provider, false)
       + treeBlock("portfolio", "Árbol Portfolio (Categoría → Proyecto)", v.trees.portfolio, false);
   }
   function treeBlock(name, title, root, isTime) {

@@ -93,6 +93,45 @@ class TestPlanEconomy(unittest.TestCase):
         self.assertIsNone(p["monthly_fee"])
         self.assertIsNone(p["headroom"])
 
+    def test_utilizacion_desde_plans_detail(self):
+        """coffe-wy4b: los ids de plan son lanes, no harnesses — la
+        utilización sale del bucket hourly plans_detail aunque la tool del
+        harness no exista (el tráfico glm corre bajo omp/z.ai)."""
+        fx = copy.deepcopy(self.fixture)
+        for key, h in (fx.get("hourly") or {}).items():
+            h["plans_detail"] = {"glm-plan": {"req": 5, "in": 100, "out": 50,
+                                              "cache_read": 0, "cache_write": 0,
+                                              "cost_eff": 8.0, "cost_real": 0.0}}
+        cfg = copy.deepcopy(CONFIG)
+        cfg["subscriptions"]["glm-plan"] = [{"start": "2026-05-01",
+                                             "end": "2026-06-01",
+                                             "label": "GLM Coding",
+                                             "monthly_fee": 10.0}]
+        econ = viz.build_plan_economy(fx, cfg)
+        p = next(p for p in econ["plans"]
+                 if p["tool"] == "glm-plan")
+        self.assertAlmostEqual(16.0, p["eff_cost"])  # 2 filas horarias × $8
+        self.assertAlmostEqual(16.0 / p["price"], p["utilization"], places=4)
+        self.assertIsNone(p["utilization_reason"])
+
+    def test_plan_ausente_de_plans_detail_no_cae_a_tools(self):
+        """coffe-wy4b: con plans_detail presente pero sin el plan, es n/a con
+        razón aunque la harness-tool exista en tools (no fabricar datos)."""
+        fx = copy.deepcopy(self.fixture)
+        for key, h in (fx.get("hourly") or {}).items():
+            h["plans_detail"] = {}   # lane existe, el plan no
+        cfg = copy.deepcopy(CONFIG)
+        cfg["subscriptions"]["glm-plan"] = [{"start": "2026-05-01",
+                                             "end": "2026-06-01",
+                                             "label": "GLM Coding",
+                                             "monthly_fee": 10.0}]
+        econ = viz.build_plan_economy(fx, cfg)
+        p = next(p for p in econ["plans"]
+                 if p["tool"] == "glm-plan")
+        self.assertIsNone(p["eff_cost"])
+        self.assertIsNone(p["utilization"])
+        self.assertTrue(p["utilization_reason"])
+
     def test_cuatro_casos(self):
         """FPA-132: cash del periodo bajo 4 escenarios, jamás mezclados (FPA-002)."""
         cases = self.econ["four_cases"]
