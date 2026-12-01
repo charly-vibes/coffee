@@ -593,11 +593,13 @@ compartido.
 ### Requirement: navegación de vistas efectiva a todo ancho
 
 El Dashboard SHALL (debe) mostrar exactamente una vista a la vez a cualquier
-ancho de viewport (no solo <600px). Las tabs SHALL (debe) cambiar la vista
-visible sin recargar, actualizar `aria-current` y el parámetro `view` del
-share-URL (query params — `?view=…` —, contrato vigente de share-URL; sin
-hash). Con JS deshabilitado, las tabs SHALL (debe) seguir resolviendo la
-vista por ancla (fallback degradado).
+ancho de viewport (no solo <600px), incluidas las vistas Summary, Cost,
+Breakdown, Models, Gasto diario, Habits, Outlook, Energía y Data & method.
+Las tabs SHALL (debe) cambiar la vista visible sin recargar, actualizar
+`aria-current` y el parámetro `view` del share-URL (query params — `?view=…`
+—, contrato vigente de share-URL; sin hash). La carga inicial SHALL (debe)
+mostrar exactamente una vista. Con JS deshabilitado, las tabs SHALL (debe)
+seguir resolviendo la vista por ancla (fallback degradado).
 
 #### Scenario: tab switch en desktop
 
@@ -609,6 +611,11 @@ vista por ancla (fallback degradado).
 
 - **WHEN** se abre el dashboard con `?view=habits` (parámetro de share-URL)
 - **THEN** la vista Habits está activa al cargar, sin scroll de llegada
+
+#### Scenario: carga inicial
+
+- **WHEN** se abre el dashboard sin `?view`
+- **THEN** solo Summary es visible; Gasto diario no se renderiza junto a ella
 
 ### Requirement: layout de contenedor y jerarquía visual
 
@@ -780,9 +787,11 @@ tooltips, deep-link y export CSV/SVG.
 El Dashboard SHALL (debe) incluir una vista "Gasto diario" que, a partir de
 `project_daily_spend` del reporte, muestre para el día (o rango) seleccionado
 el gasto total con delta vs. media de los 7 días previos y el desglose por
-proyecto en tabla (coste efectivo con provenance por coffe-c15.3, coste real sub_cost y tokens),
+proyecto en tabla (coste efectivo *assumed*, coste real tracker y tokens),
 siguiendo las convenciones del dashboard: provenance, lenguaje llano,
-deep-link, export CSV y pre-cálculo en Python.
+deep-link, export CSV y pre-cálculo en Python. La serie `cost_real` de la
+vista NO SHALL (debe) incluir fees de suscripción; el cash del ledger se
+concilia a nivel mensual.
 
 #### Scenario: gasto de un día por proyecto
 
@@ -792,7 +801,8 @@ deep-link, export CSV y pre-cálculo en Python.
 
 #### Scenario: deep-link de la vista
 
-- **WHEN** se abre el dashboard con el hash de la vista y el día
+- **WHEN** se abre el dashboard con `?view=gasto&day=…` (query params,
+  contrato vigente; hash solo legado — coffe-tmm.12)
 - **THEN** la vista abre con ese día seleccionado
 
 #### Scenario: día sin actividad
@@ -810,10 +820,15 @@ deep-link, export CSV y pre-cálculo en Python.
 #### Scenario: alcance del cash real
 
 - **WHEN** se consulta la vista buscando el cash del ledger de cargos
-- **THEN** la vista declara que el desglose diario usa la serie *assumed*
-  (sub_cost) y que el cash del ledger se concilia a nivel mensual (CRG-F1),
+- **THEN** la vista declara que el desglose diario usa la serie tracker
+  (sin fees) y que el cash del ledger se concilia a nivel mensual (CRG-F1),
   sin mezclar ambas series en la misma columna
 
+#### Scenario: coste real sin fees
+
+- **WHEN** se suma el `cost_real` de la vista de un mes
+- **THEN** coincide con `cost_real_total_tracker` (sin fees) y no con el
+  `monthly[].cost_real` que incluye la cuota
 ### Requirement: vista Gasto diario: drill-down por sesión
 
 La vista "Gasto diario" SHALL (debe) incluir un drill-down con las sesiones
