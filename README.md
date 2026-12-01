@@ -50,10 +50,6 @@ los cuida `tests/test_site_nav.py`.
 | `data/context-dashboard.html` | 350K | **Dashboard de contexto** (Pi-only): distribución del pico por sesión, composición por fuente, tiempo mes×modelo, coste, ley de crecimiento y patologías. En <https://charly-vibes.github.io/coffee/data/context-dashboard.html>. |
 | `data/fpa-guide.html` | 38K | **Guía de análisis.** Los 22 análisis del dashboard explicados a 4 niveles (ELI5 → experto), en español, con grounding verificado por `--check-docs`. En <https://charly-vibes.github.io/coffee/data/fpa-guide.html>. |
 | `data/gantt-multitasking.html` | 155K | **Visualización Gantt.** Actividad por proyecto/día, fila de concurrencia diaria, toggle interacciones/presencia, tooltips. Abrir en navegador (o en <https://charly-vibes.github.io/coffee/data/gantt-multitasking.html>). |
-| `data/usage_report_v2.json` | 285K | Reporte v2 sin filtrar. 94,115 interacciones (incluye proyectos no-charly). |
-| `data/usage_hourly.json` | 398K | Datos hora a hora de v2 (sin filtrar). |
-| `data/daily_summary.json` | 32K | Resumen diario v2. |
-| `data/tool_timeline.json` | 1.5K | Timeline de herramientas (primera/última vez). |
 | `data/agent_metrics.json` | 2.5M | **Dataset del comportamiento del agente.** `daily` (prompts/turnos/segundos/abortos/errores/reintentos), `tasks` (series paralelas `day`/`s`/`sp`/`src`/`model`/`f` más `att`/`log` de reintentos (coffe-wdr), `cls` de taxonomía glue/judgment/repair (coffe-d7b) y `tokens` por tarea (coffe-o50) para percentiles exactos), `models_stats` (retry y shares por clase), `models_acceptance` (first-pass acceptance y rework por modelo, coffe-x4k), `models_attention` (minutos humanos por accepted ticket vs budget, coffe-93vb), `repos` (días con commit por mes), `ops` (10 slices: latency, completion+intervention, fallback, quota, subscription, concurrency, runway, offpeak, costshape, nightlane) y `metadata.coverage` por fuente (pi, claude-cli con y sin señal de aborto; amp/omp/codex fuera con razón). |
 | `data/agent-dashboard.html` | 583K | **Dashboard Comportamiento del agente.** Métricas del talk de Ronacher por período (prompts/día, P90 de tarea, horas de agente, abortos/reintentos, repos creados/mantenidos, escala) + detalle mensual, tabla por modelo y cobertura de fuentes. En <https://charly-vibes.github.io/coffee/data/agent-dashboard.html>. |
 | `data/ddl_effect.json` | 148K | **Efecto del toolset ddl.** Panel repo × mes (adopción, dosis, recovery, latencia, CI, proxies git, ah findings) + ITS/DiD/dosis-respuesta con provenance por cifra (coffe-q9z). |
@@ -129,7 +125,7 @@ regen es intencional).
 
 ```bash
 python3 scripts/usage-tracker.py   # regenera data/usage_report_v3.json (requiere los logs locales)
-python3 scripts/usage-tracker.py --since 2026-01-01 --until 2026-06-30 --output data/usage_report_v2.json
+python3 scripts/usage-tracker.py --since 2026-01-01 --until 2026-06-30 --output /tmp/usage-h1.json
                                    # subconjunto reproducible: ventana temporal (extremos inclusive, fechas UTC; coffe-snj)
 python3 scripts/viz-gantt.py       # regenera data/gantt-multitasking.html desde el JSON
 python3 scripts/viz-fpa.py         # regenera data/fpa-dashboard.html desde el JSON

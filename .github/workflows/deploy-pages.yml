@@ -49,11 +49,6 @@ jobs:
           mkdir -p _pages
           cp index.html _pages/
           cp -r data _pages/data
-          # Los JSON auxiliares no se publican: usage_report_v2.json es SIN
-          # filtrar (incluye proyectos no-charly, riesgo de privacidad) y
-          # tool_timeline.json es una edición histórica congelada.
-          rm -f _pages/data/daily_summary.json _pages/data/usage_hourly.json \
-                _pages/data/usage_report_v2.json _pages/data/tool_timeline.json
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
