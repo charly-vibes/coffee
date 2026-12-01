@@ -39,6 +39,9 @@ from agent_metrics_common import (
     ROOT, _bead_rel_name, _git, _dt, _iter_jsonl, _pctl, task_day,
 )
 from agent_metrics_aggregate import _sessions_from_tasks
+# coffe-d7b: override de clase post-join — los tags del bead ganan sobre la
+# heurística del prompt (classify_task(prompt, bead_labels))
+from agent_metrics_tasks import classify_task
 
 TASK_BEAD_CONFIDENCE = {"explicit": 1.0, "git": 0.8, "temporal": 0.5}
 # tokens con guión (coffe-abc, coffe-dnx.5); case-insensitive. Sin NLP: el
@@ -59,7 +62,12 @@ def load_bead_records(repo_paths, prefixes=None):
         for it in _iter_jsonl(jsonl):
             if not isinstance(it, dict) or not it.get("id"):
                 continue
+            # coffe-d7b: labels del issue (lista; sin labels → []) para el
+            # override de clase post-join vía classify_task(prompt, labels)
+            labels = [str(x) for x in (it.get("labels") or [])
+                      if isinstance(it.get("labels"), list)]
             beads.append({"id": str(it["id"]), "repo": name, "path": Path(path),
+                          "labels": labels,
                           "started_at": _dt(it.get("started_at")),
                           "closed_at": _dt(it.get("closed_at"))})
     return beads
@@ -162,6 +170,27 @@ def _dedupe_beads(found, i, t):
     return rows
 
 
+def _apply_bead_label_classes(tasks, rows, beads):
+    """(coffe-d7b) Override de clase post-join: para cada tarea con bead
+    atribuido, re-clasifica con classify_task(prompt, labels del bead).
+    Un tag mapeable (_BEAD_LABEL_CLASS) gana sobre la heurística del prompt
+    (reason 'bead:<tag>'); sin labels mapeables la tarea queda intacta.
+    Muta tasks in-place; corre DESPUÉS de armar las filas de atribución."""
+    labels_by_id = {b["id"].lower(): (b.get("labels") or []) for b in beads}
+    seen = set()
+    for r in rows:
+        i = r.get("task")
+        if i in seen or not (isinstance(i, int) and 0 <= i < len(tasks)):
+            continue
+        t = tasks[i]
+        cls, why = classify_task(t.get("prompt"), labels_by_id.get(
+            str(r.get("bead", "")).lower(), []))
+        if str(why).startswith("bead:"):
+            t["class"], t["class_reason"] = cls, why
+            seen.add(i)
+    return tasks
+
+
 def attribute_task_beads(tasks, beads, run=_git):
     """Tareas × beads → filas de atribución [{task, session, bead, method,
     confidence, ...}] en orden de resolución explicit > git > temporal.
@@ -187,6 +216,9 @@ def attribute_task_beads(tasks, beads, run=_git):
         if not found:
             found = _temporal_beads(t, beads, repo, ses)
         rows.extend(_dedupe_beads(found, i, t))
+    # coffe-d7b: post-join, cada tarea ya conoce su bead → los tags mapeables
+    # sobrescriben class/class_reason (sin labels mapeables: sin cambio)
+    _apply_bead_label_classes(tasks, rows, beads)
     return rows, sessions
 
 

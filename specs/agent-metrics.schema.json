@@ -316,6 +316,21 @@
             "minimum": 0
           }
         },
+        "att": {
+          "type": "array",
+          "description": "coffe-d7b: intentos por tarea (>= 1).",
+          "items": {"type": "integer", "minimum": 1}
+        },
+        "log": {
+          "type": "array",
+          "description": "coffe-d7b: turnos lógicos por tarea (0 si la tarea no produjo respuesta).",
+          "items": {"type": "integer", "minimum": 0}
+        },
+        "cls": {
+          "type": "array",
+          "description": "coffe-d7b: clase de tarea (TASK_CLASSES de agent_metrics_tasks: glue/judgment/repair-only) o unknown si no se pudo clasificar.",
+          "items": {"enum": ["glue", "judgment", "repair-only", "unknown"]}
+        },
         "tokens": {
           "type": "array",
           "description": "Tokens acumulados de los turnos assistant de la tarea.",
@@ -413,6 +428,157 @@
       "type": "array",
       "items": {
         "type": "string"
+      }
+    },
+    "models_stats": {
+      "type": "object",
+      "description": "coffe-d7b: stats por modelo sobre las series de tasks — intentos, turnos lógicos, retries con tasa, y conteos/shares por clase de tarea (TASK_CLASSES + unknown; class_share recalculada tras el override de bead labels, coffe-x4k). Opcional: datasets previos al cambio no lo traen.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["attempts", "logical", "retries", "retry_rate",
+                      "class_n", "class_share"],
+        "additionalProperties": false,
+        "properties": {
+          "attempts": {"type": "integer", "minimum": 0},
+          "logical": {"type": "integer", "minimum": 0},
+          "retries": {"type": "integer", "minimum": 0},
+          "retry_rate": {"type": "number", "minimum": 0, "maximum": 1},
+          "class_n": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "glue": {"type": "integer", "minimum": 0},
+              "judgment": {"type": "integer", "minimum": 0},
+              "repair-only": {"type": "integer", "minimum": 0},
+              "unknown": {"type": "integer", "minimum": 0}
+            }
+          },
+          "class_share": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "glue": {"type": "number", "minimum": 0, "maximum": 1},
+              "judgment": {"type": "number", "minimum": 0, "maximum": 1},
+              "repair-only": {"type": "number", "minimum": 0, "maximum": 1},
+              "unknown": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        }
+      }
+    },
+    "models_acceptance": {
+      "type": "object",
+      "description": "coffe-x4k: first-pass acceptance y rework multiplier por modelo sobre el join tarea↔bead (filas no-temporales; bead aceptada = cerrada en el ledger Y cohort no ambigua, coffe-v7wn.5). Opcional: datasets previos al cambio no lo traen.",
+      "required": ["definition", "tasks_with_bead", "n_tasks", "by_model"],
+      "additionalProperties": false,
+      "properties": {
+        "definition": {"type": "string"},
+        "key": {"const": "model",
+                "description": "coffe-d7b: los by_model de este bloque indexan por nombre de modelo."},
+        "tasks_with_bead": {"type": "integer", "minimum": 0},
+        "n_tasks": {"type": "integer", "minimum": 0},
+        "by_model": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["tasks_total", "tasks_with_bead", "beads",
+                          "accepted_first_pass", "acceptance_rate",
+                          "rework_multiplier", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "tasks_total": {"type": "integer", "minimum": 0},
+              "tasks_with_bead": {"type": "integer", "minimum": 0},
+              "beads": {"type": "integer", "minimum": 0},
+              "accepted_first_pass": {"type": "integer", "minimum": 0},
+              "acceptance_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+              "rework_multiplier": {"type": ["number", "null"], "minimum": 0},
+              "reason": {"type": ["string", "null"]}
+            }
+          }
+        }
+      }
+    },
+    "models_attention": {
+      "type": "object",
+      "description": "coffe-93vb: coste de las intervenciones (aborts + recovery prompts, misma definición que ops.intervention) en moneda de atención humana, cruzado con la acceptance first-pass de coffe-x4k. minutes_per_intervention/daily_budget_minutes de config/fpa.json attention (defaults 6/150); cohort.window_days derivado del rango de days del doc. Opcional: datasets previos al cambio no lo traen.",
+      "required": ["definition", "cohort", "minutes_per_intervention",
+                    "daily_budget_minutes", "by_model",
+                    "attention_minutes_per_day", "budget_status",
+                    "budget_ratio", "best_model_per_human_minute", "by_lane"],
+      "additionalProperties": false,
+      "properties": {
+        "definition": {"type": "string"},
+        "cohort": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "window_days": {"type": "integer", "minimum": 0},
+            "denominator": {"type": "string"},
+            "source": {"type": "string"}
+          }
+        },
+        "minutes_per_intervention": {"type": "number", "minimum": 0},
+        "daily_budget_minutes": {"type": "number", "minimum": 0},
+        "by_model": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/properties/models_attention/$defs/attention_cell"}
+        },
+        "attention_minutes_per_day": {"type": ["number", "null"], "minimum": 0},
+        "budget_status": {"type": ["string", "null"], "enum": [null, "within", "over"]},
+        "budget_ratio": {"type": ["number", "null"], "minimum": 0},
+        "best_model_per_human_minute": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "key": {"type": ["string", "null"]},
+            "accepted_per_human_minute": {"type": ["number", "null"], "minimum": 0},
+            "reason": {"type": ["string", "null"]},
+            "excluded_na": {
+              "type": "object",
+              "additionalProperties": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "by_lane": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reason": {"type": ["string", "null"]},
+            "by_lane": {
+              "type": ["object", "null"],
+              "additionalProperties": {"$ref": "#/properties/models_attention/$defs/attention_cell"}
+            },
+            "best_lane": {"type": ["string", "null"]},
+            "best_lane_reason": {"type": ["string", "null"]},
+            "excluded_na": {
+              "type": "object",
+              "additionalProperties": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "$defs": {
+          "attention_cell": {
+            "type": "object",
+            "required": ["interventions", "accepted_first_pass",
+                          "accepted_reason", "interventions_per_100_accepted",
+                          "attention_minutes", "attention_minutes_per_day",
+                          "budget_status", "budget_ratio",
+                          "accepted_per_human_minute", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "interventions": {"type": "integer", "minimum": 0},
+              "accepted_first_pass": {"type": ["integer", "null"], "minimum": 0},
+              "accepted_reason": {"type": ["string", "null"]},
+              "interventions_per_100_accepted": {"type": ["number", "null"], "minimum": 0},
+              "attention_minutes": {"type": "number", "minimum": 0},
+              "attention_minutes_per_day": {"type": ["number", "null"], "minimum": 0},
+              "budget_status": {"type": ["string", "null"], "enum": [null, "within", "over"]},
+              "budget_ratio": {"type": ["number", "null"], "minimum": 0},
+              "accepted_per_human_minute": {"type": ["number", "null"], "minimum": 0},
+              "reason": {"type": ["string", "null"]}
+            }
+          }
+        }
       }
     },
     "ops": {

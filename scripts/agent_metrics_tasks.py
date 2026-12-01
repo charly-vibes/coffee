@@ -5,12 +5,85 @@ sesión de origen.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 
 # ----------------------------------------------------------------------
 # Tareas (funciones puras: testeables sin disco)
 # ----------------------------------------------------------------------
+
+# ----------------------------------------------------------------------
+# Clase de tarea (coffe-d7b): glue / judgment / repair-only
+# ----------------------------------------------------------------------
+
+# Heurística determinista sobre el opening prompt (regex case-insensitive,
+# sin NLP ni llamadas a modelos — ver docs/agent-ops-metrics.md §C).
+# Precedencia: judgment > glue > repair-only (un prompt con diseño
+# cross-file y fix cuenta judgment). Sin match → unknown con razón.
+_CLASS_JUDGMENT_RE = re.compile(
+    r"\b(refactor\w*|migra\w*|redise\w*|cross[- ]?file|arquitectur\w*"
+    r"|fix[- ]final|cierr\w+ (el|la) (bug|issue|tarea)|decid\w+)\b")
+_CLASS_GLUE_RE = re.compile(
+    r"\b(explor\w*|investig\w*|le[eé](r|n)?\b|entiend\w*|document\w*"
+    r"|write docs|\bdocs?\b|test scaffold|skeleton|spike|c[oó]mo funciona)\b")
+_CLASS_REPAIR_RE = re.compile(
+    r"\b(fix\w*|bug\w*|repar\w*|corrig\w*|corrige\w*|arregl\w*)\b")
+
+# Tag de bead (labels de .beads/issues.jsonl) → clase. El tag del bead gana
+# sobre la heurística del prompt cuando el join task↔bead existe.
+_BEAD_LABEL_CLASS = {
+    "glue": "glue", "doc": "glue", "docs": "glue",
+    "documentation": "glue", "exploration": "glue", "spike": "glue",
+    "test-scaffold": "glue", "scaffold": "glue",
+    "judgment": "judgment", "architecture": "judgment",
+    "refactor": "judgment", "design": "judgment",
+    "bug": "repair-only", "fix": "repair-only", "repair": "repair-only",
+}
+
+TASK_CLASSES = ("glue", "judgment", "repair-only", "unknown")
+
+
+def classify_task(prompt, bead_labels=None):
+    """(clase, razón) del opening prompt. `bead_labels` = labels del bead
+    atribuido a la tarea (si el join existe): un tag mapeable gana sobre la
+    heurística; labels sin mapeo caen a la heurística."""
+    if bead_labels:
+        for lab in bead_labels:
+            cls = _BEAD_LABEL_CLASS.get(str(lab).lower())
+            if cls:
+                return cls, f"bead:{lab}"
+    text = (prompt or "").lower()
+    for cls, rx in (("judgment", _CLASS_JUDGMENT_RE),
+                    ("glue", _CLASS_GLUE_RE),
+                    ("repair-only", _CLASS_REPAIR_RE)):
+        m = rx.search(text)
+        if m:
+            return cls, f"keyword:{m.group(0)}"
+    return "unknown", "sin señales en el prompt"
+
+
+# coffe-9j3: vocabulario interpretado de la decisión de routing cheap-first.
+# Escalar SOLO por señal (suite fallida, tool errors repetidos, planner
+# loop) — NUNCA por task type (la taxonomía de coffe-d7b clasifica, no
+# decide routing).
+ROUTE_DECISIONS = ("cheap_first", "escalated", "direct_strong")
+
+
+def unique_route_decision(decisions):
+    """coffe-9j3: decisión de routing de la tarea — (decisión, razón),
+    convención _unique_lane/_unique_plan (coffe-q0l). El ÚNICO valor
+    no-null de las filas/turnos gana (los sin señal no votan); valores
+    distintos → ("mixed", razón con los valores en conflicto); sin señal →
+    (None, None). Nunca se inventa un valor."""
+    vals = {d for d in decisions if d}
+    if len(vals) == 1:
+        return next(iter(vals)), None
+    if len(vals) > 1:
+        return ("mixed", "decisiones de routing mezcladas en la tarea: "
+                + "+".join(sorted(vals)))
+    return None, None
+
 
 @dataclass
 class TaskWindows:
@@ -21,11 +94,30 @@ class TaskWindows:
 
 
 def _new_task(t):
-    return {"_start": t["ts"], "busy_s": 0.0, "turns": 0,
+    task = {"_start": t["ts"], "busy_s": 0.0, "turns": 0,
             "aborted": 0, "errors": 0, "tool_errors": 0, "retry": 0,
             "model": None, "clipped": False, "cost": 0.0,
             "tokens": {"in": 0, "out": 0, "cache_read": 0, "cache_write": 0},
-            "prompt": t.get("text"), "_ses": t.get("ses")}
+            "prompt": t.get("text"), "_ses": t.get("ses"),
+            # coffe-wdr: intentos y peticiones lógicas por tarea. Reusa la
+            # definición de retry del daily (`t["retry"]`): cada tarea es un
+            # intento; las que abren como retry no son peticiones nuevas.
+            "att": 1, "log": 1}
+    # coffe-d7b: clase determinista del opening prompt (glue/judgment/
+    # repair-only/unknown) + razón; el tag del bead, si hay join, sobrescribe
+    # vía classify_task(prompt, bead_labels) en quien tenga la atribución.
+    cls, why = classify_task(t.get("text"))
+    task["class"], task["class_reason"] = cls, why
+    # coffe-9j3: decisión de routing cheap-first del turno que abre la
+    # tarea (señal futura — hoy None, claves ausentes). Si el runner
+    # empieza a escribirla, la tarea la lleva para computar escalation
+    # rate; razón solo si mixed (convención lane_reason).
+    dec, dec_why = unique_route_decision([t.get("route_decision")])
+    if dec is not None:
+        task["route_decision"] = dec
+        if dec_why is not None:
+            task["route_reason"] = dec_why
+    return task
 
 
 def _close_task(task, end_ts, tasks, max_task_s):
@@ -89,6 +181,9 @@ def _apply_assistant_turn(cur, t, gap_cap_s):
     if t.get("dur_s") is not None:
         busy = min(float(t["dur_s"]), gap_cap_s)
     # coffe-dnx.3: coste y tokens de los turnos assistant de la tarea
+    # coffe-o50: si esto acumula 0 tokens con coste > 0, el feed llegó sin
+    # usage — verificar el loader (agent_metrics_turns._usage_tokens), no
+    # este acumulador (verificado sobre logs reales: el feed trae usage).
     cur["cost"] += float(t.get("cost") or 0.0)
     usage = t.get("usage") or {}
     for k in ("in", "out", "cache_read", "cache_write"):
@@ -117,6 +212,9 @@ def _open_prompt_task(cur, t, tasks, windows):
     new = _new_task(t)
     if _is_retry(t, prev, windows.retry_window_s):
         new["retry"] = 1
+        # coffe-wdr: un reintento no es una petición lógica nueva (waste
+        # signal: amplificación = attempts/logical)
+        new["log"] = 0
     return new
 
 

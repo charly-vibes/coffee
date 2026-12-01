@@ -113,6 +113,68 @@ class TaskBeadsTest(unittest.TestCase):
             self.tasks_with_prompt("nada que ver"), [])
         self.assertEqual(rows, [])
 
+    # coffe-d7b: el override de clase por bead tags vive post-join, en el
+    # punto donde cada tarea ya conoce su bead (attribute_task_beads).
+    def _bead_with_labels(self, bid, labels, started=-3600, closed=3600):
+        b = self.bead(bid, started=started, closed=closed)
+        b["labels"] = list(labels)
+        return b
+
+    def test_bead_label_glue_sobre_prompt_neutro(self):
+        tasks = self.tasks_with_prompt("seguí con lo que quedó")
+        beads = [self._bead_with_labels("coffe-abc", ["glue"])]
+        rows, _ = am.attribute_task_beads(tasks, beads)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(tasks[0]["class"], "glue")
+        self.assertEqual(tasks[0]["class_reason"], "bead:glue")
+
+    def test_bead_label_judgment_y_bug(self):
+        tasks = self.tasks_with_prompt("mirá coffe-aaa", "tocá el botón")
+        beads = [self._bead_with_labels("coffe-aaa", ["architecture"],
+                                        started=-3600, closed=-60),
+                 self._bead_with_labels("coffe-bbb", ["bug"])]
+        rows, _ = am.attribute_task_beads(tasks, beads)
+        by_task = {r["task"]: r for r in rows}
+        self.assertEqual(tasks[by_task[0]["task"]]["class"], "judgment")
+        self.assertEqual(tasks[by_task[1]["task"]]["class"], "repair-only")
+
+    def test_bead_sin_labels_deja_la_clase_del_prompt(self):
+        tasks = self.tasks_with_prompt("arregla el bug del login")
+        before = (tasks[0]["class"], tasks[0]["class_reason"])
+        beads = [self._bead_with_labels("coffe-abc", [])]
+        am.attribute_task_beads(tasks, beads)
+        self.assertEqual((tasks[0]["class"], tasks[0]["class_reason"]), before)
+        # sin labels mapeables no hay reason nuevo de bead
+        self.assertFalse(str(tasks[0]["class_reason"]).startswith("bead:"))
+
+    def test_label_sin_mapeo_cae_a_heuristica_del_prompt(self):
+        tasks = self.tasks_with_prompt("hacé un refactor del módulo")
+        beads = [self._bead_with_labels("coffe-abc", ["p2", "backend"])]
+        am.attribute_task_beads(tasks, beads)
+        self.assertEqual(tasks[0]["class"], "judgment")
+        self.assertTrue(str(tasks[0]["class_reason"]).startswith("keyword:"))
+
+    def test_load_bead_records_trae_labels(self):
+        # coffe-d7b: issues.jsonl con labels; issues sin labels → []
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = root / "charly" / "coffee"
+            (repo / ".beads").mkdir(parents=True)
+            issues = [
+                {"id": "coffe-abc", "labels": ["glue", "scaffold"],
+                 "started_at": "2026-05-01T11:00:00Z",
+                 "closed_at": "2026-05-01T13:00:00Z"},
+                {"id": "coffe-def", "started_at": "2026-05-01T11:00:00Z"},
+            ]
+            (repo / ".beads" / "issues.jsonl").write_text(
+                "\n".join(json.dumps(i) for i in issues) + "\n",
+                encoding="utf-8")
+            beads = am.load_bead_records([repo], prefixes=[str(root)])
+        by_id = {b["id"]: b for b in beads}
+        self.assertEqual(by_id["coffe-abc"]["labels"], ["glue", "scaffold"])
+        self.assertEqual(by_id["coffe-def"]["labels"], [])
+
     def test_doc_completo_valida_contra_schema(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:

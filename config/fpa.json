@@ -4,6 +4,11 @@
   "retro": {
     "enabled": true
   },
+  "attention": {
+    "$comment": "coffe-93vb: constantes del coste por accepted ticket en moneda de atención (ticket coffe-93vb). minutes_per_intervention = convención del dossier (~6 min de atención humana por intervención: abort + recovery prompt, misma definición de ops.intervention coffe-af2); daily_budget_minutes = budget de atención humana 150 min/día — la restricción binding, NO el costo en tokens: una lane cheap que duplica tool errors puede ser MÁS cara por accepted ticket. Consumidores: models_attention / best_lane_per_human_minute (scripts/agent_metrics_aggregate.py). El dossier puede ajustarlas aquí sin tocar código.",
+    "minutes_per_intervention": 6,
+    "daily_budget_minutes": 150
+  },
   "taxonomy": {
     "fallback": "Unclassified",
     "rules": [

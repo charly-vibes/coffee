@@ -410,5 +410,80 @@ class TestExtractOmpExcluded(OmpTestBase):
                          [])
 
 
+class TestOmpRouteDecisionParse(unittest.TestCase):
+    """coffe-9j3: parseo DEFENSIVO de la decisión de routing cheap-first
+    en el record "session" de omp. El runner todavía NO escribe la señal
+    (patrón coffe-q0l/lane: plumbing hoy, señal futura) → None; si algún
+    día aparece, se mapea sin crash. Valores interpretados: cheap_first /
+    escalated / direct_strong; un string crudo no matcheado se PRESERVA
+    (no se inventa ni se descarta); sin señal → None."""
+
+    def test_sin_senal_route_none(self):
+        # formato real de hoy: ni route_decision/routing/escalated
+        self.assertIsNone(ut._omp_route_decision({}))
+        self.assertIsNone(ut._omp_route_decision({"cwd": "/x"}))
+
+    def test_route_decision_interpretable(self):
+        for v in ("cheap_first", "escalated", "direct_strong"):
+            self.assertEqual(v, ut._omp_route_decision({"route_decision": v}))
+        # case-insensitive + tolera espacios
+        self.assertEqual("escalated",
+                         ut._omp_route_decision({"route_decision": " Escalated "}))
+        self.assertEqual("cheap_first",
+                         ut._omp_route_decision({"routing": "CHEAP_FIRST"}))
+
+    def test_route_decision_crudo_no_matcheado_se_preserva(self):
+        # señal futura con vocabulario distinto: el string crudo gana
+        self.assertEqual("planner_loop",
+                         ut._omp_route_decision({"route_decision": "planner_loop"}))
+
+    def test_escalated_bool(self):
+        self.assertEqual("escalated", ut._omp_route_decision({"escalated": True}))
+        # False no permite inferir cheap_first (no se inventa)
+        self.assertIsNone(ut._omp_route_decision({"escalated": False}))
+
+    def test_vacio_o_no_string_es_none(self):
+        self.assertIsNone(ut._omp_route_decision({"route_decision": ""}))
+        self.assertIsNone(ut._omp_route_decision({"route_decision": None}))
+        self.assertIsNone(ut._omp_route_decision({"route_decision": 42}))
+
+    def test_route_decision_key_explicita_gana(self):
+        rec = {"route_decision": "cheap_first", "escalated": True}
+        self.assertEqual("cheap_first", ut._omp_route_decision(rec))
+
+    def _extract(self, session_extra):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td) / "2026-12-01T10-00-00-000Z_q9j3"
+            d.mkdir()
+            lines = [
+                {"type": "session", "id": "q9j3",
+                 "timestamp": "2026-12-01T10-00-00.000Z",
+                 "cwd": "/var/home/sasha/para/areas/dev/gh/charly/coffee"},
+                {"type": "message", "id": "a1",
+                 "timestamp": "2026-12-01T10:01:00.000Z",
+                 "message": {"role": "assistant",
+                             "model": "z-ai/glm-5.3-flash",
+                             "usage": {"input": 100, "output": 10,
+                                       "cacheRead": 0, "cacheWrite": 0,
+                                       "cost": {"total": 0.001}}}},
+            ]
+            if session_extra:
+                lines[0].update(session_extra)
+            (d / "sess.jsonl").write_text(
+                "\n".join(json.dumps(l) for l in lines) + "\n")
+            return ut.extract_omp(sessions_dir=Path(td))
+
+    def test_senal_del_record_session_propaga_a_las_filas(self):
+        rows, _ = self._extract({"route_decision": "escalated"})
+        self.assertTrue(rows)
+        self.assertTrue(all(r.get("route_decision") == "escalated"
+                            for r in rows))
+
+    def test_sin_senal_filas_sin_route_decision(self):
+        rows, _ = self._extract(None)
+        self.assertTrue(rows)
+        self.assertTrue(all(r.get("route_decision") is None for r in rows))
+
+
 if __name__ == "__main__":
     unittest.main()

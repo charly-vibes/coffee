@@ -104,18 +104,37 @@ def merge_ops(doc, ops_slice):
 SCHEMA_PATH = ROOT / "specs" / "agent-metrics.schema.json"
 
 
+def load_fpa_inputs(path=None):
+    """Fix-up del orquestador (tras coffe-2h7/93vb): config de
+    agent_metrics_common SOLO lee el bloque `agent_behavior` de fpa.json, así
+    que las claves top-level nuevas (tier_cliffs, attention) no llegaban a
+    los slices. Los slices las leen de inputs["fpa"]. Archivo ausente o
+    inválido → {} con warning loud (no silencioso)."""
+    try:
+        import fpa_config  # noqa: PLC0415 — igual que schema_validate
+        return fpa_config.load_fpa_config(path) if path \
+            else fpa_config.load_fpa_config()
+    except (OSError, ValueError) as exc:
+        print("warning: fpa.json no disponible (" + str(exc) + ")"
+              " — inputs['fpa']={}", file=sys.stderr)
+        return {}
+
+
 def run_slice(slice_name, compute, inputs_extra=None):
     """Contrato uniforme de slice (epic coffe-a5v): carga el dataset y el
     model_mapping, computa el slice con compute(inputs), hace merge, valida
     contra el schema y escribe. Devuelve (doc, slice) o levanta.
 
-    compute(inputs) recibe {'doc', 'mapping', 'config', 'root'} y el contenido
-    de inputs_extra (paths, loaders propios del slice). El slice devuelto va
-    bajo ops[slice_name]."""
+    compute(inputs) recibe {'doc', 'mapping', 'config', 'root', 'fpa'} y el
+    contenido de inputs_extra (paths, loaders propios del slice). `config` es
+    el bloque agent_behavior (agent_metrics_common.load_config); `fpa` es el
+    config fpa.json completo (tier_cliffs, attention, ...). El slice devuelto
+    va bajo ops[slice_name]."""
     doc = json.loads(OUT.read_text(encoding="utf-8"))
     cfg = load_config()
     mapping = compile_mapping((cfg.get("model_mapping") or {}).get("entries"))
-    inputs = {"doc": doc, "mapping": mapping, "config": cfg, "root": ROOT}
+    inputs = {"doc": doc, "mapping": mapping, "config": cfg, "root": ROOT,
+              "fpa": load_fpa_inputs()}
     if inputs_extra:
         inputs.update(inputs_extra)
     slice_data = compute(inputs)

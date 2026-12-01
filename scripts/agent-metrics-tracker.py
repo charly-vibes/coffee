@@ -45,10 +45,15 @@ from agent_metrics_tasks import (  # noqa: E402
     TaskWindows,
     _apply_assistant_turn, _apply_turn, _close_task, _crosses_session,
     _is_retry, _new_task, _open_prompt_task, _retry_context, _turn_gap,
-    build_tasks, task_flags,
+    ROUTE_DECISIONS, TASK_CLASSES, build_tasks, classify_task,  # d7b
+    task_flags, unique_route_decision,  # coffe-9j3
 )
 from agent_metrics_aggregate import (  # noqa: E402
-    _series_axes, _series_row, _sessions_from_tasks, daily_from_tasks, series,
+    _series_axes, _series_row, _sessions_from_tasks, daily_from_tasks,
+    acceptance_from_task_beads,  # coffe-x4k
+    best_lane_per_human_minute, models_attention,  # coffe-93vb
+    models_from_tasks, series,  # coffe-wdr
+    escalation_rate,  # coffe-9j3
 )
 from agent_metrics_repos import (  # noqa: E402
     _commit_days, _days_by_month, _repo_metrics_row, _walk_git_root,
@@ -72,7 +77,8 @@ from agent_metrics_attr import (  # noqa: E402
 from agent_metrics_report import (  # noqa: E402
     _argv_value, _build_source_tasks, _finalize_metadata, _print_summary,
     _report_errors, _schema_errors, _session_spend_rows, _validate_only_mode,
-    _write_bead_index, _write_task_beads, _report_metadata, build_report,
+    _write_bead_index, _build_task_beads, _write_task_beads_doc,
+    _report_metadata, build_report,
     main, summarize_coverage,
 )
 

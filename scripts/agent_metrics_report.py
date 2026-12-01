@@ -7,9 +7,14 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import date
 from pathlib import Path
-from agent_metrics_aggregate import _sessions_from_tasks, daily_from_tasks, series
-from agent_metrics_attr import build_task_beads_doc, _task_beads_schema_errors
+from agent_metrics_aggregate import (_sessions_from_tasks, daily_from_tasks,
+                                     models_from_tasks, series,
+                                     acceptance_from_task_beads,
+                                     models_attention)  # coffe-x4k, coffe-93vb
+from agent_metrics_attr import (build_task_beads_doc, _task_beads_schema_errors,
+                                load_bead_records)
 from agent_metrics_beads import (
     BEAD_OUT, TASK_BEADS_OUT, bead_privacy_errors, build_bead_index,
     _bead_schema_errors,
@@ -62,26 +67,66 @@ def _report_metadata(cfg, coverage, report_meta, days):
 def build_report(tasks, cfg, **opts):
     """Tareas de todas las fuentes → dataset del dashboard.
 
-    Opciones por keyword: `coverage`, `repos`, `report_meta`, `tz`."""
+    Opciones por keyword: `coverage`, `repos`, `report_meta`, `tz`,
+    `task_beads` (tupla (rows, per_bead, beads) del join tarea↔bead;
+    coffe-x4k: habilita `models_acceptance`).
+
+    coffe-d7b: el caller debe correr la atribución task_beads ANTES de
+    acá — `attribute_task_beads` aplica el override de clase por bead
+    labels sobre `tasks` (in-place), y `models_from_tasks` (class_share)
+    tiene que ver las tareas ya re-clasificadas."""
     coverage = opts["coverage"]
     repos = opts["repos"]
     report_meta = opts["report_meta"]
     tz = opts.get("tz")
+    task_beads = opts.get("task_beads")
     days = sorted({task_day(t, tz) for t in tasks})
     sources = sorted({t["source"] for t in tasks}) or ["pi"]
     models = sorted({t["model"] for t in tasks if t.get("model")}) or ["?"]
     sessions = _sessions_from_tasks(tasks)
-    return {
+    merged = {
         "metadata": _report_metadata(cfg, coverage, report_meta, days),
         "days": days,
         "sources": sources,
         "models": models,
+        # coffe-wdr: vista by-model de reintentos (misma semántica de retry
+        # del daily); `.models` sigue siendo el eje de índices de las series
+        "models_stats": models_from_tasks(tasks),
         "daily": daily_from_tasks(tasks, tz),
         "tasks": series(tasks, days, sources, models, tz=tz),
         "sessions": sessions,
         "repos": repos,
         "months": sorted({t["_start"].strftime("%Y-%m") for t in tasks}),
     }
+    if task_beads is not None:
+        # coffe-x4k: first-pass acceptance + rework por modelo sobre el join
+        # tarea↔bead (filas no-temporales; las shares de class_share ya
+        # reflejan el override coffe-d7b porque la atribución corrió antes)
+        rows, per_bead, beads = task_beads
+        merged["models_acceptance"] = acceptance_from_task_beads(
+            tasks, rows, per_bead, beads)
+        # coffe-93vb: bloque `models_attention` (hermano de x4k): coste de
+        # las intervenciones en moneda de atención, ventana derivada del
+        # rango de `days` del doc (inclusive), constantes de config/fpa.json
+        # `attention` con defaults seguros si la clave no existe.
+        # Fix-up del orquestador: `attention` vive top-level en fpa.json —
+        # load_config() solo trae agent_behavior, así que los ajustes del
+        # dossier a fpa.json no llegaban (defaults 6/150 siempre). Se lee
+        # vía fpa_config.load_fpa_config.
+        import fpa_config  # noqa: PLC0415 — igual que en ops.run_slice
+        try:
+            fpa = fpa_config.load_fpa_config()
+        except (OSError, ValueError):
+            fpa = {}
+        att = fpa.get("attention") or {}
+        window_days = ((date.fromisoformat(days[-1])
+                        - date.fromisoformat(days[0])).days + 1) if days else 0
+        merged["models_attention"] = models_attention(
+            tasks, merged["models_acceptance"], window_days=window_days,
+            minutes_per_intervention=att.get("minutes_per_intervention", 6),
+            daily_budget_minutes=att.get("daily_budget_minutes", 150),
+            rows=rows, per_bead=per_bead, beads=beads)
+    return merged
 
 
 def summarize_coverage(pi_stats, claude_stats):
@@ -196,15 +241,31 @@ def _session_spend_rows():
         return []
 
 
-def _write_task_beads(tasks, repo_paths, cfg, tz=None):
-    """coffe-dnx.5: atribución tarea↔bead + coste por bead. Schema drift no
-    aborta (mismo criterio que bead_index). `tz` = TZ del reporte, para
-    bucketear los días de accepted_beads como el resto del reporte."""
+def _build_task_beads(tasks, repo_paths, cfg, tz=None):
+    """coffe-dnx.5: atribución tarea↔bead + coste por bead. Devuelve
+    (doc, rows, per_bead, beads, schema_errors) para que `main` pueda
+    alimentar build_report. Schema drift no aborta (mismo criterio que
+    bead_index). `tz` = TZ del reporte, para bucketear los días de
+    accepted_beads como el resto del reporte.
+
+    coffe-d7b: `build_task_beads_doc` → `attribute_task_beads` aplica el
+    override de clase por bead labels SOBRE `tasks` (in-place) — correr
+    esto ANTES de build_report es lo que hace que class_share refleje el
+    override. coffe-x4k: rows/per_bead/beads salen para
+    `acceptance_from_task_beads`; beads se re-lee de la misma fuente
+    determinista (.beads/issues.jsonl) que usa build_task_beads_doc."""
     tb = build_task_beads_doc(tasks, repo_paths, prefixes=cfg["repo_roots"],
                               session_spend=_session_spend_rows(), tz=tz)
+    beads = load_bead_records(repo_paths, prefixes=cfg["repo_roots"])
     errors = _task_beads_schema_errors(tb)
     for e in errors[:10]:
         print(f"task_beads schema: {e}", file=sys.stderr)
+    return tb, tb["task_beads"], {b["bead"]: b for b in tb["beads"]}, \
+        beads, errors
+
+
+def _write_task_beads_doc(tb, errors):
+    """Escribe task_beads.json si el doc no tiene schema errors."""
     if errors:
         return
     TASK_BEADS_OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -261,9 +322,16 @@ def main(argv=None):
                                                cfg["repo_max_depth"])
     repos = repo_metrics(repo_paths, prefixes=cfg["repo_roots"])
     _write_bead_index(build_bead_index(repo_paths, prefixes=cfg["repo_roots"]))
+    # coffe-d7b: la atribución (que aplica el override de clase por bead
+    # labels sobre tasks) corre ANTES de build_report — así class_share del
+    # reporte ve las tareas ya re-clasificadas; coffe-x4k: rows/per_bead/
+    # beads alimentan models_acceptance en build_report.
+    tb, tb_rows, tb_per_bead, tb_beads, tb_errors = _build_task_beads(
+        tasks, repo_paths, cfg, tz)
     merged = build_report(tasks, cfg, coverage=coverage, repos=repos,
-                          report_meta=meta, tz=tz)
-    _write_task_beads(tasks, repo_paths, cfg, tz)
+                          report_meta=meta, tz=tz,
+                          task_beads=(tb_rows, tb_per_bead, tb_beads))
+    _write_task_beads_doc(tb, tb_errors)
     _finalize_metadata(merged, cfg, {"task": task_stats, "claude": cl_stats,
                                      "missing_roots": missing_roots}, tz)
 
