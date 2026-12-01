@@ -287,5 +287,140 @@ class TestShareQueryContrato(unittest.TestCase):
         p.close()
 
 
+@unittest.skipUnless(HAS_PLAYWRIGHT, "playwright no instalado (opcional)")
+class TestQueryNavHistoria(unittest.TestCase):
+    """coffe-tmm.12: atrás/adelante restauran la vista navegando por QUERY
+    (pushState/popstate, coffe-tmm.7: query antes de cualquier fragmento);
+    el hash queda solo como fallback no-JS y la query manda sobre él.
+    Los tests renderizan el HTML fresco con el código actual (no dependen
+    de data/fpa-dashboard.html pre-regenerado)."""
+
+    @classmethod
+    def setUpClass(cls):
+        chrome = _chrome()
+        cls.html_path = Path("/tmp/fpa_tmm12_nav.html")
+        cls.html_path.write_text(
+            viz.render_html(f6.f6_fixture(), CONFIG, generated="T"))
+        cls._pw = sync_playwright().start()
+        cls.browser = cls._pw.chromium.launch(executable_path=chrome,
+                                              args=["--no-sandbox"])
+        cls.url = f"file://{cls.html_path}"
+
+    @classmethod
+    def tearDownClass(cls):
+        if hasattr(cls, "browser"):
+            cls.browser.close()
+            cls._pw.stop()
+
+    def _new_page(self):
+        return self.browser.new_page(
+            viewport={"width": 1280, "height": 900})
+
+    def test_atras_adelante_restauran_vista(self):
+        # Summary → Habits → Cost con atrás/adelante: cada entrada de
+        # historial lleva su query y popstate re-aplica el estado exacto.
+        p = self._new_page()
+        errors = []
+        p.on("pageerror", lambda e: errors.append(str(e)))
+        p.goto(self.url)
+        p.wait_for_timeout(200)
+        p.click('.tab[data-view="habits"]')
+        p.wait_for_timeout(100)
+        p.click('.tab[data-view="cost"]')
+        p.wait_for_timeout(100)
+        self.assertEqual("cost", p.get_attribute("body", "data-view"))
+        self.assertIn("view=cost", p.evaluate("location.search"))
+        # período cambia la URL canónica sin entradas extra de historial
+        p.select_option("#period-select", "month:2026-06")
+        p.wait_for_timeout(100)
+        self.assertIn("period=month%3A2026-06",
+                      p.evaluate("location.search"))
+        # atrás: vuelve a Habits con período default (cada tab es una
+        # entrada; el cambio de período reemplaza la actual)
+        p.go_back()
+        p.wait_for_timeout(200)
+        self.assertEqual("habits", p.get_attribute("body", "data-view"))
+        self.assertIn("view=habits", p.evaluate("location.search"))
+        self.assertEqual("all", p.input_value("#period-select"))
+        # atrás de nuevo: entrada inicial sin query → default summary
+        p.go_back()
+        p.wait_for_timeout(200)
+        self.assertEqual("summary", p.get_attribute("body", "data-view"))
+        # adelante: Habits de nuevo
+        p.go_forward()
+        p.wait_for_timeout(200)
+        self.assertEqual("habits", p.get_attribute("body", "data-view"))
+        # adelante hasta Cost: período restaurado por la query
+        p.go_forward()
+        p.wait_for_timeout(200)
+        self.assertEqual("cost", p.get_attribute("body", "data-view"))
+        self.assertEqual("month:2026-06", p.input_value("#period-select"))
+        # disclosures también viajan en la query: abrir/cerrar restaura
+        p.evaluate("document.querySelector('details[data-tree=\\'portfolio\\']')"
+                   ".open = false")
+        p.wait_for_timeout(100)
+        self.assertIn(
+            "portfolio",
+            p.evaluate("new URLSearchParams(location.search).get('closed')"))
+        p.go_back()
+        p.wait_for_timeout(200)
+        self.assertTrue(
+            p.evaluate("document.querySelector("
+                       "'details[data-tree=\\'portfolio\\']').open"))
+        self.assertEqual([], errors, "errores JS en la página")
+        p.close()
+
+    def test_fresh_query_manda_sobre_hash(self):
+        # spec CORR-002: abrir fresco ?view=cost#habits muestra cost
+        # (la query manda; la parte detrás de # no cuenta) y la URL
+        # canónica queda sin hash de vista.
+        p = self._new_page()
+        p.goto(self.url + "?view=cost#habits")
+        p.wait_for_timeout(200)
+        self.assertEqual("cost", p.get_attribute("body", "data-view"))
+        self.assertEqual("", p.evaluate("location.hash"))
+        p.close()
+
+    def test_fresh_hash_legado_restaura_y_canonicaliza(self):
+        # hash legado sin query: el fallback restaura la vista y la URL
+        # queda canónica sin hash de vista (JS activo).
+        p = self._new_page()
+        p.goto(self.url + "#habits")
+        p.wait_for_timeout(200)
+        self.assertEqual("habits", p.get_attribute("body", "data-view"))
+        self.assertEqual("", p.evaluate("location.hash"))
+        shared = p.evaluate("window.__fpa.shareUrl()")
+        self.assertNotIn("#", shared)
+        self.assertIn("view=habits", shared)
+        p.close()
+
+    def test_invalidos_ignorados_sin_perder_estado(self):
+        # parámetros inválidos ignorados: view inválido → default; un
+        # view válido con período inválido conserva la vista (cero
+        # pérdidas de estado).
+        p = self._new_page()
+        p.goto(self.url + "?view=no-existe&period=zzz")
+        p.wait_for_timeout(200)
+        self.assertEqual("summary", p.get_attribute("body", "data-view"))
+        self.assertEqual("all", p.input_value("#period-select"))
+        p.goto(self.url + "?view=habits&period=bogus")
+        p.wait_for_timeout(200)
+        self.assertEqual("habits", p.get_attribute("body", "data-view"))
+        self.assertEqual("all", p.input_value("#period-select"))
+        p.close()
+
+    def test_url_copiada_sin_hash_de_vista(self):
+        # navegar por tabs nunca deja hash de vista en la URL: la query
+        # va antes de cualquier fragmento y la URL es compartible tal cual.
+        p = self._new_page()
+        p.goto(self.url)
+        p.wait_for_timeout(200)
+        p.click('.tab[data-view="habits"]')
+        p.wait_for_timeout(200)
+        self.assertEqual("", p.evaluate("location.hash"))
+        self.assertIn("view=habits", p.evaluate("location.search"))
+        p.close()
+
+
 if __name__ == "__main__":
     unittest.main()

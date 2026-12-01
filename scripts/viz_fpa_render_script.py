@@ -32,11 +32,14 @@ _PAGE_SCRIPT_VIEWS = """  // ============ F6: vistas, tabs, top-5, export, share
   }
   document.querySelectorAll(".tab").forEach(function (t) {
     t.addEventListener("click", function (e) {
+      // coffe-tmm.12: la navegación de vistas va por QUERY (pushState);
+      // el ancla del href queda solo como fallback no-JS, así que con JS
+      // activo nunca se navega el hash (coffe-tmm.7: query manda).
+      e.preventDefault();
       // coffe-dqz: las vistas se alternan a todo ancho (revierte la parte
       // desktop de FPA-152); en mobile se evita el salto del ancla.
       if (window.matchMedia &&
           window.matchMedia("(max-width:599px)").matches) {
-        e.preventDefault();
         setView(t.getAttribute("data-view"));
         // coffe-26b: el h2 de la vista entra bajo la topbar — los
         // primeros ~350px (header/topbar/banner) no cambian entre
@@ -44,9 +47,12 @@ _PAGE_SCRIPT_VIEWS = """  // ============ F6: vistas, tabs, top-5, export, share
         var h = document.querySelector(
           "#" + t.getAttribute("data-view") + " > h2");
         if (h) h.scrollIntoView({ block: "start" });
-        return;
+      } else {
+        setView(t.getAttribute("data-view"));
       }
-      setView(t.getAttribute("data-view"));
+      // coffe-tmm.12: pushState con la query — atrás/adelante restauran
+      // la vista vía popstate (coffe-tmm.7: query antes del fragmento).
+      syncUrl(true);
     });
   });
   // FPA-155: Mostrar todo — revela las filas extra-row de su bloque
@@ -155,6 +161,30 @@ _PAGE_SCRIPT_VIEWS = """  // ============ F6: vistas, tabs, top-5, export, share
   // FPA-170/171: Share view — URL con periodo, vista y expansión de árbol;
   // al cargar se restaura solo con parámetros válidos (los inválidos se
   // ignoran y quedan los defaults).
+  // coffe-tmm.12: sincroniza la URL con el estado actual (vista, período,
+  // disclosures) en la QUERY, antes de cualquier fragmento. push=true crea
+  // entrada de historial (tabs → atrás/adelante); push=false solo
+  // canonicaliza (replaceState). El hash no se toca aquí: queda como
+  // fallback no-JS y la canonicalización sin hash de vista ocurre al cargar.
+  function syncUrl(push) {
+    try {
+      var u = new URL(location.href);
+      var p = new URLSearchParams(u.search);
+      p.set("view", document.body.getAttribute("data-view") || "summary");
+      p.set("period", sel ? sel.value : "all");
+      var open = [], closed = [];
+      document.querySelectorAll("details[data-tree]").forEach(function (d) {
+        (d.open ? open : closed).push(d.getAttribute("data-tree"));
+      });
+      if (open.length) p.set("open", open.join(","));
+      else p.delete("open");
+      if (closed.length) p.set("closed", closed.join(","));
+      else p.delete("closed");
+      u.search = p.toString();
+      if (push) history.pushState(null, "", u);
+      else history.replaceState(null, "", u);
+    } catch (err) { /* sin history API: la vista igual cambia */ }
+  }
   function shareUrl() {
     var p = new URLSearchParams();
     p.set("view", document.body.getAttribute("data-view") || "summary");
@@ -181,32 +211,93 @@ _PAGE_SCRIPT_VIEWS = """  // ============ F6: vistas, tabs, top-5, export, share
       navigator.clipboard.writeText(url).then(done, done);
     } else { done(); }
   });
-  (function applyParams() {
-    try { var q = new URLSearchParams(location.search); } catch (err) { return; }
-    var v = q.get("view");
-    if (v && VIEWS.indexOf(v) >= 0) setView(v);  // FPA-171: inválidos ignorados
-    // add-session-spend-report: deep-link de la vista con el día
-    // (?view=gasto&day=YYYY-MM-DD) — días inválidos se ignoran (default).
-    var gd = q.get("day");
-    if (gd && dailySel && dailySel.querySelector('option[value="' + gd + '"]')) {
-      dailySel.value = gd;
-      mountDaily();
+  // coffe-tmm.12: estado por query (?view=&period=&day=&open=&closed=).
+  // applyQuery() es idempotente: la usa la carga inicial Y popstate
+  // (atrás/adelante restauran vista, período y disclosures exactamente).
+  // Parámetros inválidos se ignoran sin perder el estado (coffe-tmm.7:
+  // la query manda; defaults para ausentes/inválidos).
+  var defaultOpen = [];
+  document.querySelectorAll("details[data-tree][open]").forEach(function (d) {
+    defaultOpen.push(d.getAttribute("data-tree"));
+  });
+  var defaultPeriod = sel ? sel.value : "all";
+  var applying = false;
+  function applyQuery() {
+    applying = true;
+    try {
+      var q;
+      try { q = new URLSearchParams(location.search); } catch (err) { return; }
+      var v = q.get("view");
+      if (v === null) {
+        // hash legado SOLO si la query no trae vista (la query manda);
+        // sin hash de vista válido → default summary (spec CORR-002).
+        var h = (location.hash || "").replace(/^#/, "");
+        setView(VIEWS.indexOf(h) >= 0 ? h : "summary");
+      } else if (VIEWS.indexOf(v) >= 0) {
+        setView(v);  // FPA-171: inválidos ignorados
+      } else {
+        setView("summary");
+      }
+      // add-session-spend-report: deep-link del día (?view=gasto&day=…);
+      // días inválidos se ignoran (default).
+      var gd = q.get("day");
+      if (gd && dailySel && dailySel.querySelector('option[value="' + gd + '"]')) {
+        dailySel.value = gd;
+      } else if (dailySel && dailySel.options && dailySel.options[0]) {
+        dailySel.value = dailySel.options[0].value;
+      }
+      if (dailySel) mountDaily();
+      var pd = q.get("period");
+      if (pd && sel && MODEL.views[pd]) {
+        sel.value = pd;
+        renderView(pd);
+      } else if (sel && sel.value !== defaultPeriod) {
+        sel.value = defaultPeriod;
+        renderView(defaultPeriod);
+      }
+      document.querySelectorAll("details[data-tree]").forEach(function (d) {
+        var name = d.getAttribute("data-tree");
+        var open = q.get("open"), closed = q.get("closed");
+        var inOpen = !!open && /^[a-z0-9-]+$/.test(name)
+          && open.split(",").indexOf(name) >= 0;
+        var inClosed = !!closed && /^[a-z0-9-]+$/.test(name)
+          && closed.split(",").indexOf(name) >= 0;
+        // los no listados vuelven a su default de carga: restauración exacta
+        if (inOpen) d.open = true;
+        else if (inClosed) d.open = false;
+        else d.open = defaultOpen.indexOf(name) >= 0;
+      });
+    } finally {
+      applying = false;
     }
-    var pd = q.get("period");
-    if (pd && sel && MODEL.views[pd]) { sel.value = pd; renderView(pd); }
-    var open = q.get("open");
-    if (open) open.split(",").forEach(function (name) {
-      if (!/^[a-z0-9-]+$/.test(name)) return;  // FPA-171: inválidos ignorados
-      var d = document.querySelector('details[data-tree="' + name + '"]');
-      if (d) d.open = true;
-    });
-    var closed = q.get("closed");
-    if (closed) closed.split(",").forEach(function (name) {
-      if (!/^[a-z0-9-]+$/.test(name)) return;  // FPA-171: inválidos ignorados
-      var d = document.querySelector('details[data-tree="' + name + '"]');
-      if (d) d.open = false;
-    });
+  }
+  applyQuery();
+  // Canonical: con JS activo la URL no lleva hash de vista (coffe-tmm.7);
+  // el ancla queda en el markup para el fallback no-JS. Va DESPUÉS de
+  // applyQuery: el hash legado alimenta la restauración y recién ahí se
+  // canonicaliza.
+  (function () {
+    var h0 = (location.hash || "").replace(/^#/, "");
+    if (h0 && VIEWS.indexOf(h0) >= 0) {
+      var cu = new URL(location.href);
+      cu.hash = "";
+      history.replaceState(null, "", cu);
+    }
   })();
+  window.addEventListener("popstate", function () {
+    // coffe-tmm.12: atrás/adelante re-aplican el estado de la query
+    applyQuery();
+  });
+  // coffe-tmm.12: cambios de período/disclosures actualizan la URL
+  // canónica con replaceState (sin entradas extra de historial). El
+  // toggle va delegado en capture: renderView re-monta los <details>
+  // del árbol y los listeners por-nodo se perderían.
+  if (sel) sel.addEventListener("change", function () {
+    if (!applying) syncUrl(false);
+  });
+  document.addEventListener("toggle", function () {
+    if (!applying) syncUrl(false);
+  }, true);
   // Exposición mínima para los tests Playwright (no es parte del UI)
   window.__fpa = { setView: setView, tableToCSV: tableToCSV, svgXml: svgXml,
                    shareUrl: shareUrl, VIEWS: VIEWS };
