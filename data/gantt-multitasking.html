@@ -23,6 +23,9 @@ body { font-family: var(--font-stack); }
 .marginalia .mnote a { color: var(--navy); }
 a.back-index { position: absolute; top: .35rem; right: .4rem; z-index: 10; display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .55rem; font-size: .78rem; font-weight: bold; color: var(--navy); background: var(--card); border: 2px outset #fff; text-decoration: none; }
 a.back-index:hover { color: var(--accent); border-style: inset; }
+@media (max-width:599px) {
+  a.back-index { position: fixed; top: auto; bottom: .4rem; right: .4rem; }
+}
 
   body {
     margin: 0; padding: 18px; background: var(--bg); color: var(--fg);
@@ -34,8 +37,31 @@ a.back-index:hover { color: var(--accent); border-style: inset; }
   }
   .banner h1 { font-size: 20px; margin: 0; font-weight: bold; letter-spacing: 1px; }
   .banner .tag { color: #c0c0c0; font-size: 11px; font-style: italic; }
-  marquee { background: var(--yellow); color: #000; border: 2px inset #fff;
-            font-weight: bold; font-size: 12px; padding: 3px 0; margin-bottom: 14px; }
+  /* coffe-tmm.13: anuncio retro sin el elemento marquee (obsoleto, scroll
+     continuo sin control). Misma franja amarilla y tipografía que el
+     índice; el desfile es un keyframe CSS sobre .anuncio-pista (dos copias
+     y translateX(-50%) = bucle sin saltos). Con prefers-reduced-motion:
+     reduce la animación se apaga (0 movimiento) y el texto completo queda
+     visible porque deja de recortarse (wrap); la media query reacciona en
+     vivo al cambio de preferencia del SO — el JS no la lee. En modo
+     normal, el botón .anuncio-btn pausa/reanuda (teclado y toque). */
+  .anuncio { background: var(--yellow); color: #000; border: 2px inset #fff;
+             font-weight: bold; font-size: 12px; padding: 3px 6px 3px 0;
+             margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .anuncio-clip { flex: 1; overflow: hidden; }
+  .anuncio-pista { display: inline-block; white-space: nowrap;
+                   animation: anuncio 45s linear infinite; }
+  .anuncio-btn { background: #c0c0c0; color: #000; border: 2px outset #fff;
+                 flex: none; padding: 2px 8px; cursor: pointer;
+                 font: bold 11px Arial, sans-serif; }
+  .anuncio-btn:active { border-style: inset; }
+  @media (prefers-reduced-motion: reduce) {
+    .anuncio-pista { animation: none; white-space: normal; }
+    .anuncio-texto + .anuncio-texto { display: none; }
+  }
+  .anuncio.pausado .anuncio-pista { animation: none; white-space: normal; }
+  .anuncio.pausado .anuncio-texto + .anuncio-texto { display: none; }
+  @keyframes anuncio { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .sub { color: var(--muted); margin-bottom: 16px; font-size: 12px; }
   .controls { margin-bottom: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .controls button {
@@ -63,6 +89,19 @@ a.back-index:hover { color: var(--accent); border-style: inset; }
   }
   .weekend { background: #e8e8e8; }
   .monthtick { font-size: 10px; color: #000; white-space: nowrap; overflow: visible; font-weight: bold; }
+  /* coffe-tmm.6: indicador de foco/selección visible (outline inverso a
+     la intensidad de la celda, no depende del color de fondo). */
+  .cell.sel { outline: 2px solid #000; outline-offset: -2px; z-index: 1; }
+  .grid:focus-visible { outline: 2px dashed var(--navy); outline-offset: 2px; }
+  /* coffe-tmm.6: readout persistente (patrón FPA-175): mismo body que el
+     tooltip flotante, pero fijo y anunciado a lectores de pantalla. */
+  #readout {
+    background: #ffffcc; border: 2px inset #fff; padding: 6px 10px;
+    font-size: 12px; max-width: 340px; min-height: 1.45em; margin-top: 10px;
+  }
+  #readout b { color: var(--navy); }
+  #readout .o { color: var(--muted); }
+  #readout:empty { display: none; }
   #tip {
     position: fixed; display: none; pointer-events: none; z-index: 10;
     background: #ffffcc; border: 2px outset #fff; padding: 8px 10px;
@@ -80,7 +119,31 @@ a.back-index:hover { color: var(--accent); border-style: inset; }
   <h1>☢ charly analytics — GRÁFICO DE GANTT MULTITASKING</h1>
   <div class="tag">anexo estadístico · actividad concurrente por proyecto y día</div>
 </div>
-<marquee scrollamount="4">★★★ NUEVO: modo activo/inactivo ★★★ hasta 12 proyectos simultáneos registrados en una sola hora ★★★ esta página se ve mejor en Netscape Navigator 4.0 a 800×600 ★★★</marquee>
+<!-- coffe-tmm.13: el elemento marquee se reemplaza por esta franja equivalente
+     (idéntica a la del índice). La 2ª copia del texto alimenta el bucle
+     continuo (aria-hidden); con movimiento reducido o pausado se oculta y
+     el texto completo envuelve. -->
+<div class="anuncio" id="anuncio">
+  <div class="anuncio-clip"><div class="anuncio-pista" id="anuncio-pista"><span class="anuncio-texto">★★★ NUEVO: modo activo/inactivo ★★★ hasta 12 proyectos simultáneos registrados en una sola hora ★★★ esta página se ve mejor en Netscape Navigator 4.0 a 800×600 ★★★</span><span class="anuncio-texto" aria-hidden="true">★★★ NUEVO: modo activo/inactivo ★★★ hasta 12 proyectos simultáneos registrados en una sola hora ★★★ esta página se ve mejor en Netscape Navigator 4.0 a 800×600 ★★★</span></div></div>
+  <button type="button" id="anuncio-pausa" class="anuncio-btn" aria-pressed="false" aria-controls="anuncio-pista">⏸ pausar aviso</button>
+</div>
+<script>
+// coffe-tmm.13: pausa/reanudar del anuncio. <button> nativo: teclado
+// (Enter/Espacio) y toque disparan click. El estado queda en aria-pressed
+// y en el label; la preferencia del SO la maneja solo la media query CSS
+// (acá NO se lee matchMedia, así el cambio en vivo queda cubierto).
+// Script propio, antes del JS del gráfico: el gráfico hace throw cuando
+// no hay datos y igual el botón tiene que funcionar.
+(function () {
+  const btn = document.getElementById('anuncio-pausa');
+  const strip = document.getElementById('anuncio');
+  btn.addEventListener('click', function () {
+    const pausado = strip.classList.toggle('pausado');
+    btn.setAttribute('aria-pressed', String(pausado));
+    btn.textContent = pausado ? '▶ reanudar aviso' : '⏸ pausar aviso';
+  });
+})();
+</script>
 <div class="sub">385,229 interacciones · 125 proyectos · 2025-12-23 → 2026-12-01 · 62.8% de horas con ≥2 proyectos en paralelo</div>
 <div class="marginalia" id="m-gantt"><span class="mlabel">¿Qué es esto? Los análisis que esta sección mira (tooltip = versión simple; al abrir, la explicación):</span><details class="mchip" title="Hacer malabares con varias pelotas a la vez."><summary>¿Qué es esto? · 8</summary><div class="mnote"><div class="mlevel">El share de horas activas donde tocaste dos o más proyectos. Hoy: {{fig:multitask_pct}} de {{fig:horas_activas}} horas activas, con un promedio de {{fig:avg_proj_hora}} proyectos por hora y un pico de {{fig:pico_proyectos}} proyectos en una misma hora.</div><details class="mchip-deep"><summary>Cómo se computa</summary><div class="mlevel">El dashboard lo parte en tres medidas separadas: el promedio de proyectos por hora y el pico de sesiones simultáneas miden agentes paralelos (medida parallel-agent); solo los cambios de proyecto por hora activa (medida human-context-switching, hoy {{fig:switches_hora}}) miden tu propio cambio de contexto, que tiene un costo cognitivo real. Cuidado: el contador de cambios puede inflarse con agentes paralelos corriendo en el mismo minuto — el propio dataset lo advierte.</div></details><div class="mlevel"><a href="fpa-guide.html#analisis-8">Guía completa → análisis 8</a></div></div></details><details class="mchip" title="Un calendario que muestra cuándo jugás."><summary>¿Qué es esto? · 9</summary><div class="mnote"><div class="mlevel">Una grilla día × hora de actividad, más el share de trabajo fuera de horario o en fines de semana, y cuánto difiere cada semana de la anterior.</div><details class="mchip-deep"><summary>Cómo se computa</summary><div class="mlevel">El heatmap usa la timezone del reporte (metadata.timezone, hoy {{fig:timezone}}); el horario laboral está en el config (lunes a viernes, 09:00–18:00). Las semanas son ISO, con week-over-week y varianza poblacional excluyendo las semanas de borde parciales (no distorsionar la varianza con semanas incompletas). Hay una alerta de staleness (14 días) que avisa si los datos envejecieron, y el timeline de tool/model marca pausas mayores que gap_days (7 días). La actividad nocturna puede ser runs agendados de agentes, no vos.</div></details><div class="mlevel"><a href="fpa-guide.html#analisis-9">Guía completa → análisis 9</a></div></div></details></div>
 <div class="controls">
@@ -88,7 +151,12 @@ a.back-index:hover { color: var(--accent); border-style: inset; }
   <button id="b-bin">activo/inactivo</button>
   <div id="legend"></div>
 </div>
-<div class="wrap"><div id="grid" class="grid"></div><div id="empty" style="display:none;color:var(--muted)">Sin datos: ejecuta primero <code>python scripts/usage-tracker.py</code></div></div>
+<!-- coffe-tmm.6: la grilla es el ÚNICO tab stop (roving por selección
+     interna con flechas), el detalle persiste en #readout (FPA-175). -->
+<div class="wrap"><div id="grid" class="grid" tabindex="0" aria-label="Matriz proyecto × día: flechas mueven la selección, Escape deselecciona"></div><div id="empty" style="display:none;color:var(--muted)">Sin datos: ejecuta primero <code>python scripts/usage-tracker.py</code></div></div>
+<!-- coffe-tmm.6: readout persistente del detalle (fecha, proyecto, valor,
+     concurrencia); aria-live para anunciar cambios sin robar el foco. -->
+<div id="readout" aria-live="polite"></div>
 <div id="tip"></div>
 <footer><hr noshade size="2">© 1996–2026 Charly Vibes Analytics S.A. · <i>Best viewed in Netscape Navigator 4.0 at 800×600</i> · 🚧 UNDER CONSTRUCTION 🚧</footer>
 <script>
@@ -168,25 +236,94 @@ grid.innerHTML = rows.join('');
 const lg = document.getElementById('legend');
 lg.innerHTML = legendHTML(mode);
 
-// tooltip
-document.addEventListener('mousemove', e => {
-  const el = e.target.closest('.cell');
-  if (!el) { tip.style.display = 'none'; return; }
-  let body;
+// coffe-tmm.6: el body del detalle se arma UNA vez y lo consumen el
+// tooltip flotante (hover) y el readout persistente (toque/teclado,
+// patrón FPA-175 de viz_fpa_render_script.py).
+function cellBody(el) {
   if (el.dataset.conc) {
     const i = +el.dataset.day, { tot, nproj } = dayInfo[i];
     const act = projects.filter(p => M[p][i] > 0);
-    body = `<b>${dateEs(days[i])}</b><br>${nproj} proyectos simultáneos · ${fmt(tot)} interacciones<br><span class="o">${act.join(', ') || 'sin actividad'}</span>`;
-  } else {
-    const i = +el.dataset.i, v = M[el.dataset.p][i];
-    const { nproj } = dayInfo[i];
-    body = `<b>${el.dataset.p}</b> — ${dateEs(days[i])}<br>${v ? fmt(v) + ' interacciones' : 'sin actividad'} · <span class="o">${nproj} proyectos ese día</span>`;
+    return `<b>${dateEs(days[i])}</b><br>${nproj} proyectos simultáneos · ${fmt(tot)} interacciones<br><span class="o">${act.join(', ') || 'sin actividad'}</span>`;
   }
-  tip.innerHTML = body;
+  const i = +el.dataset.i, v = M[el.dataset.p][i];
+  const { nproj } = dayInfo[i];
+  return `<b>${el.dataset.p}</b> — ${dateEs(days[i])}<br>${v ? fmt(v) + ' interacciones' : 'sin actividad'} · <span class="o">${nproj} proyectos ese día</span>`;
+}
+
+// tooltip flotante por hover (coffe-tmm.6: se conserva intacto en
+// comportamiento; solo reusa cellBody)
+document.addEventListener('mousemove', e => {
+  const el = e.target.closest('.cell');
+  if (!el) { tip.style.display = 'none'; return; }
+  tip.innerHTML = cellBody(el);
   tip.style.display = 'block';
   const x = Math.max(0, Math.min(e.clientX + 14, innerWidth - 360));
   tip.style.left = x + 'px';
   tip.style.top = (e.clientY + 14) + 'px';
+});
+
+// coffe-tmm.6: selección por toque/teclado con readout persistente
+// (patrón FPA-175: tap/focus escriben en el contenedor; roving interno —
+// la grilla es 1 tab stop, jamás tabindex por celda).
+const readout = document.getElementById('readout');
+// sel = [pIdx, dayIdx]; pIdx -1 = fila de concurrencia
+let sel = null;
+function cellEl(p, i) {
+  return p < 0
+    ? grid.querySelector(`.cell[data-day="${i}"]`)
+    : grid.querySelector(`.cell[data-p="${CSS.escape(projects[p])}"][data-i="${i}"]`);
+}
+function clearSel() {
+  if (sel) {
+    const el = cellEl(sel[0], sel[1]);
+    if (el) el.classList.remove('sel');
+  }
+  sel = null;
+  readout.innerHTML = '';
+}
+function select(p, i) {
+  if (sel) {
+    const prev = cellEl(sel[0], sel[1]);
+    if (prev) prev.classList.remove('sel');
+  }
+  sel = [p, i];
+  const el = cellEl(p, i);
+  if (!el) { sel = null; return; }
+  el.classList.add('sel');
+  readout.innerHTML = cellBody(el);
+  el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+grid.addEventListener('click', e => {
+  const el = e.target.closest('.cell');
+  if (!el) return;
+  if (el.dataset.conc) select(-1, +el.dataset.day);
+  else select(projects.indexOf(el.dataset.p), +el.dataset.i);
+});
+// click afuera de la grilla deselecciona (no queda detalle viejo)
+document.addEventListener('click', e => {
+  if (!e.target.closest('#grid')) clearSel();
+});
+grid.addEventListener('keydown', e => {
+  const key = e.key;
+  if (key === 'Escape') { clearSel(); return; }
+  // sin selección, ArrowRight/Down/Home empiezan en la primer celda;
+  // flechas sin selección que no inician no consumen el evento
+  if (!sel) {
+    if (key === 'ArrowRight' || key === 'ArrowDown' || key === 'Home') { select(0, 0); e.preventDefault(); }
+    else if (key === 'ArrowLeft' || key === 'ArrowUp') { select(0, 0); e.preventDefault(); }
+    else if (key === 'End') { select(0, NCOL - 1); e.preventDefault(); }
+    return;
+  }
+  let [p, i] = sel;
+  if (key === 'ArrowRight') i = Math.min(NCOL - 1, i + 1);
+  else if (key === 'ArrowLeft') i = Math.max(0, i - 1);
+  else if (key === 'ArrowDown') p = Math.min(NROW - 1, p < 0 ? 0 : p + 1);
+  else if (key === 'ArrowUp') p = p <= 0 ? -1 : p - 1;
+  else if (key === 'Home') i = 0;
+  else if (key === 'End') i = NCOL - 1;
+  else return;
+  e.preventDefault();
+  select(p, i);
 });
 
 // toggle de modo
