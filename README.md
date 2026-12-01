@@ -152,12 +152,12 @@ El deploy es vía **GitHub Actions** (no hay branch `gh-pages`): `.github/workfl
 ## Estado de los datos
 
 <!-- CHECK-DOCS:BEGIN -->
-- Interacciones: 381,468
+- Interacciones: 382,633
 - Proyectos: 125
-- Costo efectivo: $2,494.48
-- Costo real: $1,535.00
+- Costo efectivo: $2,499.12
+- Costo real: $1,538.57
 - Cash real (ledger): $1,516.72
-- Sesiones: 4,452
+- Sesiones: 4,470
 - Periodo: 2025-12-23 → 2026-12-01
 <!-- CHECK-DOCS:END -->
 
@@ -419,10 +419,10 @@ Con los datos actuales podemos generar:
 5. [ ] Interpretar el Gantt: los gaps sin actividad (vacaciones?) y los bloques densos de julio-agosto (¿migración masiva? ¿agentes paralelos?)
 
 <!-- CTX-DOCS:BEGIN -->
-- Sesiones con contexto: 2651
+- Sesiones con contexto: 2652
 - Excluidas (patológicas): 34
 - Stubs: 0
-- Pico p50 (tok): 72342
+- Pico p50 (tok): 72596
 - Ratio validación: 1.28
 - Factor chars/token: 4
 <!-- CTX-DOCS:END -->

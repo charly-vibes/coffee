@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-01T14:27:38.992495+00:00",
+    "generated_at": "2026-12-01T15:24:39.508597+00:00",
     "repo_roots": [
       "~/para/areas/dev/gh"
     ],
@@ -47,9 +47,9 @@
           "reopened": null
         },
         "2026-12": {
-          "created": 2,
+          "created": 4,
           "started": 0,
-          "closed": 1,
+          "closed": 2,
           "lead_time_p50_min": null,
           "lead_time_n": 0,
           "completeness": 0.0,
@@ -618,7 +618,7 @@
           "reopened": null
         },
         "2026-12": {
-          "created": 13,
+          "created": 22,
           "started": 0,
           "closed": 0,
           "lead_time_p50_min": null,
@@ -1330,12 +1330,12 @@
           "reopened": null
         },
         "2026-12": {
-          "created": 9,
-          "started": 5,
-          "closed": 9,
-          "lead_time_p50_min": 28.6,
-          "lead_time_n": 5,
-          "completeness": 0.5556,
+          "created": 10,
+          "started": 6,
+          "closed": 10,
+          "lead_time_p50_min": 22.9,
+          "lead_time_n": 6,
+          "completeness": 0.6,
           "reopened": null
         }
       }
@@ -1517,8 +1517,8 @@
           "reopened": null
         },
         "2026-12": {
-          "created": 7,
-          "started": 1,
+          "created": 15,
+          "started": 2,
           "closed": 1,
           "lead_time_p50_min": 3.2,
           "lead_time_n": 1,
@@ -1868,12 +1868,21 @@
           "reopened": null
         },
         "2026-11": {
-          "created": 48,
+          "created": 51,
           "started": 3,
-          "closed": 10,
+          "closed": 11,
           "lead_time_p50_min": 7.4,
           "lead_time_n": 3,
-          "completeness": 0.3,
+          "completeness": 0.2727,
+          "reopened": null
+        },
+        "2026-12": {
+          "created": 2,
+          "started": 0,
+          "closed": 0,
+          "lead_time_p50_min": null,
+          "lead_time_n": 0,
+          "completeness": null,
           "reopened": null
         }
       }
@@ -1939,19 +1948,19 @@
         "2026-10": {
           "created": 82,
           "started": 61,
-          "closed": 68,
+          "closed": 81,
           "lead_time_p50_min": 22.9,
           "lead_time_n": 60,
-          "completeness": 0.8824,
+          "completeness": 0.7407,
           "reopened": null
         },
         "2026-11": {
-          "created": 22,
-          "started": 8,
-          "closed": 8,
-          "lead_time_p50_min": 12.3,
-          "lead_time_n": 8,
-          "completeness": 1.0,
+          "created": 29,
+          "started": 10,
+          "closed": 19,
+          "lead_time_p50_min": 16.6,
+          "lead_time_n": 10,
+          "completeness": 0.5263,
           "reopened": null
         }
       }

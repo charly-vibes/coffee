@@ -1,4 +1,16 @@
 {
+  "channels_reported_by_month": {
+    "openrouter": {
+      "2026-11": {
+        "cost_effective_tracker": 0.0,
+        "generations": 38403,
+        "imputed_counterfactual_cost": 1698.49,
+        "reported_cost": 0.4364,
+        "source": "/var/home/sasha/para/areas/dev/gh/ak/ryan/archive/catitas/data/raw/subscription-subsidies/openrouter_activity_2026-11-30.csv",
+        "tolerance_pct": 0.5
+      }
+    }
+  },
   "charges_real_by_month": {
     "amp": {
       "2025-12": 50.0,
@@ -978,8 +990,9 @@
             }
           },
           "deepseek": {
+            "$comment": "coffe-98w: tarifas deepseek direct API verificadas contra deepseek.com. cache_read = $0.006/M PEAK (antes 3e-08 = $0.03/M, 10x sobre el off-peak oficial). El off-peak $0.003/M (50% off nocturno deepseek) NO se codifica: el pipeline no soporta tiers horarios de pricing (estimate_cost resuelve por fecha, FPA-016); se codifica el peak conservador y la limitaci\u00f3n queda documentada. NOTA host-aware: deepseek-v4.1-flash-1017 via omp es SERVIDO por QwenCloud (posible base distinta + night 50% off) \u2014 no aplica esta tarifa deepseek direct: ver host_overrides.",
             "v4-flash": {
-              "cache_read": 3e-08,
+              "cache_read": 6e-09,
               "input": 3e-07,
               "output": 1.2e-06
             }
