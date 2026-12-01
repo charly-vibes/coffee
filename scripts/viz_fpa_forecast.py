@@ -290,37 +290,69 @@ def _check_verify_plan(report, cfg, months, alerts):
     corregido a las facturas): un mes con uso de Claude sin ningún plan que
     lo cubra (suscripción cancelada/expirada) también dispara la alerta —
     el efectivo no está respaldado por ninguna cuota; sin calendario de
-    claude en el config no hay señal que fabricar."""
+    claude en el config no hay señal que fabricar.
+
+    coffe-c15.12: la cuota que verifica el multiple sale del LEDGER
+    (charges_reconciliation_by_month[ym]["claude-cli"].fee_month_total,
+    provenance "reported") cuando el mes tiene fila ahí — un mes en el
+    ledger con fee 0.0 es "sin pago registrado", no "no cubierto" y no
+    cae al calendario. El calendario (provenance "assumed") es solo
+    fallback para meses ausentes del ledger; sigue alimentando cost_real
+    mensual por otro lado, sin cambios."""
     th = _th(cfg, "plan_usage_multiple", 25.0)
     calendario = cfg.get("subscriptions", {}).get("claude-cli", [])
     # coffe-9of8: lane notional — fee None ⇒ aporte cash 0
     tiene_calendario = any((e.get("monthly_fee") or 0) > 0 for e in calendario)
+    ledger = report.get("charges_reconciliation_by_month", {})
     for m in months:
-        eff = _provider_eff_month(report, m["ym"], "anthropic")
+        ym = m["ym"]
+        eff = _provider_eff_month(report, ym, "anthropic")
         if not eff:
             continue
-        fee = _plan_fee_for_month(cfg, m["ym"])
-        if not fee:
-            if not tiene_calendario:
+        if ym in ledger:
+            fee = (ledger[ym].get("claude-cli") or {}).get("fee_month_total") or 0.0
+            fee_provenance = "reported"
+            if not fee:
+                alerts.append({
+                    "severity": "high", "rule": "verify-plan",
+                    "message": (f"{month_label(ym)}: efectivo Claude "
+                                f"{fmt_usd(eff)} sin pago registrado en el "
+                                f"ledger — revisar fechas del plan u otras cuentas pagas"),
+                    "evidence": {"month": ym, "claude_eff": round(eff, 2),
+                                 "plan_fee": 0.0, "multiple": None,
+                                 "fee_provenance": fee_provenance,
+                                 "threshold": th},
+                })
                 continue
-            alerts.append({
-                "severity": "high", "rule": "verify-plan",
-                "message": (f"{month_label(m['ym'])}: efectivo Claude "
-                            f"{fmt_usd(eff)} sin plan activo en el calendario "
-                            f"(suscripción cancelada/expirada) — revisar fechas del plan u otras cuentas pagas"),
-                "evidence": {"month": m["ym"], "claude_eff": round(eff, 2),
-                             "plan_fee": 0.0, "multiple": None, "threshold": th},
-            })
-            continue
+        else:
+            fee = _plan_fee_for_month(cfg, ym)
+            fee_provenance = "assumed"
+            if not fee:
+                if not tiene_calendario:
+                    continue
+                alerts.append({
+                    "severity": "high", "rule": "verify-plan",
+                    "message": (f"{month_label(ym)}: efectivo Claude "
+                                f"{fmt_usd(eff)} sin plan activo en el calendario "
+                                f"(suscripción cancelada/expirada) — revisar fechas del plan u otras cuentas pagas"),
+                    "evidence": {"month": ym, "claude_eff": round(eff, 2),
+                                 "plan_fee": 0.0, "multiple": None,
+                                 "fee_provenance": fee_provenance,
+                                 "threshold": th},
+                })
+                continue
+        fuente = ("cuota del ledger" if fee_provenance == "reported"
+                  else "cuota del calendario")
         multiple = eff / fee
         if multiple > th:
             alerts.append({
                 "severity": "high", "rule": "verify-plan",
-                "message": (f"{month_label(m['ym'])}: efectivo Claude "
+                "message": (f"{month_label(ym)}: efectivo Claude "
                             f"{fmt_usd(eff)} = {multiple:.1f}× el precio del "
-                            f"plan (${fee:,.0f}/mes) — revisar fechas del plan u otras cuentas pagas"),
-                "evidence": {"month": m["ym"], "claude_eff": round(eff, 2),
+                            f"plan ({fuente} ${fee:,.0f}/mes) — revisar fechas del plan u otras cuentas pagas"),
+                "evidence": {"month": ym, "claude_eff": round(eff, 2),
                              "plan_fee": fee, "multiple": round(multiple, 2),
+                             "fee_provenance": fee_provenance,
                              "threshold": th},
             })
 from viz_fpa_common import _link  # noqa: E402

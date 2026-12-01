@@ -106,6 +106,74 @@ class TestVerifyPlanSinPlan(unittest.TestCase):
         self.assertEqual(150.0, ev[0]["evidence"]["multiple"])
 
 
+class TestVerifyPlanLedgerFee(unittest.TestCase):
+    """coffe-c15.12: verify-plan cita la cuota del LEDGER
+    (charges_reconciliation_by_month[ym]["claude-cli"].fee_month_total)
+    cuando el mes tiene fila en el ledger; el calendario es solo fallback
+    (provenance "assumed"). El fee del calendario sigue alimentando
+    cost_real mensual por otro lado — acá no se toca."""
+
+    def _fx(self):
+        fx = _charged_fixture()
+        fx["charges_reconciliation_by_month"] = {
+            "2026-05": {"claude-cli": {
+                "charges_real": 100.0, "charges_provenance": "reported",
+                "subscription_fee_implicit": 120.0, "cost_effective": 900.67,
+                "fee_month_total": 100.0}},
+            # mes en ledger sin pago registrado (fee 0.0)
+            "2026-06": {"claude-cli": {
+                "charges_real": 0.0, "charges_provenance": "reported",
+                "subscription_fee_implicit": 0.0, "cost_effective": 65.0,
+                "fee_month_total": 0.0}},
+        }
+        return fx
+
+    def test_fee_del_ledger_divergente_del_calendario(self):
+        """may: calendario $20 vs ledger $100, efectivo $900.67 → UNA
+        alerta con fee 100.0 (reported), multiple 9.0 y mensaje citando
+        el ledger (antes decía $20 y 45.0×)."""
+        fx = self._fx()
+        fx["monthly"]["2026-05"]["providers"]["anthropic"]["cost_effective"] = 900.67
+        cfg = json.loads(json.dumps(CONFIG))
+        # 9.0× no supera el umbral real (25×); bajarlo para observar la
+        # rama reported del fee (el caso motivador del ticket).
+        cfg.setdefault("alert_thresholds", {})["plan_usage_multiple"] = 5.0
+        alerts = viz.build_alerts(fx, cfg, today=TODAY)
+        ev = [a for a in alerts if a["rule"] == "verify-plan"
+              and a["evidence"]["month"] == "2026-05"]
+        self.assertEqual(1, len(ev))
+        self.assertEqual(100.0, ev[0]["evidence"]["plan_fee"])
+        self.assertAlmostEqual(9.0, ev[0]["evidence"]["multiple"], places=1)
+        self.assertEqual("reported", ev[0]["evidence"]["fee_provenance"])
+        self.assertIn("ledger", ev[0]["message"])
+
+    def test_mes_en_ledger_sin_pago(self):
+        """jun en ledger con fee_month_total 0.0 y efectivo > 0 → alerta
+        'sin pago en ledger' (multiple None), no la rama del calendario."""
+        alerts = viz.build_alerts(self._fx(), CONFIG, today=TODAY)
+        ev = [a for a in alerts if a["rule"] == "verify-plan"
+              and a["evidence"]["month"] == "2026-06"]
+        self.assertEqual(1, len(ev))
+        self.assertEqual(0.0, ev[0]["evidence"]["plan_fee"])
+        self.assertIsNone(ev[0]["evidence"]["multiple"])
+        self.assertEqual("reported", ev[0]["evidence"]["fee_provenance"])
+        self.assertIn("ledger", ev[0]["message"])
+
+    def test_mes_ausente_del_ledger_usa_calendario_assumed(self):
+        """jul no está en el ledger → comportamiento actual (calendario),
+        provenance "assumed"."""
+        fx = self._fx()
+        fx["monthly"]["2026-07"]["providers"]["anthropic"]["cost_effective"] = 3000.0
+        alerts = viz.build_alerts(fx, CONFIG, today=TODAY)
+        ev = [a for a in alerts if a["rule"] == "verify-plan"
+              and a["evidence"]["month"] == "2026-07"]
+        self.assertEqual(1, len(ev))
+        self.assertEqual(0.0, ev[0]["evidence"]["plan_fee"])
+        self.assertIsNone(ev[0]["evidence"]["multiple"])
+        self.assertEqual("assumed", ev[0]["evidence"]["fee_provenance"])
+        self.assertNotIn("ledger", ev[0]["message"])
+
+
 class TestReconciliationAlertaLedger(unittest.TestCase):
     """FPA-082: cash real (ledger) vs cargas implícitas del calendario."""
 
