@@ -369,6 +369,27 @@ class TaskClassTest(unittest.TestCase):
         out = am.series(tasks, days, sources, models)
         self.assertEqual(out["cls"], ["glue"])
 
+    def test_series_incluye_array_route_decision(self):
+        # coffe-9j3: array paralelo nullable — la tarea cuyo turno trae
+        # route_decision lo lleva; la sin señal va null (runner omp sin
+        # escribir la señal todavía).
+        ses = {"session_id": "s"}  # ses compara por identidad (coffe-dnx.3)
+        turns = [at(0, "user_prompt", text="fix del parser",
+                    ses=ses, route_decision="escalated"),
+                 at(10, "assistant"),
+                 at(60, "user_prompt", text="explora", ses=ses),
+                 at(70, "assistant")]
+        tasks = am.build_tasks(turns)
+        out = am.series(tasks, ["2026-05-01"], ["pi"], ["m"])
+        self.assertEqual(out["route_decision"], ["escalated", None])
+        # convención de unique_route_decision: mixed con conflicto también viaja
+        turns_mixed = [at(0, "user_prompt", text="fix",
+                          ses={"session_id": "s"}, route_decision="mixed"),
+                       at(10, "assistant")]
+        out2 = am.series(am.build_tasks(turns_mixed),
+                         ["2026-05-01"], ["pi"], ["m"])
+        self.assertEqual(out2["route_decision"], ["mixed"])
+
     def test_models_stats_por_clase(self):
         def t(prompt, model):
             return am.build_tasks([

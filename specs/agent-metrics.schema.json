@@ -331,6 +331,14 @@
           "description": "coffe-d7b: clase de tarea (TASK_CLASSES de agent_metrics_tasks: glue/judgment/repair-only) o unknown si no se pudo clasificar.",
           "items": {"enum": ["glue", "judgment", "repair-only", "unknown"]}
         },
+        "route_decision": {
+          "type": "array",
+          "description": "coffe-9j3: decisión de routing cheap-first de la tarea (unique_route_decision: cheap_first/escalated/direct_strong, o mixed con conflicto) — null si la tarea no trae señal (el runner omp todavía no escribe route_decision). Paralelo a day.",
+          "items": {
+            "type": ["string", "null"],
+            "enum": ["cheap_first", "escalated", "direct_strong", "mixed", null]
+          }
+        },
         "tokens": {
           "type": "array",
           "description": "Tokens acumulados de los turnos assistant de la tarea.",
@@ -1222,6 +1230,24 @@
               },
               "additionalProperties": false
             },
+            "provenance": {"$ref": "#/properties/ops/$defs/provenance"},
+            "coverage": {"$ref": "#/properties/ops/$defs/coverage"}
+          },
+          "additionalProperties": false
+        },
+        "escalation": {
+          "type": "object",
+          "description": "coffe-9j3: escalation rate del routing cheap-first (escalation_rate() de agent_metrics_aggregate — cohorte = tareas con route_decision no-null; mixed no clasifica ni denomina; rate = escalated/decided; >40% → router_not_worth_it, kill rule). Estado esperado hoy: el runner omp todavía no escribe route_decision → n/a con razón (FPA-008).",
+          "required": ["decided", "escalated", "mixed", "escalation_rate",
+                       "router_not_worth_it", "reason", "provenance",
+                       "coverage"],
+          "properties": {
+            "decided": {"type": "integer", "minimum": 0},
+            "escalated": {"type": "integer", "minimum": 0},
+            "mixed": {"type": "integer", "minimum": 0},
+            "escalation_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+            "router_not_worth_it": {"type": ["boolean", "null"]},
+            "reason": {"type": ["string", "null"]},
             "provenance": {"$ref": "#/properties/ops/$defs/provenance"},
             "coverage": {"$ref": "#/properties/ops/$defs/coverage"}
           },

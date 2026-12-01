@@ -66,6 +66,9 @@ def _series_row(out, t, ix, tz):
     out["log"].append(int(t.get("log", 1)))
     # coffe-d7b: clase de la tarea (glue/judgment/repair-only/unknown)
     out["cls"].append(t.get("class") or "unknown")
+    # coffe-9j3: decisión de routing de la tarea (null = sin señal — el
+    # runner omp todavía no escribe route_decision; array paralelo nullable).
+    out["route_decision"].append(t.get("route_decision"))
 
 
 def series(tasks, *axes, tz=None):
@@ -88,7 +91,8 @@ def series(tasks, *axes, tz=None):
     out = {"day": [], "s": [], "sp": [], "src": [], "model": [], "f": [],
            "sid": [], "cost": [], "tokens": [],
            "att": [], "log": [],  # coffe-wdr
-           "cls": []}  # coffe-d7b: clase de la tarea
+           "cls": [],  # coffe-d7b: clase de la tarea
+           "route_decision": []}  # coffe-9j3: decisión de routing (null = sin señal)
     for t in tasks:
         _series_row(out, t, ix, tz)
     return out

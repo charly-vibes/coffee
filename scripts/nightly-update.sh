@@ -64,7 +64,8 @@ for ops_slice in agent_metrics_ops agent_metrics_ops_fallback \
                  agent_metrics_ops_quota agent_metrics_ops_completion \
                  agent_metrics_ops_subscription agent_metrics_ops_concurrency \
                  agent_metrics_ops_runway agent_metrics_ops_offpeak \
-                 agent_metrics_ops_costshape agent_metrics_ops_nightlane; do
+                 agent_metrics_ops_costshape agent_metrics_ops_nightlane \
+                 agent_metrics_ops_escalation; do
     if ! python3 "scripts/$ops_slice.py"; then
         log "AVISO: ops slice $ops_slice falló — dashboard ops incompleto"
     fi

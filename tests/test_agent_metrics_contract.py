@@ -170,6 +170,41 @@ class SchemaModelsStatsTest(unittest.TestCase):
         self.assertEqual(validate_against_schema(doc, schema), [])
 
 
+class SchemaEscalationTest(unittest.TestCase):
+    """coffe-9j3: el schema declara tasks.route_decision (array paralelo
+    nullable) y ops.escalation (salida de escalation_rate() + provenance/
+    coverage). Opcionales: datasets previos al cambio no los traen."""
+
+    def test_schema_declara_las_claves(self):
+        schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+        tasks_props = schema["properties"]["tasks"]["properties"]
+        self.assertIn("route_decision", tasks_props)
+        self.assertIn("null", tasks_props["route_decision"]["items"]["type"])
+        esc = schema["properties"]["ops"]["properties"]["escalation"]
+        self.assertFalse(esc.get("additionalProperties", True))
+        for key in ("decided", "escalated", "mixed", "escalation_rate",
+                    "router_not_worth_it", "reason", "provenance",
+                    "coverage"):
+            self.assertIn(key, esc["properties"])
+            self.assertIn(key, esc["required"])
+
+    def test_doc_real_sin_escalation_aun_valida(self):
+        # El slice escribe ops.escalation en el nightly; el dataset base del
+        # tracker (sin ops.escalation) debe seguir validando — claves
+        # opcionales del schema.
+        import sys
+        sys.path.insert(0, str(REPO / "scripts"))
+        from schema_validate import validate_against_schema
+        data = REPO / "data" / "agent_metrics.json"
+        if not data.exists():
+            self.skipTest("dataset no generado")
+        doc = json.loads(data.read_text(encoding="utf-8"))
+        self.assertEqual(
+            validate_against_schema(doc,
+                                    json.loads(SCHEMA.read_text(
+                                        encoding="utf-8"))), [])
+
+
 class TaskBeadsIntegrationTest(unittest.TestCase):
     """coffe-x4k + coffe-d7b: el dataset del reporte lleva
     `models_acceptance` (acceptance_from_task_beads sobre el join de

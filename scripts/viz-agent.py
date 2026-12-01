@@ -265,6 +265,7 @@ OPS_SLICES = [
     ("agent_metrics_ops_concurrency", "concurrency/stall/queue_wait"),
     ("agent_metrics_ops_runway", "runway"),
     ("agent_metrics_ops_nightlane", "nightlane"),
+    ("agent_metrics_ops_escalation", "escalation"),
     ("agent_metrics_ops_costbead", "cost_per_bead"),
     ("agent_metrics_ops_offpeak", "offpeak"),
     ("agent_metrics_ops_costshape", "costshape"),
