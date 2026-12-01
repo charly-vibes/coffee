@@ -185,7 +185,12 @@ def _ctx_project_rows(sd, th):
             continue
         n_files += 1
         row = reduce_context(entries, config=th, month=f.name[:7])
-        row["project"] = proj
+        # coffe-c15.8: el dashboard leía sd.name crudo (paths munged de Pi,
+        # p.ej. "--var-home-sasha-para-areas-dev-gh-ak-catitas--"); emitir
+        # el label normalizado (mismo que el resto del reporte) y conservar
+        # el crudo aparte para debugging.
+        row["project"] = clean_proj_name(proj)
+        row["project_path"] = proj
         if row["turns"] > 0:
             rows.append(row)
         else:

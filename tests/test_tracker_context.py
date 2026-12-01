@@ -317,6 +317,50 @@ class TestPureza(unittest.TestCase):
         self.assertEqual(0, m["peak_ctx_chars"])
         self.assertEqual(0, m["compactions"])
 
+class TestLabelsProyectoCtx(unittest.TestCase):
+    """coffe-c15.8: labels de proyecto en context_metrics.
+
+    Pi mungea el path absoluto del repo como nombre de dir de sesiones
+    (`--var-home-sasha-para-areas-dev-gh-ak-catitas--`); el dashboard
+    mostraba ese label crudo mientras el resto del reporte usa
+    clean_proj_name. La emisión (usage_ctx_agg._ctx_project_rows) debe
+    normalizar; el scope (in_scope) sigue decidiendo sobre el nombre CRUDO.
+    """
+
+    MUNGED = "--var-home-sasha-para-areas-dev-gh-ak-catitas--"
+
+    def test_clean_proj_name_munged_pi(self):
+        self.assertEqual("ak-catitas", ut.clean_proj_name(self.MUNGED))
+
+    def test_ctx_project_rows_emite_label_limpio(self):
+        """coffe-c15.8: project limpio; el crudo queda en project_path
+        (debugging)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            sd = Path(tmp) / self.MUNGED
+            sd.mkdir()
+            (sd / "2026-10-01T10-00-sesion.jsonl").write_text(
+                json.dumps(e_user("hola")) + "\n"
+                + json.dumps(e_assistant(text="mundo")) + "\n")
+            rows, n_stubs, n_files = ut._ctx_project_rows(
+                sd, DEFAULT_THRESHOLDS)
+        self.assertEqual(1, len(rows))
+        self.assertEqual("ak-catitas", rows[0]["project"])
+        self.assertEqual(self.MUNGED, rows[0]["project_path"])
+        self.assertEqual(1, n_files)
+        self.assertEqual(0, n_stubs)
+
+    def test_ctx_project_rows_scope_sobre_nombre_crudo(self):
+        """in_scope sigue evaluando sobre sd.name crudo: un dir fuera de
+        scope (sin org charly/sk/ak ni prefijo limpio) sigue excluido."""
+        with tempfile.TemporaryDirectory() as tmp:
+            sd = Path(tmp) / "otro-repo-fuera-de-scope"
+            sd.mkdir()
+            (sd / "2026-10-01T10-00-sesion.jsonl").write_text(
+                json.dumps(e_user("hola")) + "\n")
+            rows, _n_stubs, n_files = ut._ctx_project_rows(
+                sd, DEFAULT_THRESHOLDS)
+        self.assertEqual([], rows)
+        self.assertEqual(0, n_files)
 
 
 if __name__ == "__main__":
