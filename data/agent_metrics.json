@@ -24,7 +24,7 @@
         "source": "pi",
         "turn_level": true,
         "abort_signal": true,
-        "sessions": 3258,
+        "sessions": 3259,
         "cost_parity": "sum(tasks.cost) por modelo == suma de las filas session_spend de pi (sesiones no-fork)",
         "note": "solo sesiones on-disk (pi rota las viejas; arranca 2026-04)"
       },
@@ -69,7 +69,7 @@
     "min_commit_days": 5,
     "min_returning_months": 2,
     "bulk_day_interactions": 5000,
-    "orphan_turns": 551849,
+    "orphan_turns": 551933,
     "preamble_prompts_skipped": 61
   },
   "days": [
@@ -2033,12 +2033,12 @@
       "retry": 1
     },
     "2026-12-01": {
-      "prompts": 35,
-      "tasks": 35,
-      "turns": 119,
-      "agent_s": 1064.3,
+      "prompts": 36,
+      "tasks": 36,
+      "turns": 130,
+      "agent_s": 1127.0,
       "aborted": 2,
-      "errors": 5,
+      "errors": 6,
       "tool_errors": 2,
       "retry": 0
     },
@@ -9267,6 +9267,7 @@
       176,
       176,
       176,
+      177,
       177,
       177,
       177,
@@ -16657,6 +16658,7 @@
       14,
       1,
       14,
+      63,
       160,
       79,
       3,
@@ -24012,6 +24014,7 @@
       14,
       1,
       30,
+      81,
       160,
       79,
       3,
@@ -24180,6 +24183,7 @@
       3
     ],
     "src": [
+      1,
       1,
       1,
       1,
@@ -38722,6 +38726,7 @@
       23,
       23,
       23,
+      23,
       9,
       9,
       9,
@@ -46075,6 +46080,7 @@
       2,
       2,
       0,
+      2,
       2,
       2,
       0,
@@ -53432,6 +53438,7 @@
       2227,
       2233,
       2227,
+      2227,
       2234,
       2235,
       2236,
@@ -60787,6 +60794,7 @@
       0.00645531,
       0.0,
       0.00610721,
+      0.03257969,
       0.0,
       0.0,
       0.0,
@@ -104078,6 +104086,12 @@
         "cache_write": 0
       },
       {
+        "in": 5265,
+        "out": 2977,
+        "cache_read": 1010048,
+        "cache_write": 0
+      },
+      {
         "in": 44,
         "out": 10069,
         "cache_read": 2405663,
@@ -117100,7 +117114,8 @@
       "name": "at/catherine",
       "first_commit": "2026-11-10",
       "days_by_month": {
-        "2026-11": 16
+        "2026-11": 16,
+        "2026-12": 1
       }
     },
     {
@@ -118110,8 +118125,8 @@
     "latency": {
       "sources": {
         "pi": {
-          "turns_total": 301408,
-          "turns_with_duration": 58442,
+          "turns_total": 301462,
+          "turns_with_duration": 58496,
           "coverage_pct": 19.4,
           "models": {
             "MiniMax-M2.7": {
@@ -118364,11 +118379,11 @@
               "coverage_pct": 100.0
             },
             "glm-5.3-flash": {
-              "n": 8751,
-              "p50_ms": 6336.0,
-              "p90_ms": 21860.0,
-              "p95_ms": 31938.0,
-              "turns_total": 8751,
+              "n": 8805,
+              "p50_ms": 6335.0,
+              "p90_ms": 21866.600000000002,
+              "p95_ms": 31951.799999999992,
+              "turns_total": 8805,
               "coverage_pct": 100.0
             },
             "google/gemini-2.0-flash-001": {
@@ -118920,12 +118935,12 @@
           "coverage_pct": 3.3
         },
         "glm": {
-          "n": 38236,
-          "p50_ms": 7393.5,
-          "p90_ms": 27087.0,
-          "p95_ms": 40215.5,
-          "turns_total": 198855,
-          "coverage_pct": 19.2
+          "n": 38290,
+          "p50_ms": 7389.5,
+          "p90_ms": 27085.399999999994,
+          "p95_ms": 40219.69999999994,
+          "turns_total": 198909,
+          "coverage_pct": 19.3
         },
         "kimi": {
           "n": 1581,
@@ -119206,8 +119221,8 @@
         {
           "month": "2026-11",
           "beads_accepted": 54,
-          "cost": 27.2125335,
-          "cost_per_bead": 0.50393581,
+          "cost": 27.21297207,
+          "cost_per_bead": 0.50394393,
           "dominant_method": "git",
           "lane_model": {
             "beads": 54,
@@ -119257,8 +119272,8 @@
                   },
                   "z-ai/glm-5.3-flash": {
                     "beads": 34,
-                    "cost": 11.66024477,
-                    "cost_per_bead": 0.34294838
+                    "cost": 11.66068334,
+                    "cost_per_bead": 0.34296127
                   }
                 }
               }
@@ -119384,13 +119399,13 @@
         "omp": {
           "method": "reported-resolvedModelIsFallback",
           "events": 24,
-          "denominator": 2175,
+          "denominator": 2183,
           "rate": 0.011
         },
         "pi": {
           "method": "proxy-mid-task-switch",
           "events": 260,
-          "denominator": 301225,
+          "denominator": 301279,
           "rate": 0.0009
         },
         "claude-cli": {
@@ -124432,6 +124447,48 @@
           "source": "pi"
         },
         {
+          "ts": "2026-12-01T16:39:05.210000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:39:08.741000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:39:26.591000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:39:30.122000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:39:48.216000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:39:51.752000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
           "ts": "2026-07-07T15:54:22.977000+00:00",
           "provider": "openrouter",
           "lane": "openrouter",
@@ -129131,7 +129188,7 @@
       ],
       "counts": {
         "openrouter": 559,
-        "glm-plan": 506,
+        "glm-plan": 512,
         "minimax-token-plan": 75,
         "poolside": 222,
         "kimi-coding": 24
@@ -129324,9 +129381,9 @@
           "start": "2026-11-30",
           "end": "2026-12-30",
           "monthly_fee": 80,
-          "cost_imputed": 24.04,
-          "utilization": 0.3005,
-          "headroom_daily": 1.81
+          "cost_imputed": 22.85,
+          "utilization": 0.2856,
+          "headroom_daily": 1.84
         },
         {
           "source": "qwen-token-plan-individual",
@@ -130648,13 +130705,13 @@
         },
         {
           "day": "2026-12-01",
-          "minutes_error_adjacent": 33.942,
-          "minutes_idle": 463.302
+          "minutes_error_adjacent": 76.206,
+          "minutes_idle": 482.116
         }
       ],
       "totals": {
-        "minutes_error_adjacent": 11765.115,
-        "minutes_idle": 178175.604
+        "minutes_error_adjacent": 11807.38,
+        "minutes_idle": 178194.418
       },
       "provenance": {
         "stall": "derived"
@@ -130682,17 +130739,17 @@
     "runway": {
       "channels": {
         "glm-plan": {
-          "turns_total": 8781,
-          "turns_credits": 8249,
+          "turns_total": 8835,
+          "turns_credits": 8296,
           "turns_skipped": 0,
           "reason": null,
           "windows": {
             "5h": {
-              "burn_credits_per_min": 20.467243062640474,
-              "credits_in_window": 3910.3060159999995,
-              "elapsed_active_minutes": 191.05191666666667,
+              "burn_credits_per_min": 18.902361516216946,
+              "credits_in_window": 4240.039118,
+              "elapsed_active_minutes": 224.31266666666667,
               "headroom_remaining": 11826.0,
-              "runway_minutes": 577.8013171488828,
+              "runway_minutes": 625.6361137656844,
               "provenance": {
                 "burn": "derived",
                 "headroom": "reported",
@@ -130702,11 +130759,11 @@
               "snapshot_at": "2026-11-30T19:12:18Z"
             },
             "week": {
-              "burn_credits_per_min": 3.7021007669933144,
-              "credits_in_window": 37307.131499999996,
-              "elapsed_active_minutes": 10077.286883333332,
+              "burn_credits_per_min": 3.7050256291449988,
+              "credits_in_window": 37330.787988,
+              "elapsed_active_minutes": 10075.716533333332,
               "headroom_remaining": 59826.0,
-              "runway_minutes": 16160.013939487682,
+              "runway_minutes": 16147.256723243214,
               "provenance": {
                 "burn": "derived",
                 "headroom": "reported",
