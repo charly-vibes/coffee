@@ -96,7 +96,7 @@ _FALLBACK_MODEL_PRICING = {
         "gemini-2.5":    {"input": 0.000000625, "output": 0.0000025, "cache_read": 0.00000003125},
     },
     "deepseek": {
-        "v4-flash": {"input": 0.0000003, "output": 0.0000012, "cache_read": 0.00000003},
+        "v4-flash": {"input": 0.0000003, "output": 0.0000012, "cache_read": 0.000000006},
     },
     "kimi": {
         "k2": {"input": 0.000002, "output": 0.000008, "cache_read": 0.0000002},
@@ -232,6 +232,95 @@ _FALLBACK_MODEL_MAPPING = [
     {"priority": 100, "pattern": "devstral", "family": "mistral", "version": "devstral"},
     {"priority": 101, "pattern": "mistral", "family": "mistral", "version": "mistral"},
 ]
+
+# coffe-98w: mapeo modelo → (familia, versión) HOST-AWARE — misma estructura
+# que _FALLBACK_MODEL_MAPPING pero entrada adicional "host": solo aplica a
+# filas servidas por ESE provider canónico (quien facturó los tokens). Un
+# mismo model id puede facturar distinto según el host: deepseek-v4.1-flash-
+# 1017 via omp es SERVIDO por QwenCloud (night 50% off, base posiblemente
+# distinta, lane de créditos notional coffe-9of8) — el mapeo por model id
+# solo lo facturaría a tarifas deepseek direct (coffe-98w, caso d).
+_HOST_MODEL_MAPPING = [
+    {"priority": 50, "pattern": "deepseek-v4\\.1-flash-1017",
+     "family": "qwen", "version": "deepseek-v4.1-flash-1017", "host": "qwen"},
+]
+
+_HOST_MODEL_MAPPING_COMPILED = {}
+for _e in _HOST_MODEL_MAPPING:
+    _HOST_MODEL_MAPPING_COMPILED.setdefault(_e["host"], []).append(
+        (re.compile(_e["pattern"], re.IGNORECASE), _e["family"],
+         _e["version"], _e["priority"]))
+for _host in _HOST_MODEL_MAPPING_COMPILED:
+    _HOST_MODEL_MAPPING_COMPILED[_host].sort(key=lambda t: t[3])
+
+# coffe-98w: overrides de tarifas por host (fallback, máquinas sin config;
+# fuente de verdad: config/fpa.json model_pricing.host_overrides). Shape:
+# {host: {familia: {"rates": dict|None}}}. rates null = host NO imputable a
+# precio de lista/default (coste del canal lo reporta el export crudo);
+# rates dict = tarifa verificada para ese host.
+_FALLBACK_HOST_OVERRIDES = {
+    "openrouter": {"glm": {"rates": None}},
+    "qwen": {"qwen": {"rates": None}},
+}
+
+_HOST_OVERRIDES = _FALLBACK_HOST_OVERRIDES
+
+# coffe-98w: export crudo REPORTADO por canal y mes (evidencia archivada,
+# misma convención ak/ryan/archive/catitas que el resto de la evidencia).
+# Canal openrouter 2026-11: 38,403 generaciones, $0.4364 facturados —
+# (canal, mes) → export CSV de actividad (cost_total por generación).
+CHANNEL_REPORTED_EXPORTS = {
+    ("openrouter", "2026-11"): Path.home()
+    / "para/areas/dev/gh/ak/ryan/archive/catitas/data/raw/"
+    "subscription-subsidies/openrouter_activity_2026-11-30.csv",
+}
+
+
+def host_rates(host, family, version=None):
+    """coffe-98w: resolución host-aware de tarifas para (host, familia).
+
+    Devuelve (found, rates): found=False → sin override para (host, familia),
+    el caller sigue la ruta genérica (model_pricing.versions → default_rates);
+    found=True con rates None → host NO imputable (la fila queda cost 0,
+    provenance "missing"; el canal lo reporta el export); found=True con
+    rates dict → tarifa verificada del host (provenance "derived").
+    """
+    entry = (_HOST_OVERRIDES.get(host or "", {}) or {}).get(family)
+    if entry is None:
+        return False, None
+    rates = entry.get("rates") if isinstance(entry, dict) else entry
+    return True, rates
+
+
+def estimate_row_cost(toks, fam_ver, ts, host=None):
+    """coffe-98w: (cost, provenance) de una fila con pricing host-aware.
+
+    - host con override "rates": null → NO imputable a precio de lista:
+      (0.0, "missing") — el coste del canal lo reporta el export crudo
+      (channel_reported_by_month), jamás default_rates (el fantasma de
+      ~$70/mo del canal openrouter venía de imputar ahí).
+    - host con override "rates": {...} → (cost, "derived"): tarifa
+      verificada para ese host (evidencia de canal), no list price.
+    - sin override para el host → ruta genérica estimate_cost()
+      (provenance "assumed", convención coffe-c15.3).
+    Sin tokens no hay base de estimación → (0.0, "missing").
+    """
+    family, version = fam_ver
+    if host:
+        found, rates = host_rates(host, family, version)
+        if found:
+            if rates is None:
+                return 0.0, "missing"
+            if any(toks[:3]):
+                return estimate_cost(family, version, toks[0], toks[1],
+                                     toks[2], toks[3], when=ts.date(),
+                                     host=host), "derived"
+            return 0.0, "missing"
+    if not any(toks[:3]):
+        return 0.0, "missing"
+    return estimate_cost(family, version, toks[0], toks[1], toks[2], toks[3],
+                         when=ts.date()), "assumed"
+
 
 # coffe-dnx.1: contador de usos de DEFAULT_RATES (versión sin tarifa en
 # model_pricing). Clave familia → {versión: n llamados a estimate_cost()}

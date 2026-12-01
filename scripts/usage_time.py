@@ -127,14 +127,25 @@ def in_scope(proj):
 # Alias histórico: el nombre viejo mentía (también filtra ak/sk desde v4.5).
 is_charly = in_scope
 
-def model_details(model_id):
+def model_details(model_id, host=None):
     """coffe-dnx.1: modelo → (familia, versión) desde config/fpa.json
     (bloque model_mapping; orden por priority, primera coincidencia gana).
+
+    coffe-98w: `host` = provider canónico que SIRVIÓ los tokens. Las
+    entradas host-aware (usage_state._HOST_MODEL_MAPPING, mismo shape que
+    model_mapping + "host") se consultan PRIMERO y solo cuando el host
+    coincide — un mismo model id puede facturar distinto según el host
+    (deepseek-v4.1-flash-1017 via QwenCloud ≠ deepseek direct API).
+    Sin host, o sin entrada para ese host, la cadena genérica gana.
 
     Sin match → ("other", model_id[:20]): fallback conservado (no se borra,
     solo queda visible y contado en metadata.model_mapping_coverage).
     """
     m = model_id.lower()
+    if host:
+        for rx, family, version, _prio in _HOST_MODEL_MAPPING_COMPILED.get(host, []):
+            if rx.search(m):
+                return (family, version)
     for rx, family, version in _MODEL_MAPPING:
         if rx.search(m):
             return (family, version)

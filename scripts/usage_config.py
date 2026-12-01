@@ -112,6 +112,10 @@ def _apply_fpa_config(cfg, source):
     usage_state.set_state("_CACHE_WRITE_FACTOR",
                     pricing.get("cache_write_factor", 1.25))
     usage_state.set_state("_PRICING_VERSIONS", pricing.get("versions", []))
+    # coffe-98w: overrides de tarifas host-aware (null = host no imputable)
+    usage_state.set_state("_HOST_OVERRIDES",
+                    pricing.get("host_overrides")
+                    or usage_state._FALLBACK_HOST_OVERRIDES)
     # coffe-7mj.1: coeficientes de energía (bloque requerido, validado arriba
     # por validate_config → ValueError si falta o está malformado)
     usage_state.set_state("_ENERGY_COEFFS", cfg["energy_coefficients"])
@@ -191,29 +195,57 @@ def estimate_cost(*args, **kw):
     family, version, input_tokens, output_tokens = args[:4]
     cache_read = args[4] if len(args) > 4 else kw.get("cache_read", 0)
     cache_write = args[5] if len(args) > 5 else kw.get("cache_write", 0)
+    host = kw.get("host")
+    if host is not None:
+        # coffe-98w: pricing host-aware — la tarifa depende de quien SIRVIÓ
+        # los tokens. found=True con rates None → host no imputable (la
+        # fila es cost 0; provenance lo decide estimate_row_cost); rates
+        # dict → tarifa verificada del host (provenance derived).
+        found, rates = host_rates(host, family, version)
+        if found and rates is None:
+            return 0.0
+        if found:
+            return _estimate_cost_from(
+                (input_tokens, output_tokens, cache_read, cache_write),
+                (family, version), kw.get("when"), rates=rates)
     return _estimate_cost_from(
         (input_tokens, output_tokens, cache_read, cache_write),
         (family, version), kw.get("when"))
 
 
-def _estimate_cost_from(usage, model, when):
+def _estimate_cost_from(usage, model, when, rates=None):
     """usage = (input_tokens, output_tokens, cache_read, cache_write);
-    model = (family, version)."""
+    model = (family, version). rates=None → resolución genérica
+    (versions → default_rates); rates explícito = tarifa host-aware
+    verificada (coffe-98w), sin tocar el contador de fallbacks."""
     input_tokens, output_tokens, cache_read, cache_write = usage
     family, version = model
-    rates = _pricing_for(when).get(family, {}).get(version)
     if rates is None:
-        # coffe-dnx.1: versión sin tarifa → DEFAULT_RATES, pero ya no en
-        # silencio: contador + warning stderr (una vez por familia/versión).
-        _DEFAULT_RATES_FALLBACKS[family][version] += 1
-        if _DEFAULT_RATES_FALLBACKS[family][version] == 1:
-            _warn_default_rates(family, version)
-        rates = DEFAULT_RATES
+        rates = _pricing_for(when).get(family, {}).get(version)
+        if rates is None:
+            # coffe-dnx.1: versión sin tarifa → DEFAULT_RATES, pero ya no en
+            # silencio: contador + warning stderr (una vez por familia/versión).
+            _DEFAULT_RATES_FALLBACKS[family][version] += 1
+            if _DEFAULT_RATES_FALLBACKS[family][version] == 1:
+                _warn_default_rates(family, version)
+            rates = DEFAULT_RATES
     # Anthropic cobra cache writes a _CACHE_WRITE_FACTOR x del input rate
     input_cost = (input_tokens + cache_write * _CACHE_WRITE_FACTOR) * rates["input"]
     cache_read_cost = cache_read * rates.get("cache_read", rates["input"] * 0.1)
     output_cost = output_tokens * rates["output"]
     return round(input_cost + cache_read_cost + output_cost, 8)
+
+
+def estimate_cost_host_blind(usage, model, when=None):
+    """coffe-98w: qué imputaría la ruta GENÉRICA (host-blind) para
+    (usage, (family, version)) — la contraparte del registro por canal
+    (channel_reported_by_month): es el valor que el pipeline hornearía en
+    el shadow price si el mapeo por model id ignorara el host. Idéntico a
+    _estimate_cost_from con rates=None PERO sin contar el fallback a
+    default_rates ni avisar (es reconciliación, no estimación de fila)."""
+    family, version = model
+    rates = _pricing_for(when).get(family, {}).get(version) or DEFAULT_RATES
+    return _estimate_cost_from(usage, model, when, rates=rates)
 
 
 def _energy_kwh(tok, j_per_token, factor):

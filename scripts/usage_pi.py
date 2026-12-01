@@ -82,13 +82,17 @@ def _pi_usage_tokens(usage):
     return inp, out, cache_r, cache_w
 
 
-def _pi_cost(usage, fam_ver, ts, toks):
+def _pi_cost(usage, fam_ver, ts, toks, host=None):
     """Costo del turno: reported (cost.total presente, incluido 0 —
     coffe-c15.2: OpenRouter reporta ~0 por ruta agregadora y los planes
     reportan 0 por cobertura; estimar ahí inventa gasto a precio de
     lista) o estimado (coffe-8t8: logs de gemini-cli (Pi) sin cost →
     estimación pay-per-token con los rates vigentes en la fecha,
     FPA-016; también un dict de coste SIN clave "total" es desconocido).
+    coffe-98w: la estimación es HOST-AWARE (estimate_row_cost) — GLM
+    enrutado por OpenRouter no se imputa a precio de lista/default
+    (cost 0, provenance missing; el canal lo reporta el export), y los
+    lanes QwenCloud-served no toman tarifas deepseek/PAYG.
     Sin tokens no hay base de estimación: queda 0.0.
     Devuelve (cost, cost_info, provenance)."""
     fam, ver = fam_ver
@@ -99,11 +103,8 @@ def _pi_cost(usage, fam_ver, ts, toks):
             return cost_info["total"] or 0, cost_info, "reported"
     elif cost_info:
         return cost_info or 0, cost_info, "reported"  # numérico crudo
-    if inp or out or cache_r:
-        cost = estimate_cost(fam, ver, inp, out, cache_r or 0, cache_w or 0,
-                             when=ts.date())
-        return cost, cost_info, "assumed"
-    return 0.0, cost_info, "missing"
+    cost, prov = estimate_row_cost(toks, fam_ver, ts, host=host)
+    return cost, cost_info, prov
 
 
 def _pi_kinds(msg, ts, kinds):
@@ -117,19 +118,23 @@ def _pi_row_dict(turn, acc):
     entry, msg, ts = turn.entry, turn.msg, turn.ts
     usage = msg.get("usage", {}) or {}
     model = msg.get("model", "unknown")
-    provider = entry.get("provider", msg.get("provider", ""))
-    fam, ver = model_details(model)
+    provider_raw = entry.get("provider", msg.get("provider", ""))
+    # coffe-98w: host primero — el provider canónico decide el mapeo
+    # host-aware de familia y la resolución de tarifas de la fila.
+    host = taxonomy_provider(provider_raw)
+    fam, ver = model_details(model, host=host)
     toks = _pi_usage_tokens(usage)
-    cost, cost_info, cost_prov = _pi_cost(usage, (fam, ver), ts, toks)
+    cost, cost_info, cost_prov = _pi_cost(usage, (fam, ver), ts, toks,
+                                          host=host)
     inp, out, cache_r, cache_w = toks
     acc.track_model(model)
     return {
         "source": "pi",
         "tool": "pi",  # coffe-c15.5: tool es el harness; el proveedor aparte
-        "provider": taxonomy_provider(provider),
+        "provider": host,
         # la lane sigue la RUTA cruda (openai-codex→codex, anthropic→None:
         # PAYG), no el provider canónico — coffe-c15.5/fj6i
-        "plan": taxonomy_plan(provider, "pi"),
+        "plan": taxonomy_plan(provider_raw, "pi"),
         "model_raw": model,
         "model_family": fam,
         "model_version": ver,

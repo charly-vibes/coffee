@@ -172,27 +172,27 @@ def _omp_row_usage(usage):
             usage.get("cacheRead") or 0, usage.get("cacheWrite") or 0)
 
 
-def _omp_row_cost(usage, ts, fam_ver, toks):
+def _omp_row_cost(usage, ts, fam_ver, toks, host=None):
     """Coffe-c15.2: cost.total presente (aun 0) es *reported* — la ruta
     OpenRouter factura ~0 por llamada agregadora; estimarlo a precio de
-    lista inventa gasto. Estimación coffe-8t8 solo si el costo falta."""
+    lista inventa gasto. Estimación coffe-8t8 solo si el costo falta.
+    coffe-98w: la estimación es HOST-AWARE (estimate_row_cost) — GLM vía
+    OpenRouter no se imputa (cost 0, provenance missing; el canal lo
+    reporta el export) y deepseek-v4.1-flash-1017 vía QwenCloud no toma
+    tarifas deepseek direct."""
     cost_info = usage.get("cost")
     if isinstance(cost_info, dict):
         if "total" in cost_info:
             return cost_info["total"] or 0, "reported"
     elif cost_info:
         return cost_info or 0, "reported"  # numérico crudo
-    if not any(toks[:3]):
-        return 0, "missing"
-    fam, ver = fam_ver
-    return estimate_cost(fam, ver, toks[0], toks[1], toks[2], toks[3],
-                         when=ts.date()), "assumed"
+    return estimate_row_cost(toks, fam_ver, ts, host=host)
 
 
-def _omp_row_tokens(model, usage, ts):
-    fam_ver = model_details(model)
+def _omp_row_tokens(model, usage, ts, host=None):
+    fam_ver = model_details(model, host=host)
     toks = _omp_row_usage(usage)
-    cost, prov = _omp_row_cost(usage, ts, fam_ver, toks)
+    cost, prov = _omp_row_cost(usage, ts, fam_ver, toks, host=host)
     return (*fam_ver, *toks, cost, prov)
 
 
@@ -200,20 +200,22 @@ def _omp_call_row(ts, call, proj, fname):
     """call = (model, usage, kind, provider). coffe-v7wn.1: el provider
     crudo del record es la RUTA; provider canónico y plan siguen la ruta
     cuando existe. Solo filas legacy sin provider caen al prefijo del
-    model id (default zen) y no reclaman plan."""
+    model id (default zen) y no reclaman plan.
+    coffe-98w: el host (provider canónico) se resuelve ANTES del mapeo
+    familia/rates — el pricing es host-aware, no solo por model id."""
     model, usage, kind, route = call
-    fam, ver, inp, out, cache_r, cache_w, cost, prov = _omp_row_tokens(
-        model, usage, ts)
     if route:
-        provider = taxonomy_provider(route)
+        host = taxonomy_provider(route)
         plan = taxonomy_plan(route, "omp")
     else:
-        provider = taxonomy_provider_for_model(model, "opencode-zen")
+        host = taxonomy_provider_for_model(model, "opencode-zen")
         plan = None
+    fam, ver, inp, out, cache_r, cache_w, cost, prov = _omp_row_tokens(
+        model, usage, ts, host=host)
     return {
         "source": "omp",
         "tool": "omp",
-        "provider": provider,  # coffe-c15.5
+        "provider": host,  # coffe-c15.5
         "route": route or None,  # coffe-v7wn.1: provider crudo del record
         "plan": plan,
         "model_raw": model,

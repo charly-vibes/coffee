@@ -60,6 +60,12 @@ def _agg_report_charges(bundle):
         "charges_real_by_month": charges_by_month,
         "charges_reconciliation_by_month": reconciliation_charges(
             charges_by_month, bundle["monthly_dicts"]) if charges_ok else {},
+        # coffe-98w: coste REPORTADO por canal y mes desde el export crudo
+        # del proveedor, con el valor imputado (contraparte host-blind) y
+        # el lado tracker al lado — el delta reportado-vs-imputado queda
+        # visible por canal/mes en vez de hornearse en el shadow price.
+        "channels_reported_by_month": channel_reported_by_month(
+            bundle["monthly_dicts"]),
         # coffe-mbz: config de pricing cargado (no constantes muertas)
         "model_pricing_config": {
             "default_rates": DEFAULT_RATES,

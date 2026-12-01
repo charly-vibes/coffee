@@ -6,6 +6,7 @@ cada módulo conserva el código original verbatim; los nombres compartidos
 viajan por _link() (mismo patrón que viz_fpa_common) y el estado mutable
 por usage_state.
 """
+import csv
 import sys
 from pathlib import Path
 
@@ -69,6 +70,63 @@ def cargar_charges(path=None):
                 raise ValueError(err)
             total = round(total + _apply_charge(by_month, p2p, provider, e), 2)
     return by_month, total, p2p
+
+
+def channel_reported_by_month(monthly_dicts=None):
+    """coffe-98w: coste REPORTADO por canal y mes, desde los exports crudos
+    del proveedor (CHANNEL_REPORTED_EXPORTS — evidencia archivada por mes,
+    misma convención ak/ryan/archive/catitas que el resto de la evidencia).
+
+    Para cada (canal, mes) emite lado a lado (el delta queda visible, no
+    horneado en silencio en el shadow price):
+    - reported_cost: suma de cost_total del export (provenance *reported*)
+    - imputed_counterfactual_cost: lo que la ruta genérica host-blind
+      (estimate_cost_host_blind sobre los tokens del export) imputaría —
+      el sesgo del mapeo por model id que ignora el host.
+    - cost_effective_tracker: coste efectivo que el propio tracker emite
+      para el canal-mes (lado pipeline, ya host-aware), si se pasa
+      monthly_dicts.
+    - source / generations / tolerance_pct: trazabilidad del record.
+
+    Export ausente/ilegible → entrada con razón *unavailable* (no crashea:
+    el canal nunca inventa un reported falso, FPA-008).
+    """
+    out = {}
+    for (provider, mes), path in CHANNEL_REPORTED_EXPORTS.items():
+        entry = {"source": str(path), "tolerance_pct": 0.5}
+        try:
+            total = 0.0
+            imputed = 0.0
+            gens = 0
+            first_day = date(int(mes[:4]), int(mes[5:7]), 1)
+            with open(path, newline="") as f:
+                for r in csv.DictReader(f):
+                    if (r.get("created_at") or "")[:7] != mes:
+                        continue
+                    gens += 1
+                    total += float(r.get("cost_total") or 0)
+                    # counterfactual host-blind: fresh = prompt − cached
+                    prompt = int(r.get("tokens_prompt") or 0)
+                    cached = int(r.get("tokens_cached") or 0)
+                    comp = int(r.get("tokens_completion") or 0)
+                    fam, ver = model_details(
+                        r.get("model_permaslug") or "unknown")
+                    imputed += estimate_cost_host_blind(
+                        (max(prompt - cached, 0), comp, cached, 0),
+                        (fam, ver), first_day)
+            entry.update(reported_cost=round(total, 4), generations=gens,
+                         imputed_counterfactual_cost=round(imputed, 2))
+        except (OSError, ValueError, csv.Error) as e:
+            entry.update(reported_cost=None, generations=None,
+                         imputed_counterfactual_cost=None,
+                         reason=f"unavailable: export ilegible ({e})")
+        if monthly_dicts:
+            side = ((monthly_dicts.get(mes, {}) or {}).get("providers")
+                    or {}).get(provider) or {}
+            entry["cost_effective_tracker"] = round(
+                float(side.get("cost_effective", 0.0) or 0), 8)
+        out.setdefault(provider, {})[mes] = entry
+    return out
 
 
 def _recon_tools(charges_by_month, monthly_dicts):
