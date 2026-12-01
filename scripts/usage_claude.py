@@ -59,11 +59,26 @@ def _json_line(line):
         return None
 
 
-def _claude_excluded_row(proj, projects_dir):
-    # FPA-141: registrar lo excluido, no descartarlo en silencio
+def _claude_excluded_row(proj, projects_dir, skipped):
+    # FPA-141: registrar lo excluido, no descartarlo en silencio.
+    # coffe-c15.6: mismas unidades que in-scope — parse real de los
+    # *.jsonl excluidos (_claude_file_rows con rows locales y kinds=None,
+    # ventana incluida) → interacciones que el parser habría emitido y su
+    # costo estimado. files separa el conteo de archivos; antes
+    # interactions mentía con len(*.jsonl). El costo es el estimado
+    # pay-per-token: el cache de costos excluye proyectos fuera de scope
+    # (_claude_cache_summary), no hay valor *reported* que mergear.
+    rows_x = []
+    files = 0
+    for f in (projects_dir / proj).glob("*.jsonl"):
+        files += 1
+        _claude_file_rows(f, proj, (rows_x, None, skipped))
     return {"project": proj, "tool": "claude-cli",
-            "interactions": len(list((projects_dir / proj).glob("*.jsonl"))),
-            "cost_effective": None, "timestamp": None}
+            "files": files,
+            "interactions": len(rows_x),
+            "cost_effective": sum((r.get("cost_effective") or 0)
+                                  for r in rows_x),
+            "timestamp": None}
 
 
 def _claude_user_kinds(ts, kinds):
@@ -202,7 +217,8 @@ def _claude_jsonl_rows(skipped, kinds, excluded_rows):
             continue
         proj = pd.name
         if not is_charly(proj):
-            excluded_rows.append(_claude_excluded_row(proj, projects_dir))
+            excluded_rows.append(_claude_excluded_row(proj, projects_dir,
+                                                      skipped))
             continue
         for f in pd.glob("*.jsonl"):
             _claude_file_rows(f, proj, (rows, kinds, skipped))

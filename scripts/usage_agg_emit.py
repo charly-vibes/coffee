@@ -130,24 +130,51 @@ def _agg_concurrency(hour_projects, switches_by_day, sessions):
 
 
 def _agg_excl_n(e):
-    # fila completa (1 interacción) o resumen por proyecto (contador)
+    # fila completa (1 interacción, fixtures sin interactions) o
+    # resumen por proyecto/archivo con interacciones reales (coffe-c15.6)
     return e["interactions"] if e.get("interactions") is not None else 1
 
 
 def _agg_filtered_out(excluded, hourly):
     # --- FPA-141: excluidos por el filtro charly ---
+    # coffe-c15.6: unidades consistentes. "interactions" cuenta lo que el
+    # parser habría emitido (turnos assistant / llamadas facturadas), NO
+    # archivos ni sesiones; "files" (presente solo si algún extractor lo
+    # reporta) separa el conteo de archivos. by_tool SUMA entre filas del
+    # mismo tool (una fila por proyecto/archivo excluido — el dict
+    # comprehension viejo pisaba repetidos). El share usa el mismo
+    # denominador que el resto del reporte: in-scope (hourly) + excluidos,
+    # ambos en interacciones.
     excluded = excluded or []
-    filtered_interactions = sum(_agg_excl_n(e) for e in excluded)
-    filtered_cost = sum(
-        (e.get("cost_effective") or 0) * _agg_excl_n(e) for e in excluded
-        if e.get("cost_effective") is not None)
+    ns = [_agg_excl_n(e) for e in excluded]
+    filtered_interactions = sum(n for n in ns if n)
+    by_tool = Counter()
+    for e, n in zip(excluded, ns):
+        if n:
+            by_tool[e.get("tool", "?")] += n
+    costs = [e["cost_effective"] for e in excluded
+             if e.get("cost_effective") is not None]
+    sin_costo = sorted({e.get("tool", "?") for e, n in zip(excluded, ns)
+                        if n and e.get("cost_effective") is None})
     total_all = sum(b.interactions for b in hourly.values()) + filtered_interactions
-    return {
+    out = {
         "interactions": filtered_interactions,
-        "cost_effective": round(filtered_cost, 2) if filtered_cost else 0.0,
-        "by_tool": dict(Counter({e.get("tool", "?"): _agg_excl_n(e)
-                                 for e in excluded})),
+        # coffe-c15.6: costo real de lo excluido cuando el extractor lo
+        # produce por fila; None (con cost_reason, FPA-008: nunca 0.0 fake)
+        # si hay interacciones excluidas sin costo calculable; 0.0 solo si
+        # no hay nada excluido o todo lo excluido cuesta exactamente 0.
+        "cost_effective": (round(sum(costs), 2) if costs
+                           else (None if filtered_interactions else 0.0)),
+        "by_tool": dict(by_tool),
         "share": round(filtered_interactions / total_all, 4) if total_all else 0.0,
     }
+    if any(e.get("files") is not None for e in excluded):
+        out["files"] = sum(e["files"] for e in excluded
+                           if e.get("files") is not None)
+    if sin_costo:
+        out["cost_reason"] = ("costo no calculado por fila para: "
+                              + ", ".join(sin_costo)
+                              + " (el scan del extractor no produce costo)")
+    return out
 
 usage_state._link(globals())

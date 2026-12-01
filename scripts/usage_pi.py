@@ -212,10 +212,41 @@ class _PiFileParser:
         return self
 
 
+def _pi_excluded_row(proj, sd, skipped):
+    """coffe-c15.6: proyecto Pi fuera del scope charly (FPA-141) →
+    fila-resumen con las MISMAS unidades que las filas in-scope. Se parsea
+    cada *.jsonl con el mismo _PiFileParser (kinds=None: no contamina los
+    contadores in-scope) y se cuentan los turnos assistant que el parser
+    habría emitido (ventana incluida, coffe-snj) + su costo efectivo real.
+    files separa el conteo de archivos; interactions el de interacciones —
+    antes interactions mentía con len(*.jsonl) (archivos, no turnos)."""
+    files = 0
+    rows_x = []
+    for f in sd.glob("*.jsonl"):
+        files += 1
+        parser = _PiFileParser((f.name, proj, rows_x, None))
+        try:
+            parser.run(f)
+        except (json.JSONDecodeError, OSError, ValueError, TypeError, KeyError) as e:
+            _record_skipped(skipped, "pi", f.name, e)
+    return {"project": proj, "tool": "pi",
+            "files": files,
+            "interactions": len(rows_x),
+            "cost_effective": sum((r.get("cost_effective") or 0)
+                                  for r in rows_x),
+            "timestamp": None}
+
+
 def extract_pi(skipped=None, kinds=None, excluded=None, sessions_dir=None):
     """Extrae sesiones Pi. kinds/excluded como en extract_claude
     (FPA-140/141). Devuelve (rows, excluded_rows). sessions_dir permite
-    tests con tmpdir (coffe-8t8)."""
+    tests con tmpdir (coffe-8t8).
+
+    coffe-c15.6: lo excluido son los proyectos fuera del filtro charly
+    (~/.pi/agent/sessions/<proj> con proj no in-scope); NO entran al
+    reporte pero se registran en excluded_rows con unidades reales —
+    interacciones parseadas (no archivos) y costo por fila, ver
+    _pi_excluded_row."""
     rows = []
     excluded_rows = []
     sessions_dir = sessions_dir or (PI_DIR / "sessions")
@@ -226,9 +257,7 @@ def extract_pi(skipped=None, kinds=None, excluded=None, sessions_dir=None):
             continue
         proj = sd.name
         if not is_charly(proj):
-            excluded_rows.append({"project": proj, "tool": "pi",
-                                  "interactions": len(list(sd.glob("*.jsonl"))),
-                                  "cost_effective": None, "timestamp": None})
+            excluded_rows.append(_pi_excluded_row(proj, sd, skipped))
             continue
         for f in sd.glob("*.jsonl"):
             parser = _PiFileParser((f.name, proj, rows, kinds))

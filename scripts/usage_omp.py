@@ -149,10 +149,15 @@ def _omp_skip(f, e, skipped):
 
 
 def _omp_excluded_row(cwd, sd_name, calls):
-    # FPA-141: registrar lo excluido, no descartarlo en silencio
+    # FPA-141: registrar lo excluido, no descartarlo en silencio.
+    # coffe-c15.6: interactions ya son llamadas facturadas reales del scan
+    # (nunca archivos); files=1 porque la fila es por archivo de sesión.
+    # cost_effective queda None con razón en filtered_out.cost_reason
+    # (FPA-008): _omp_scan no calcula costo por llamada.
     return {
         "project": amp_proj_from_uri(cwd) or clean_proj_name(sd_name),
         "tool": "omp",
+        "files": 1,
         "interactions": len(calls),
         "cost_effective": None,
         "timestamp": None,
