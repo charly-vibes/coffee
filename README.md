@@ -25,7 +25,7 @@ de los últimos meses.
 | `scripts/site_theme.py` | Tokens del tema compartido del sitio ("Corporate Infographics™ 1996"): única fuente de la paleta/tipografía para viz-fpa, viz-index y viz-gantt. También emite `back_link()`: chip "← Volver al índice" que todos los dashboards/guía insertan al inicio (absolute, sin desplazar el primer viewport) y cuyo guard vive en `tests/test_site_nav.py`. |
 | `scripts/viz-index.py` | Genera `index.html`: entrada del sitio en Pages (estética 90s-corporate). Enlaza TODOS los dashboards publicados (fpa, guía, Gantt, contexto, ddl — guard anti-huérfanos en `tests/test_site_nav.py`). Deriva las cifras del marquee y la fecha de actualización del reporte, así el índice nunca queda stale. Se regenera en el deploy de CI. |
 | `scripts/viz-ctx.py` | Genera `data/context-dashboard.html`: dashboard de contexto de sesiones Pi (epic add-context-dashboard). Vistas: Distribución (histograma del pico + banda p50-p99 sobre el set limpio), Composición (share por fuente global y en sesiones >100k), Tiempo (mes×modelo, meses parciales con días FPA-041), Coste (split in/out/cache; claude-cli aparte con provenance *subscription*, sin suma combinada), Ley de crecimiento (scatter pico vs turnos con pendiente OLS) y Patologías (outliers con razón, FPA-008). SVG inline sin librerías, tabs + deep-link por hash, export CSV/SVG; `--check-docs` verifica el bloque CTX-DOCS del README. |
-| `scripts/update-readme-docs.py` | Refresca el bloque CHECK-DOCS del README con las cifras del reporte actual. Reutiliza `expected_doc_figures()` de `viz-fpa.py` (FPA-143) vía importlib — misma fuente que `--check-docs`, así el bloque nunca diverge. Lo usa el nightly; también a mano tras regenerar el reporte. |
+| `scripts/update-readme-docs.py` | Refresca los bloques CHECK-DOCS y CTX-DOCS del README con las cifras del reporte actual y deriva del disco la columna Tamaño de la tabla de datos generados (coffe-c15.11: match por ruta, formato humano tipo 6.8M). Reutiliza `expected_doc_figures()` de `viz-fpa.py` (FPA-143) vía importlib — misma fuente que `--check-docs`, así el bloque nunca diverge. Lo usa el nightly; también a mano tras regenerar el reporte. |
 | `scripts/agent-metrics-tracker.py` | **Tracker de comportamiento del agente.** Lee turnos con timestamp de `~/.pi/agent/sessions` y `~/.claude/projects`, reconstruye *tareas* (un prompt abre tarea, el siguiente la cierra) y emite `data/agent_metrics.json` (schema `specs/agent-metrics.schema.json`): serie diaria (prompts, turnos, segundos de agente, abortos, errores, reintentos), series compactas por tarea para percentiles exactos por ventana, y panel de repos git (primer commit + días/commits por mes). Escanea `agent_behavior.repo_roots` del config (local, sin GITHUB_TOKEN). `--validate` valida contra el schema. |
 | `scripts/viz-agent.py` | Genera `data/agent-dashboard.html`: **Comportamiento del agente** (flags: `--update-docs` refresca el bloque AGENT-DOCS del README, `--check-docs` lo verifica), las métricas del talk de Ronacher con el mismo selector de período del dashboard FPA (todo/YTD/año/trimestre/mes/rango contiguo pre-calculados en Python; el JS solo elige). Muestra prompts/día, duración de tarea P50/P90/P99, tiempo activo del agente (y horas de reloj), abortos/errores/reintentos, por modelo, repos creados/mantenidos y escala de automatización, con provenance por cifra y cobertura por fuente. |
 | `scripts/nightly-update.sh` | **Job nocturno**: regenera reporte + Gantt + dashboard de contexto + dashboard FPA + guía + índice, sincroniza el CHECK-DOCS del README y, si hay cambios, commitea y pushea (deploy a Pages sale del push vía CI). Corre vía systemd user timer `coffee-nightly.timer` (03:30, `Persistent=true`). `--no-push` para probar sin tocar git. |
@@ -33,9 +33,6 @@ de los últimos meses.
 
 ### Datos generados
 
-| Archivo | Tamaño | Contenido |
-|---------|--------|-----------|
-| `data/usage_report_v3.json` | 1.0M | **Reporte principal.** Interacciones del scope in-scope (charly/sk/ak, coffe-vp8). Incluye hourly, daily, monthly, projects, sessions, skills, commands, multitasking, project_daily (matriz para el Gantt), energía estimada por modelo (coffe-7mj, *assumed*) y context_metrics por sesión de Pi (epic add-context-dashboard: pico por segmento de compactación, atribución de chars por fuente, models_turns, coste por sesión con null con razón; estimación chars/chars_per_token — *assumed*, default 4, subestima ~25% el contexto real: español/código ~3 chars/token; ver ratio de validación en context_metrics.meta). Última regeneración: ver CHECK-DOCS. |
 Jerarquía del sitio (coffe-gen.5): el dashboard principal es **Uso y
 costos de IA** (`data/fpa-dashboard.html`); el dashboard de insights
 (`data/dashboard.html`, antes generado por `scripts/viz-dashboard.py`)
@@ -48,19 +45,19 @@ los cuida `tests/test_site_nav.py`.
 
 | Archivo | Tamaño | Contenido |
 |---------|--------|-----------|
-| `data/usage_report_v3.json` | 1.0M | **Reporte principal.** Interacciones del scope in-scope (charly/sk/ak, coffe-vp8). Incluye hourly, daily, monthly, projects, sessions, skills, commands, multitasking, project_daily (matriz para el Gantt), energía estimada por modelo (coffe-7mj, *assumed*) y context_metrics por sesión de Pi (epic add-context-dashboard: pico por segmento de compactación, atribución de chars por fuente, models_turns, coste por sesión con null con razón; estimación chars/chars_per_token — *assumed*, default 4, subestima ~25% el contexto real: español/código ~3 chars/token; ver ratio de validación en context_metrics.meta). Última regeneración: ver CHECK-DOCS. |
-| `data/fpa-dashboard.html` | 1.7M | **Dashboard principal — Uso y costos de IA.** Resumen ejecutivo, KPIs, presupuestos, bridge precio-volumen-mix (con selector de mes), forecast, alertas, economía de suscripción, patrones de uso. 7 vistas (una a la vez a todo ancho, tabs + deep-link por hash; Resumen, Costo, Desglose, Modelos — scorecard de cohorte con veredicto de la regla de decisión, coffe-dnx.6/8) + selector de periodo; export CSV/SVG; share-URL; disclosure por defecto solo en la sección primaria de cada vista; marginalia con guía a 4 niveles. En <https://charly-vibes.github.io/coffee/data/fpa-dashboard.html>. |
-| `data/context-dashboard.html` | ~7K | **Dashboard de contexto** (Pi-only): distribución del pico por sesión, composición por fuente, tiempo mes×modelo, coste, ley de crecimiento y patologías. En <https://charly-vibes.github.io/coffee/data/context-dashboard.html>. |
-| `data/fpa-guide.html` | — | **Guía de análisis.** Los 22 análisis del dashboard explicados a 4 niveles (ELI5 → experto), en español, con grounding verificado por `--check-docs`. En <https://charly-vibes.github.io/coffee/data/fpa-guide.html>. |
-| `data/gantt-multitasking.html` | 41K | **Visualización Gantt.** Actividad por proyecto/día, fila de concurrencia diaria, toggle interacciones/presencia, tooltips. Abrir en navegador (o en <https://charly-vibes.github.io/coffee/data/gantt-multitasking.html>). |
+| `data/usage_report_v3.json` | 10.5M | **Reporte principal.** Interacciones del scope in-scope (charly/sk/ak, coffe-vp8). Incluye hourly, daily, monthly, projects, sessions, skills, commands, multitasking, project_daily (matriz para el Gantt), energía estimada por modelo (coffe-7mj, *assumed*) y context_metrics por sesión de Pi (epic add-context-dashboard: pico por segmento de compactación, atribución de chars por fuente, models_turns, coste por sesión con null con razón; estimación chars/chars_per_token — *assumed*, default 4, subestima ~25% el contexto real: español/código ~3 chars/token; ver ratio de validación en context_metrics.meta). Última regeneración: ver CHECK-DOCS. |
+| `data/fpa-dashboard.html` | 11.8M | **Dashboard principal — Uso y costos de IA.** Resumen ejecutivo, KPIs, presupuestos, bridge precio-volumen-mix (con selector de mes), forecast, alertas, economía de suscripción, patrones de uso. 7 vistas (una a la vez a todo ancho, tabs + deep-link por hash; Resumen, Costo, Desglose, Modelos — scorecard de cohorte con veredicto de la regla de decisión, coffe-dnx.6/8) + selector de periodo; export CSV/SVG; share-URL; disclosure por defecto solo en la sección primaria de cada vista; marginalia con guía a 4 niveles. En <https://charly-vibes.github.io/coffee/data/fpa-dashboard.html>. |
+| `data/context-dashboard.html` | 348K | **Dashboard de contexto** (Pi-only): distribución del pico por sesión, composición por fuente, tiempo mes×modelo, coste, ley de crecimiento y patologías. En <https://charly-vibes.github.io/coffee/data/context-dashboard.html>. |
+| `data/fpa-guide.html` | 37K | **Guía de análisis.** Los 22 análisis del dashboard explicados a 4 niveles (ELI5 → experto), en español, con grounding verificado por `--check-docs`. En <https://charly-vibes.github.io/coffee/data/fpa-guide.html>. |
+| `data/gantt-multitasking.html` | 148K | **Visualización Gantt.** Actividad por proyecto/día, fila de concurrencia diaria, toggle interacciones/presencia, tooltips. Abrir en navegador (o en <https://charly-vibes.github.io/coffee/data/gantt-multitasking.html>). |
 | `data/usage_report_v2.json` | 285K | Reporte v2 sin filtrar. 94,115 interacciones (incluye proyectos no-charly). |
-| `data/usage_hourly.json` | 399K | Datos hora a hora de v2 (sin filtrar). |
-| `data/daily_summary.json` | 33K | Resumen diario v2. |
-| `data/tool_timeline.json` | 1.6K | Timeline de herramientas (primera/última vez). |
-| `data/agent_metrics.json` | ~1.0M | **Dataset del comportamiento del agente.** `daily` (prompts/turnos/segundos/abortos/errores/reintentos), `tasks` (series paralelas `day`/`s`/`sp`/`src`/`model`/`f` para percentiles exactos), `repos` (días con commit por mes) y `metadata.coverage` por fuente (pi, claude-cli con y sin señal de aborto; amp/omp/codex fuera con razón). |
-| `data/agent-dashboard.html` | ~230K | **Dashboard Comportamiento del agente.** Métricas del talk de Ronacher por período (prompts/día, P90 de tarea, horas de agente, abortos/reintentos, repos creados/mantenidos, escala) + detalle mensual, tabla por modelo y cobertura de fuentes. En <https://charly-vibes.github.io/coffee/data/agent-dashboard.html>. |
-| `data/ddl_effect.json` | 92K | **Efecto del toolset ddl.** Panel repo × mes (adopción, dosis, recovery, latencia, CI, proxies git, ah findings) + ITS/DiD/dosis-respuesta con provenance por cifra (coffe-q9z). |
-| `data/ddl-dashboard.html` | 73K | **Dashboard ddl.** 6 vistas (adopción, dosis-respuesta, pre/post+DiD, lazo de feedback, errores, calidad) + disclosure de confusores (coffe-31l..46h). En <https://charly-vibes.github.io/coffee/data/ddl-dashboard.html>. |
+| `data/usage_hourly.json` | 398K | Datos hora a hora de v2 (sin filtrar). |
+| `data/daily_summary.json` | 32K | Resumen diario v2. |
+| `data/tool_timeline.json` | 1.5K | Timeline de herramientas (primera/última vez). |
+| `data/agent_metrics.json` | 2.1M | **Dataset del comportamiento del agente.** `daily` (prompts/turnos/segundos/abortos/errores/reintentos), `tasks` (series paralelas `day`/`s`/`sp`/`src`/`model`/`f` para percentiles exactos), `repos` (días con commit por mes) y `metadata.coverage` por fuente (pi, claude-cli con y sin señal de aborto; amp/omp/codex fuera con razón). |
+| `data/agent-dashboard.html` | 568K | **Dashboard Comportamiento del agente.** Métricas del talk de Ronacher por período (prompts/día, P90 de tarea, horas de agente, abortos/reintentos, repos creados/mantenidos, escala) + detalle mensual, tabla por modelo y cobertura de fuentes. En <https://charly-vibes.github.io/coffee/data/agent-dashboard.html>. |
+| `data/ddl_effect.json` | 148K | **Efecto del toolset ddl.** Panel repo × mes (adopción, dosis, recovery, latencia, CI, proxies git, ah findings) + ITS/DiD/dosis-respuesta con provenance por cifra (coffe-q9z). |
+| `data/ddl-dashboard.html` | 107K | **Dashboard ddl.** 6 vistas (adopción, dosis-respuesta, pre/post+DiD, lazo de feedback, errores, calidad) + disclosure de confusores (coffe-31l..46h). En <https://charly-vibes.github.io/coffee/data/ddl-dashboard.html>. |
 
 ### Documentos
 
@@ -72,7 +69,9 @@ los cuida `tests/test_site_nav.py`.
 
 > **Nota:** el boceto de la serie vive en `microdancing/drafts/serie-aprendizaje-6-meses-boceto.md`, no en este repo.
 
-> **Nota de vigencia (2026-09-20):** `usage_report_v3.json` fue regenerado el 2026-09-20 con el periodo hasta septiembre (140,564 interacciones, 40 proyectos; coffe-6i8 arregló el schema: `tokens_by_model` a 2 niveles y `concurrency.reason` nullable). Las cifras de `resumen-datos-v3.md` y de la sección "Estado de los datos" reflejan el snapshot de 2026-06-10 (81,887 interacciones); son históricas, no están actualizadas.
+> **Nota de vigencia (2026-09-20):** `usage_report_v3.json` fue regenerado el 2026-09-20 con el periodo hasta septiembre (140,564 interacciones, 40 proyectos; coffe-6i8 arregló el schema: `tokens_by_model` a 2 niveles y `concurrency.reason` nullable). Las cifras de `resumen-datos-v3.md` y del apartado "Snapshot histórico
+(2026-06-10)" reflejan ese snapshot (81,887 interacciones); son históricas,
+no están actualizadas.
 
 Los JSON en `data/` son **derivados**: la fuente son los logs locales de cada herramienta (`~/.claude`, `~/.pi/agent`, `~/.amp`), que no están versionados. En una máquina sin esos logs el tracker no produce datos reales (ver guard en `main()`).
 
@@ -143,7 +142,7 @@ Notas de reproducibilidad entre máquinas:
 
 ### Regeneración nocturna (coffe-nly1)
 
-`scripts/nightly-update.sh` corre el pipeline completo de regeneración (tracker → Gantt → dashboard → guía → index → README) y pushea a `main` si hay cambios; `scripts/update-readme-docs.py` refresca el bloque CHECK-DOCS del README reutilizando `expected_doc_figures()` de `viz-fpa.py` (única fuente del formato). Corre vía timer de systemd user (`coffee-nightly.timer`, diario 03:30, `Persistent=true`), instalado en `~/.config/systemd/user/`. Logs: `journalctl --user -u coffee-nightly.service`. Flag `--no-push` para correr sin commit/push.
+`scripts/nightly-update.sh` corre el pipeline completo de regeneración (tracker → Gantt → dashboard → guía → index → README) y pushea a `main` si hay cambios; `scripts/update-readme-docs.py` refresca los bloques CHECK-DOCS/CTX-DOCS del README reutilizando `expected_doc_figures()` de `viz-fpa.py` (única fuente del formato) y deriva del disco la columna Tamaño de la tabla de datos generados. Corre vía timer de systemd user (`coffee-nightly.timer`, diario 03:30, `Persistent=true`), instalado en `~/.config/systemd/user/`. Logs: `journalctl --user -u coffee-nightly.service`. Flag `--no-push` para correr sin commit/push.
 
 ### GitHub Pages
 
@@ -167,6 +166,13 @@ real pagado según el ledger `data/charges.json` (*reported*, FPA-003;
 coffe-a31.2/3). Ambos números no se suman entre sí (FPA-002): efectivo
 es la estimación del tracker, cash es la factura real de los proveedores
 y difieren porque las cuotas implícitas son un calendario, no un gasto.
+
+Alcance de `metadata.charges_total_real` (coffe-c15.11): es el **total
+acumulado del ledger** `data/charges.json` desde su primer asiento
+($1,716.72 — incluye ~$200 de cargas anteriores al inicio del reporte,
+2025-12-23); el cash del **período del reporte** es el `Cash real (ledger)`
+del bloque CHECK-DOCS ($1,516.72). Mismo ledger, ventanas distintas: no
+son la misma cifra ni se recalculan una desde la otra.
 
 ### Energía estimada (coffe-7mj)
 
@@ -290,14 +296,17 @@ exponen cwd por sesión); `openspec` sin CI upstream (mirror local sin
 remote, 404 → missing). Cache en `data/cache/` (gh_runs, gh_topics,
 terapia_errors, ah_findings) — TTL 7 días.
 
-### ✅ Extraído y documentado
+### Snapshot histórico (2026-06-10)
+
+Cifras del primer análisis cerrado (enero–junio 2026); el dataset vivo ya
+las supera — ver CHECK-DOCS y la nota de vigencia más abajo.
 
 - **81,887 interacciones** de enero 11 a junio 10 (solo charly)
-- **4 fuentes:** Claude CLI, Pi (Codex + Gemini CLI + OpenRouter), Amp, Codex CLI standalone (coffe-2sy)
+- **5 fuentes:** Claude CLI, Pi (Codex + Gemini CLI + OpenRouter), Amp, Codex CLI standalone (coffe-2sy), omp (`~/.omp/agent/sessions`, agregada el 2026-11-11)
 - **Filtro in-scope (coffe-vp8):** incluye repos de los tres orgs — charly, sk- y ak- (excluye phorma, ~/Downloads, etc.)
 - **Mensual:** enero (929 Amp), febrero (719), marzo (263), abril (20,671), mayo (57,647), junio (1,658)
 - **Modelos:** Sonnet 4.6 (~55K), Opus 4.6/4.7 (~12K), GPT-5.4 (~9K), GPT-5.5 (~3K), Gemini 3 Pro (~500), DeepSeek V4 (~400)
-- **Herramientas:** claude-cli, codex, gemini-cli, openrouter, amp, copilot
+- **Herramientas (extractores actuales, coffe-c15.11):** claude-cli, pi, amp, codex standalone, omp
 - **Costo efectivo:** $3,160.94
 - **Costo real (estimado):** $65.58 (con suscripciones)
 - **1,884 sesiones:** 48% cortas (1-10 turns), 18% autónomas (con Agent)
@@ -369,11 +378,18 @@ ambas requeridas):
   sub_cost y tokens (`in`/`out`/`cache_read`/`cache_write`) por proyecto y
   día. Sparse: solo días con actividad. El rollup mensual cuadra con
   `project_monthly` (testeado); la suma del día cuadra con el bucket
-  `daily` global.
-- **`session_spend[]`** — una fila por sesión in-scope: `session_id`
-  (stem del archivo — el archivo ES la sesión en pi/claude/codex; el hilo
-  en amp), `project`, `day`, `start`/`end`, `source`, `model` (o `mixed`),
-  `n_interactions`, costes y tokens. Coste ausente → `null` +
+  `daily` global (coffe-c15.10: `daily[].cost_real` es **tracker-only**,
+  sin fees de suscripción — el coste del día no incluye el calendario de
+  cuotas y la invariante mensual es
+  `monthly.cost_real == sum(daily.cost_real) + subscription_fees`,
+  testeada; diario y mensual no cuadran sin sumar los fees).
+- **`session_spend[]`** — una fila por sesión nativa in-scope (coffe-c15.9:
+  no se parte ni se fusiona): `session_id` (stem del archivo — el archivo
+  ES la sesión en pi/claude/codex; el hilo en amp), `day`, `start`/`end`,
+  `source`, `model` (o `mixed`), `n_interactions`, costes y tokens. Un
+  hilo que tocó varios repos lleva `project: "mixed"` y un desglose
+  `projects` por repo (interacciones/costes/tokens) — no se inventan filas
+  por repo. Coste ausente → `null` +
   `cost_reason` (misma cadena canónica de context_metrics), nunca 0 fake.
   `session_id_fallback: true` cuando el log no trae identificador nativo
   (claude_cache_only: hash de reserva).

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Refresca los bloques CHECK-DOCS y CTX-DOCS del README con las cifras del
-reporte actual.
+reporte actual y deriva del disco la columna Tamaño de la tabla de datos
+generados (coffe-c15.11: match por ruta de archivo, formato humano tipo
+6.8M — así los tamaños no vuelven a quedar stale tras una regeneración).
 
 Reutiliza `expected_doc_figures()` de `scripts/viz-fpa.py` vía importlib —
 misma función que valida `--check-docs` (FPA-143), así el bloque queda
@@ -59,32 +61,95 @@ def _update_ctx_block(text: str, report) -> tuple[str, bool]:
     return text, False
 
 
+DATA_ROW = re.compile(r"^\| `([^`]+)` \|([^|]*)\|")
+SIZE_CELL = re.compile(r"[~≤≥]?\s*[\d.]+\s*[BKMG]?B?|—|-")
+
+
+def _human_size(n: int) -> str:
+    """Bytes → formato humano tipo 6.8M (unidades binarias, 1 decimal en M
+    y en K sub-10; sobre 10K se redondea a entero, como en el README)."""
+    if n >= 1024 * 1024:
+        return f"{n / (1024 * 1024):.1f}M"
+    if n >= 10 * 1024:
+        return f"{n / 1024:.0f}K"
+    if n >= 1024:
+        return f"{n / 1024:.1f}K"
+    return f"{n}B"
+
+
+def _refresh_data_table_sizes(text: str) -> tuple[str, bool]:
+    """Reescribe la columna Tamaño de la tabla de datos generados
+    (coffe-c15.11) matcheando cada fila por la ruta del archivo. Solo toca
+    filas de 3 columnas (Archivo | Tamaño | Contenido) con ruta `data/`
+    existente en disco: las tablas de 2 columnas (scripts, documentos — la
+    celda 2 ahí es prosa, no Tamaño) y los archivos ausentes (checkout sin
+    derivados) quedan como están. Idempotente: si nada cambió, no escribe.
+    """
+    lines = text.split("\n")
+    changed = False
+    for i, line in enumerate(lines):
+        if line.count("|") < 4:
+            continue  # tabla de 2 columnas (Archivo | Contenido): sin Tamaño
+        m = DATA_ROW.match(line)
+        if not m:
+            continue
+        rel = m.group(1)
+        if not rel.startswith("data/"):
+            continue  # tabla de scripts: la celda 2 es Propósito, no Tamaño
+        path = ROOT / rel
+        if not path.is_file():
+            continue
+        size = _human_size(path.stat().st_size)
+        cells = line.split("|")
+        if not SIZE_CELL.fullmatch(cells[2].strip()):
+            continue  # celda 2 con prosa: no es una tabla con Tamaño
+        if cells[2].strip() == size:
+            continue  # ya estaba en sync
+        cells[2] = f" {size} "
+        lines[i] = "|".join(cells)
+        changed = True
+    return "\n".join(lines), changed
+
+
 def main() -> int:
     report = json.loads(REPORT.read_text())
     viz_fpa = load_viz_fpa()
     expected = viz_fpa.expected_doc_figures(report)
 
-    block = "\n" + "".join(f"- {k}: {v}\n" for k, v in expected.items())
     text = README.read_text()
     if viz_fpa.DOC_BEGIN not in text or viz_fpa.DOC_END not in text:
         print("README sin bloque CHECK-DOCS; no se toca", file=sys.stderr)
         return 1
+
+    # Tamaños derivados del disco (coffe-c15.11), antes de los bloques.
+    text, sizes_changed = _refresh_data_table_sizes(text)
+
+    block = "\n" + "".join(f"- {k}: {v}\n" for k, v in expected.items())
     new_text = re.sub(
         re.escape(viz_fpa.DOC_BEGIN) + r".*?" + re.escape(viz_fpa.DOC_END),
         lambda m: viz_fpa.DOC_BEGIN + block + viz_fpa.DOC_END,
         text, flags=re.S)
-    changed = new_text != text
+    changed = False
+    if new_text != text:
+        print("README: bloque CHECK-DOCS actualizado")
+        text = new_text
+        changed = True
+    else:
+        print("README: bloque CHECK-DOCS ya estaba en sync")
     # CTX-DOCS (coffe-v5f): cifras de contexto desde viz-ctx.py
     try:
-        new_text, ctx_changed = _update_ctx_block(new_text, report)
+        new_text, ctx_changed = _update_ctx_block(text, report)
+        text = new_text
         changed = changed or ctx_changed
     except (OSError, ValueError) as e:
         print(f"aviso: CTX-DOCS no actualizado: {e}", file=sys.stderr)
+    if sizes_changed:
+        print("README: tamaños de la tabla de datos actualizados")
+        changed = True
     if changed:
-        README.write_text(new_text)
-        print("README: bloque CHECK-DOCS actualizado")
-    elif not changed:
-        print("README: bloque CHECK-DOCS ya estaba en sync")
+        README.write_text(text)
+    else:
+        print("README: ya estaba en sync")
     return 0
 
 
