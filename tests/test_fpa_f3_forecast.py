@@ -10,6 +10,7 @@ viven en tests/test_fpa_f2.py.
 import importlib.util
 import json
 import unittest
+from datetime import date
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -171,6 +172,84 @@ class TestForecast(_ForecastBase):
         a = viz.apply_scenario(fc, 0.0, 0.0, fc["default_plan"])
         b = viz.apply_scenario(fc, 0.5, 0.0, fc["default_plan"])
         self.assertNotAlmostEqual(a["rows"][0]["eff"], b["rows"][0]["eff"])
+
+
+class TestNotionalLaneForecast(unittest.TestCase):
+    """coffe-9of8: lane notional (monthly_fee null) queda fuera del
+    cash-forecast — ni primary ni fallback ni plan; nunca TypeError."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.vizf = f2._load("viz_fpa_forecast_f3", "scripts/viz_fpa_forecast.py")
+
+    @staticmethod
+    def _cfg_notional():
+        return {"subscriptions": {
+            "claude-cli": [{"start": "2026-01-01", "end": "2026-02-01",
+                            "label": "Max", "monthly_fee": 100}],
+            "qwen-token-plan-individual": [
+                {"start": "2026-01-01", "end": "2027-01-01",
+                 "label": "Token Plan Individual (notional)",
+                 "monthly_fee": None, "notional": True}],
+        }}
+
+    def test_primary_tool_no_elige_notional(self):
+        """La lane notional está activa al cierre y termina más tarde que
+        cualquier suscripción real: primary = la de cuota numérica."""
+        cfg = self._cfg_notional()
+        self.assertEqual("claude-cli", self.vizf._primary_tool(cfg, date(2026, 1, 15)))
+
+    def test_fallback_tool_no_elige_notional(self):
+        """El fin de la lane notional (2027-01-01) es el más tardío del
+        calendario: igual no compite como última suscripción vigente."""
+        cfg = self._cfg_notional()
+        self.assertEqual("claude-cli", self.vizf._fallback_tool(cfg))
+
+    def test_fallback_tool_solo_notional_devuelve_none(self):
+        """Calendario sin ninguna cuota numérica: None, no TypeError."""
+        cfg = {"subscriptions": {"qwen-token-plan-individual": [
+            {"start": "2026-01-01", "end": "2027-01-01",
+             "label": "Token Plan Individual (notional)",
+             "monthly_fee": None, "notional": True}]}}
+        self.assertIsNone(self.vizf._fallback_tool(cfg))
+
+    def test_planes_no_incluyen_fee_null(self):
+        """Ninguna entrada con monthly_fee null entra a plans como
+        escenario de forecast; las cuotas de plans son numéricas."""
+        cfg = {"subscriptions": {"qwen-token-plan-individual": [
+            {"start": "2026-01-01", "end": "2026-02-01",
+             "label": "Token Plan Individual (notional)",
+             "monthly_fee": None, "notional": True},
+            {"start": "2026-02-01", "end": "2026-03-01",
+             "label": "Token Plan Individual", "monthly_fee": 20}]}}
+        primary, plans, default_plan = self.vizf._plan_entries(cfg, date(2026, 2, 15))
+        self.assertEqual("qwen-token-plan-individual", primary)
+        self.assertTrue(plans)
+        for p in plans:
+            self.assertIsInstance(p["fee"], (int, float))
+        self.assertNotIn("Token Plan Individual (notional)",
+                         {p["label"] for p in plans})
+
+    def test_default_plan_no_apunta_a_notional_activa(self):
+        """La entrada activa al cierre es la notional: default no puede
+        apuntar a su key (ausente de plans); cae al plan priced o None."""
+        cfg = {"subscriptions": {"qwen-token-plan-individual": [
+            {"start": "2026-01-01", "end": "2026-02-01",
+             "label": "Token Plan Individual (notional)",
+             "monthly_fee": None, "notional": True},
+            {"start": "2026-02-01", "end": "2026-03-01",
+             "label": "Token Plan Individual", "monthly_fee": 20}]}}
+        # cierre dentro de la entrada notional (2026-01-15): activa pero
+        # sin cuota ⇒ no default a "qwen-token-plan-individual:0"
+        _, plans, default_plan = self.vizf._plan_entries(cfg, date(2026, 1, 15))
+        priced_keys = {p["key"] for p in plans
+                       if isinstance(p["fee"], (int, float))}
+        self.assertNotEqual("qwen-token-plan-individual:0", default_plan)
+        if priced_keys:
+            self.assertIn(default_plan, priced_keys)
+        # cierre dentro de la entrada priced (2026-02-15): default a ella
+        _, plans2, default_plan2 = self.vizf._plan_entries(cfg, date(2026, 2, 15))
+        self.assertIn(default_plan2, {p["key"] for p in plans2})
 
 
 class TestRenderF3(unittest.TestCase):

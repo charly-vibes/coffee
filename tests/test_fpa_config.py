@@ -184,6 +184,41 @@ class TestValidateConfig(unittest.TestCase):
         cfg["taxonomy"]["rules"] = [{"category": "x"}, {"match": "^y"}]
         self.assertTrue(any("rules" in e for e in fpa_config.validate_config(cfg)))
 
+    def test_monthly_fee_null_solo_con_notional(self):
+        """coffe-9of8: monthly_fee null solo se acepta con el marker
+        notional: true; sin él la combinación es un error distinto."""
+        entry = {"start": "2026-11-01", "end": "2026-11-30",
+                 "label": "Token Plan (notional, créditos)",
+                 "monthly_fee": None}
+
+        # con marker → válido (lane notional-unpriced)
+        cfg = _cfg()
+        cfg["subscriptions"]["qwen-token-plan-individual"] = [dict(entry, notional=True)]
+        self.assertEqual([], fpa_config.validate_config(cfg))
+
+        # null sin marker → error distinto del de fee no numérico
+        cfg = _cfg()
+        cfg["subscriptions"]["qwen-token-plan-individual"] = [dict(entry)]
+        errors = fpa_config.validate_config(cfg)
+        self.assertTrue(any("monthly_fee null sin notional: true" in e
+                            for e in errors), f"errors: {errors}")
+
+        # fee no numérico (no null) conserva el error original
+        cfg = _cfg()
+        cfg["subscriptions"]["qwen-token-plan-individual"] = [
+            dict(entry, monthly_fee="20")]
+        errors = fpa_config.validate_config(cfg)
+        self.assertTrue(any("monthly_fee inválido" in e for e in errors))
+
+    def test_config_real_notional_qwen_valida(self):
+        """coffe-9of8: el entry qwen-token-plan-individual del config real
+        (monthly_fee null + notional: true) valida sin errores."""
+        cfg = fpa_config.load_fpa_config()
+        entries = cfg["subscriptions"]["qwen-token-plan-individual"]
+        self.assertTrue(entries and entries[0].get("notional") is True)
+        self.assertIsNone(entries[0]["monthly_fee"])
+        self.assertEqual([], fpa_config.validate_config(cfg))
+
     def test_forma_malformada_no_crash(self):
         """Config malformado devuelve errores, nunca excepción."""
         for section, bad in (

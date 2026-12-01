@@ -7,8 +7,10 @@ Parte de la antigua test_fpa_f4.py (coffe-kav.5); el fixture y el config
 viven en tests/test_fpa_f2.py.
 """
 
+import copy
 import importlib.util
 import unittest
+from datetime import date
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -72,6 +74,24 @@ class TestPlanEconomy(unittest.TestCase):
                  if p["tool"] == "claude-cli" and p["start"] == "2026-04-19")
         self.assertEqual(100.0, p["break_even"])
         self.assertAlmostEqual(60.0, p["headroom"], places=1)
+
+    def test_fee_null_no_aporta_al_cash_pricing(self):
+        """coffe-9of8: lane notional sin fee real (monthly_fee null) →
+        precio pro-rateado 0.0 y headroom None, sin TypeError (la lane no
+        aporta al cash pricing)."""
+        self.assertEqual(viz._plan_price_prorated(
+            {"monthly_fee": None}, date(2026, 5, 2), date(2026, 6, 2)), 0.0)
+        cfg = copy.deepcopy(CONFIG)
+        cfg["subscriptions"].setdefault("codex", []).append(
+            {"start": "2026-05-02", "end": "2026-06-02",
+             "label": "lane notional (sin fee real)", "monthly_fee": None})
+        econ = viz.build_plan_economy(self.fixture, cfg)
+        p = next(p for p in econ["plans"]
+                 if p["tool"] == "codex" and p["start"] == "2026-05-02"
+                 and p["label"] == "lane notional (sin fee real)")
+        self.assertEqual(p["price"], 0.0)
+        self.assertIsNone(p["monthly_fee"])
+        self.assertIsNone(p["headroom"])
 
     def test_cuatro_casos(self):
         """FPA-132: cash del periodo bajo 4 escenarios, jamás mezclados (FPA-002)."""

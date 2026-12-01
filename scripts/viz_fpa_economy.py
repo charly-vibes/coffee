@@ -32,7 +32,10 @@ def _plan_price_prorated(entry, period_start, period_end):
     """Precio del plan para el periodo: cuota mensual pro-rateada por
     calendario (Σ días del mes dentro del periodo / días del mes).
     Determinista, sin constantes mágicas (30.44 etc.)."""
-    fee = entry["monthly_fee"]
+    fee = entry.get("monthly_fee")
+    if fee is None:
+        # coffe-9of8: lane notional sin fee real — no aporta al cash pricing.
+        return 0.0
     if fee <= 0:
         return 0.0
     total = 0.0
@@ -86,7 +89,7 @@ def _plan_panel(report, end_d, tool, e):
         return None
     price = round(_plan_price_prorated(e, start, e_end), 2)
     eff = _eff_cost_in_period(report, tool, start, e_end)
-    fee = e["monthly_fee"]
+    fee = e.get("monthly_fee")
     if eff is None:
         util, util_reason = None, ("sin datos horarios de coste para "
                                    "el periodo")
@@ -94,7 +97,7 @@ def _plan_panel(report, end_d, tool, e):
     elif price <= 0:
         util, util_reason = None, ("precio del plan es 0 "
                                    "(pay-per-token)")
-        headroom = round(fee - eff, 2)
+        headroom = round(fee - eff, 2) if fee is not None else None
     else:
         util, util_reason = round(eff / price, 4), None
         headroom = round(fee - eff, 2)
@@ -146,9 +149,10 @@ def _four_case_sums(report, cash_by_ym, pro_fee, max_fee):
 def _four_cases(report, cfg):
     """(four_cases, note) FPA-132 sobre el cash del periodo."""
     cash_by_ym = {m["ym"]: m["cost_cash"] for m in build_months(report)}
+    # coffe-9of8: lane notional — fee None ⇒ aporte cash 0
     claude_fees = [e["monthly_fee"]
                    for e in cfg.get("subscriptions", {}).get("claude-cli", [])
-                   if e.get("monthly_fee", 0) > 0]
+                   if (e.get("monthly_fee") or 0) > 0]
     pro_fee = min(claude_fees) if claude_fees else 0.0
     max_fee = max(claude_fees) if claude_fees else 0.0
     actual, all_p2p, all_pro, all_max = \

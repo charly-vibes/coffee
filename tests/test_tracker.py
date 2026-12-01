@@ -185,6 +185,18 @@ class TestPureFunctions(unittest.TestCase):
         # después del 02). El mes cuenta la fee del plan activo al inicio.
         self.assertEqual({"2026-04": 120.0, "2026-05": 20.0}, fees)
 
+    def test_notional_null_fee_period_cash_0(self):
+        """coffe-9of8: lane notional (monthly_fee null en config/fpa.json) —
+        la lane no aporta cash: ni cuota mensual ni cobertura de coste real."""
+        # get_sub_cost: fee null ⇒ pay-per-token (real = eff), con su label
+        real, eff, label = ut.get_sub_cost(
+            "qwen-token-plan-individual", "2026-11-10T14:23:00+00:00", 0.01)
+        self.assertEqual((real, eff), (0.01, 0.01))
+        self.assertEqual(label, "Token Plan Individual (notional, créditos)")
+        # calc_subscription_fees: fee null ⇒ sin cuota en el mes
+        monthly = {"2026-11": {"tools": {"qwen-token-plan-individual": 5}}}
+        self.assertEqual({}, ut.calc_subscription_fees(monthly))
+
     def test_hour_key_format(self):
         dt = datetime(2026, 5, 10, 23, 30, tzinfo=timezone.utc)
         self.assertRegex(ut.hour_key(dt), r"^\d{4}-\d{2}-\d{2} \d{2}:00$")

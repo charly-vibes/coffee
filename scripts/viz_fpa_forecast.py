@@ -98,7 +98,9 @@ def _primary_tool(cfg, end_date):
     primary, best_fee = None, -1.0
     for tool in cfg["subscriptions"]:
         e = _plan_for(cfg, tool, end_date)
-        if e and e["monthly_fee"] > best_fee:
+        # coffe-9of8: lane notional (monthly_fee null) no es escenario de
+        # cash-forecast; se descarta antes de comparar la cuota.
+        if e and e["monthly_fee"] is not None and e["monthly_fee"] > best_fee:
             primary, best_fee = tool, e["monthly_fee"]
     return primary
 
@@ -112,6 +114,9 @@ def _fallback_tool(cfg):
     for tool, entries_ in cfg["subscriptions"].items():
         for e in entries_:
             if not e.get("end"): continue
+            # coffe-9of8: lane notional (monthly_fee null) no compite como
+            # escenario de cash-forecast (comparar None crashearía).
+            if e["monthly_fee"] is None: continue
             cand = (e["end"], e["monthly_fee"], tool)
             if best_cand is None or cand > best_cand:
                 best_cand, best_tool = cand, tool
@@ -146,11 +151,16 @@ def _plan_entries(cfg, end_date):
         primary, entries, fallback_plan = _fallback_entries(cfg)
     else:
         entries = cfg["subscriptions"].get(primary, [])
+    # coffe-9of8: solo entradas con cuota numérica son escenarios de
+    # forecast; las lanes notionales (monthly_fee null) quedan fuera.
     plans = [{"key": f"{primary}:{i}", "tool": primary, "label": e["label"],
-              "fee": e["monthly_fee"]} for i, e in enumerate(entries)]
+              "fee": e["monthly_fee"]} for i, e in enumerate(entries)
+             if isinstance(e.get("monthly_fee"), (int, float))]
     default_plan = plans[0]["key"] if plans else None
     active = _active_plan_key(primary, entries, end_date)
-    if active:
+    # coffe-9of8: solo default al plan activo si su entrada es priced
+    # (está en plans); una lane notional activa al cierre no es escenario.
+    if active and any(p["key"] == active for p in plans):
         default_plan = active
     if fallback_plan:
         plans.append(fallback_plan)
@@ -256,8 +266,9 @@ def _tool_eff_month(report, ym, tool):
 def _plan_fee_for_month(cfg, ym, tool="claude-cli"):
     """Cuota mensual del plan de `tool` activo durante el mes (la mayor si
     hubo varios); 0.0 si ninguno cubre el mes."""
+    # coffe-9of8: lane notional — fee None ⇒ aporte cash 0
     fees = [e["monthly_fee"] for e in cfg.get("subscriptions", {}).get(tool, [])
-            if e.get("monthly_fee", 0) > 0 and e["start"][:7] <= ym
+            if (e.get("monthly_fee") or 0) > 0 and e["start"][:7] <= ym
             and (e.get("end") is None or ym < e["end"][:7])]
     return max(fees) if fees else 0.0
 
@@ -271,7 +282,8 @@ def _check_verify_plan(report, cfg, months, alerts):
     claude en el config no hay señal que fabricar."""
     th = _th(cfg, "plan_usage_multiple", 25.0)
     calendario = cfg.get("subscriptions", {}).get("claude-cli", [])
-    tiene_calendario = any(e.get("monthly_fee", 0) > 0 for e in calendario)
+    # coffe-9of8: lane notional — fee None ⇒ aporte cash 0
+    tiene_calendario = any((e.get("monthly_fee") or 0) > 0 for e in calendario)
     for m in months:
         eff = _tool_eff_month(report, m["ym"], "claude-cli")
         if not eff:

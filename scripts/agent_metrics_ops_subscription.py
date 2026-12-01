@@ -13,6 +13,14 @@ y listar modelos de session_spend cuya familia (model_mapping) no cae en
 ninguna suscripción configurada. Lane notional; provenance {subscription:
 'derived'}; coverage = % de días del período con gasto reportado.
 
+coffe-9of8 (lane qwen-token-plan-individual): las entradas con bloque
+`credits` son lanes NOTIONALES de créditos — la utilización correcta sería
+créditos consumidos (tokens × rate de crédito × night_factor por hora UTC+8)
+/ cuota mensual de créditos, pero el pipeline no expone rates por turno ni
+hora de consumo, así que utilization es n/a con razón
+(no_per_token_credit_rates) y NUNCA se imputa en dólares; night_factor()
+expone el factor por (modelo, hora de Pekín) para cuando eso llegue.
+
 Rationale: la decisión "¿renuevo la suscripción o pago por token?" necesita
 comparar el coste notional imputado contra la cuota real; el coste ya está
 reportado por sesión en usage_report_v3.json, así que no se vuelve a estimar.
@@ -39,6 +47,10 @@ NO_CONFIG_REASON = "no_subscription_config"
 NO_MODEL_REASON = "no_subscription_for_model"
 NO_FEE_REASON = "no_monthly_fee"
 NO_BOUNDS_REASON = "no_period_bounds"
+# coffe-9of8: lane de créditos (qwen-token-plan-individual). El pipeline no
+# expone rates de crédito por turno ni hora de consumo por sesión, así que la
+# utilización crediticia no es computable: n/a honesto, NUNCA proxy en dólares.
+NO_CREDIT_RATES_REASON = "no_per_token_credit_rates"
 
 
 # ----------------------------------------------------------------------
@@ -56,6 +68,10 @@ def _normalize_entry(source, entry):
         "monthly_fee": entry.get("monthly_fee"),
         "start": entry.get("start"),
         "end": entry.get("end"),
+        # coffe-9of8: datos del lane notional de créditos (transcripción de la
+        # config; night_factors/ventana se consumen vía night_factor()).
+        "credits": entry.get("credits"),
+        "promo": entry.get("promo"),
     }
 
 
@@ -98,6 +114,28 @@ def _days_in_period(period):
 # Cómputo del slice
 # ----------------------------------------------------------------------
 
+def night_factor(model, hour, lane):
+    """coffe-9of8: factor notional de créditos por hora de consumo.
+
+    `hour` es la hora local de Pekín (UTC+8, 0–23) del turno; `lane` es un
+    período normalizado con bloque `credits`. Dentro de la ventana nocturna
+    (22:00–08:00 UTC+8, cruza medianoche) devuelve el factor del modelo
+    (qwen3.8-max/flash 0.4, deepseek-v4.* listados 0.5); fuera, 1.0. Modelos
+    sin factor listado → 1.0. Los datos vienen de la config ($comment de
+    fpa.json): docs.qwencloud.com/token-plan/personal/token-plan-personal-overview,
+    ventana en hora de Pekín (11:00–21:00 ART).
+    """
+    credits = (lane or {}).get("credits") or {}
+    window = credits.get("night_window") or {}
+    w_start = int(str(window.get("start", "22:00")).split(":")[0])
+    w_end = int(str(window.get("end", "08:00")).split(":")[0])
+    in_window = ((w_start <= hour < w_end) if w_start < w_end
+                 else (hour >= w_start or hour < w_end))
+    if not in_window:
+        return 1.0
+    return (credits.get("night_factors") or {}).get(model, 1.0)
+
+
 def _spend_days(rows, source):
     return {r["day"] for r in rows if r.get("source") == source and r.get("day")}
 
@@ -129,6 +167,49 @@ def compute_subscription(spend, config, mapping):
     out["provenance"] = {"subscription": "derived"}
 
     for period in periods_cfg:
+        if period.get("credits"):
+            # coffe-9of8: lane notional de créditos (qwen-token-plan-
+            # individual, source-scoped). La utilización correcta sería
+            # créditos consumidos (tokens × rate de crédito del modelo ×
+            # night_factor(model, hora)) / cuota mensual de créditos — PERO el
+            # pipeline no expone rates de crédito por turno ni hora de consumo
+            # por sesión (session_spend solo trae day/model/cost_effective, un
+            # agregado en dólares de precio PAYG). Imputar utilization en
+            # dólares confluenciaría precio de API real con plan notional — el
+            # defecto que este ticket corrige — así que queda n/a con razón.
+            # LO COMPUTABLE: que las sesiones del source caen en el período,
+            # y el night_factor por (modelo, hora) vía night_factor() cuando
+            # se disponga de la hora. Semántica de shadow-price intacta: este
+            # lane no toca cost_effective ni el resto de los períodos.
+            rows = [r for r in spend
+                    if r.get("source") == period["source"]
+                    and _in_period(r.get("day") or "", period["start"], period["end"])]
+            period_out = {
+                "source": period["source"],
+                "label": period["label"],
+                "start": period["start"],
+                "end": period["end"],
+                "monthly_fee": period["monthly_fee"],
+                "pricing": "credits_notional",
+                "promo": bool(period.get("promo")),
+                "sessions_in_period": len(rows),
+                "cost_imputed": None,
+                "utilization": None,
+                "headroom_daily": None,
+                "reason": NO_CREDIT_RATES_REASON,
+            }
+            out["periods"].append(period_out)
+            days = _days_in_period(period)
+            if days:
+                covered = sum(1 for d in _spend_days(spend, period["source"])
+                              if _in_period(d, period["start"], period["end"]))
+                out["coverage"].append({"source": f"{period['source']} {period['label']}",
+                                        "coverage_pct": round(100.0 * covered / days, 1),
+                                        "reason": None})
+            else:
+                out["coverage"].append({"source": f"{period['source']} {period['label']}",
+                                        "coverage_pct": 0.0, "reason": NO_BOUNDS_REASON})
+            continue
         provider = period.get("provider")
         if provider:
             # coffe-9ev: filtro por familia del model_mapping (la fuente de

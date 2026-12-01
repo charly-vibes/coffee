@@ -23,7 +23,9 @@ def get_sub_cost(tool, ts_str, eff_cost):
     date = (ts_str or "")[:10]
     for period in SUBSCRIPTIONS.get(tool, []):
         if period["start"] <= date and (period["end"] is None or date < period["end"]):
-            if period["monthly_fee"] > 0:
+            # coffe-9of8: lane notional — fee None ⇒ aporte cash 0
+            fee = period.get("monthly_fee") or 0
+            if fee > 0:
                 return 0.0, eff_cost, period["label"]
             else:
                 return eff_cost, eff_cost, period["label"]
@@ -33,13 +35,15 @@ def get_sub_cost(tool, ts_str, eff_cost):
 def _period_fee_in_month(period, m_key):
     """Fee del período activo en el mes m_key (overlap por YYYY-MM), 0 si
     el período es gratis o no solapa."""
-    if period["monthly_fee"] <= 0:
+    # coffe-9of8: lane notional — fee None ⇒ aporte cash 0
+    fee = period.get("monthly_fee") or 0
+    if fee <= 0:
         return 0.0
     p_start = period["start"]
     p_end = period["end"] or "9999-12"
     # Does this month overlap with the subscription period?
     if m_key >= p_start[:7] and m_key < p_end[:7]:
-        return period["monthly_fee"]
+        return fee
     return 0.0
 
 

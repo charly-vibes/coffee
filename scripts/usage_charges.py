@@ -132,7 +132,8 @@ def _implicit_fee_tool_mes(tool, mes):
     tool de calc_subscription_fees (que solo emite el total del mes)."""
     total = 0.0
     for period in SUBSCRIPTIONS.get(tool, []):
-        fee = period.get("monthly_fee", 0)
+        # coffe-9of8: lane notional — fee None ⇒ aporte cash 0
+        fee = period.get("monthly_fee") or 0
         if fee > 0:
             p_start = period["start"]
             p_end = period["end"] or "9999-12"

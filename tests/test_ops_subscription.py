@@ -2,6 +2,7 @@
 epic coffe-a5v, hijo coffe-9fp: utilización de suscripción sobre insumos
 sintéticos, sin logs reales.
 """
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -122,6 +123,89 @@ class TestUtilization(unittest.TestCase):
         p = out["periods"][0]
         self.assertIsNone(p["headroom_daily"])
         self.assertIn(sub.NO_BOUNDS_REASON, p["reason"])
+
+
+class TestQwenCreditLane(unittest.TestCase):
+    """coffe-9of8: lane notional de créditos qwen-token-plan-individual."""
+
+    def _qwen_mapping(self):
+        return sub.compile_mapping([
+            {"priority": 10, "pattern": "qwen|deepseek",
+             "family": "qwen-token-plan-individual", "version": "v"},
+        ])
+
+    def _qwen_cfg(self):
+        return {"subscriptions": {"qwen-token-plan-individual": [
+            {"start": "2026-11-01", "end": "2026-11-30",
+             "label": "Token Plan Individual (notional, créditos)",
+             "monthly_fee": None, "promo": True,
+             "credits": {"night_window": {"start": "22:00", "end": "08:00",
+                                          "tz": "UTC+8"},
+                         "night_factors": {"qwen3.8-max": 0.4,
+                                           "qwen3.8-flash": 0.4,
+                                           "deepseek-v4.1-flash-1017": 0.5}}}]}}
+
+    def test_qwen_period_present_and_normalized(self):
+        # (a) la entrada existe en config/fpa.json real y normaliza completa
+        config = json.loads((Path(__file__).resolve().parent.parent
+                             / "config" / "fpa.json").read_text(encoding="utf-8"))
+        periods = [p for p in sub.subscription_periods(config)
+                   if p["source"] == "qwen-token-plan-individual"]
+        self.assertEqual(len(periods), 1)
+        p = periods[0]
+        self.assertEqual((p["start"], p["end"]), ("2026-11-01", "2026-11-30"))
+        self.assertIsNone(p["monthly_fee"])  # notional-unpriced: no se inventa
+        self.assertTrue(p["promo"])  # limited-time, validez no publicada
+        credits = p["credits"]
+        self.assertEqual(credits["night_window"]["tz"], "UTC+8")
+        self.assertEqual(credits["night_factors"]["qwen3.8-max"], 0.4)
+        self.assertEqual(credits["night_factors"]["deepseek-v4.1-flash-1017"], 0.5)
+        self.assertEqual(credits["night_factors"]["auto"], 1.0)
+        # $comment vive en la entrada cruda de config (se pierde al normalizar)
+        raw = config["subscriptions"]["qwen-token-plan-individual"][0]
+        comment = raw.get("$comment", "")
+        self.assertIn("notional", comment)
+
+    def test_qwen_lane_never_dollar_imputed(self):
+        # (b) utilization n/a con razón — NUNCA cost_effective/fee
+        spend = [row("qwen-token-plan-individual", "2026-11-05",
+                     "qwen3.8-max", 25.0)]
+        out = sub.compute_subscription(spend, self._qwen_cfg(),
+                                       self._qwen_mapping())
+        p = out["periods"][0]
+        self.assertIsNone(p["utilization"])
+        self.assertIsNone(p["cost_imputed"])  # no proxy en dólares
+        self.assertIsNone(p["headroom_daily"])
+        self.assertIn(sub.NO_CREDIT_RATES_REASON, p["reason"])
+        self.assertEqual(p["pricing"], "credits_notional")
+        self.assertEqual(p["sessions_in_period"], 1)
+        # el gasto del lane no contamina el resto ni models_without_period
+        self.assertNotIn("qwen3.8-max",
+                         {m["model"] for m in out["models_without_period"]})
+
+    def test_night_factor_window_utc8(self):
+        # (c) ventana 22:00–08:00 UTC+8, cruza medianoche
+        lane = self._qwen_cfg()["subscriptions"]["qwen-token-plan-individual"][0]
+        self.assertEqual(sub.night_factor("qwen3.8-max", 23, lane), 0.4)
+        self.assertEqual(sub.night_factor("qwen3.8-max", 12, lane), 1.0)
+        self.assertEqual(sub.night_factor("deepseek-v4.1-flash-1017", 23, lane), 0.5)
+        self.assertEqual(sub.night_factor("auto", 23, lane), 1.0)
+        # borde: 22:00 entra, 08:00 sale
+        self.assertEqual(sub.night_factor("qwen3.8-flash", 22, lane), 0.4)
+        self.assertEqual(sub.night_factor("qwen3.8-flash", 8, lane), 1.0)
+
+    def test_night_factor_ventana_sin_cruce_de_medianoche(self):
+        # ventana genérica 09:00–18:00 (w_start < w_end): dentro aplica el
+        # factor del modelo, fuera 1.0. La ventana viene de config
+        # (night_window), así que el guard del caso genérico es contrato.
+        lane = {"credits": {"night_window": {"start": "09:00", "end": "18:00"},
+                            "night_factors": {"qwen3.8-max": 0.4}}}
+        self.assertEqual(sub.night_factor("qwen3.8-max", 12, lane), 0.4)
+        self.assertEqual(sub.night_factor("qwen3.8-max", 9, lane), 0.4)
+        self.assertEqual(sub.night_factor("qwen3.8-max", 17, lane), 0.4)
+        self.assertEqual(sub.night_factor("qwen3.8-max", 8, lane), 1.0)
+        self.assertEqual(sub.night_factor("qwen3.8-max", 18, lane), 1.0)
+        self.assertEqual(sub.night_factor("qwen3.8-max", 5, lane), 1.0)
 
 
 if __name__ == "__main__":

@@ -228,6 +228,7 @@ OPS_SLICES = [
     ("agent_metrics_ops_completion", "completion+intervention"),
     ("agent_metrics_ops_subscription", "subscription"),
     ("agent_metrics_ops_concurrency", "concurrency/stall/queue_wait"),
+    ("agent_metrics_ops_runway", "runway"),
 ]
 def _ops_sections(ops):
     parts = ['<section class="block"><h2>Latencia p95 por modelo (ops, población completa)</h2>'

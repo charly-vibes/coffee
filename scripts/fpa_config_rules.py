@@ -82,7 +82,14 @@ def _validate_subscription_entry(tool, i, entry):
     end = entry.get("end")
     if end is not None and not _DATE_RE.match(str(end)):
         errors.append(f"subscriptions.{tool}[{i}].end inválida")
-    if not isinstance(entry.get("monthly_fee"), (int, float)):
+    fee = entry.get("monthly_fee")
+    if fee is None:
+        # coffe-9of8: lane notional-unpriced — monthly_fee null solo con el
+        # marker explícito notional: true; sin él la combinación es inválida.
+        if entry.get("notional") is not True:
+            errors.append(
+                f"subscriptions.{tool}[{i}].monthly_fee null sin notional: true")
+    elif not isinstance(fee, (int, float)):
         errors.append(f"subscriptions.{tool}[{i}].monthly_fee inválido")
     return errors
 
