@@ -97,6 +97,19 @@ def _f5_sessions():
                  "project": "charly-atril"},
             ],
         },
+        # coffe-ohox: session_spend con coste por sesión (c15.9); una fila
+        # con coste null + razón se descarta de la mediana/p90.
+        "session_spend": [
+            {"session_id": f"T-{i:03d}", "day": "2026-05-10",
+             "start": "2026-05-10T10:00:00", "project": "charly-coffee",
+             "model": "claude-sonnet", "source": "claude-cli",
+             "n_interactions": 3,
+             "cost_effective": cost, "cost_reason": reason}
+            for i, (cost, reason) in enumerate([
+                (10.0, None), (20.0, None), (30.0, None), (40.0, None),
+                (100.0, None),
+                (None, "sin usage.cost en ningún turno")])
+        ],
         "sessions_monthly": {"2026-05": {"total": 10, "with_agent": 2},
                              "2026-06": {"total": 10, "with_agent": 3}},
     }

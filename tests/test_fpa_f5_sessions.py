@@ -49,21 +49,33 @@ class TestSessions(F5Base):
         self.assertEqual([8, 7, 3, 2], [b["count"] for b in buckets])
 
     def test_longest_con_coste_na(self):
-        """FPA-116: sesiones largas con turns/date/project; el coste por
-        sesión no lo emite el tracker → None con razón (FPA-008)."""
+        """FPA-116: sesiones largas con turns/date/project; el coste queda
+        n/a porque top_longest_by_turns no trae session_id para joinear
+        (coffe-ohox, FPA-008)."""
         longest = self.usage["sessions"]["longest"]
         self.assertEqual(260, longest[0]["turns"])
         self.assertEqual("charly-coffee", longest[0]["project"])
         self.assertIsNone(longest[0]["cost"])
-        self.assertTrue(longest[0]["cost_reason"])
+        self.assertIn("no trae session_id", longest[0]["cost_reason"])
 
-    def test_coste_por_bucket_na(self):
-        """FPA-117: sin coste por sesión → n/a con razón; igual mediana/p90."""
+    def test_coste_por_bucket_na_con_razon_join(self):
+        """FPA-117: buckets sin join de coste (session_spend no trae turns
+        por sesión) → n/a con razón de join actualizada."""
         s = self.usage["sessions"]
         self.assertIsNone(s["cost_by_bucket"])
-        self.assertTrue(s["cost_by_bucket_reason"])
-        self.assertIsNone(s["median_p90"])
-        self.assertTrue(s["median_p90_reason"])
+        self.assertIn("no trae turns por sesión", s["cost_by_bucket_reason"])
+
+    def test_mediana_p90_real_de_session_spend(self):
+        """coffe-ohox (FPA-116/117): mediana/p90 reales desde
+        session_spend.cost_effective; filas con coste null + razón se
+        descartan; provenance derived (session_spend) y n reportado."""
+        s = self.usage["sessions"]
+        mp = s["median_p90"]
+        # [10, 20, 30, 40, 100] → mediana 30.0; p90 = 40 + 60*0.6 = 76.0
+        self.assertEqual({"median": 30.0, "p90": 76.0, "n": 5}, mp)
+        self.assertIsNone(s["median_p90_reason"])
+        self.assertEqual("derived (session_spend)",
+                         s["median_p90_provenance"])
 
     def test_clear_por_100_sesiones(self):
         """FPA-118: /clear (5) / sesiones (20) × 100 = 25.0."""

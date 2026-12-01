@@ -23,18 +23,44 @@ def _clear_per_100(by_tool):
         return 100.0 * clears / claude_total, None
     return None, ("sin sesiones claude en la ventana o sin /clear "
                   "emitido (FPA-118); el ratio es claude-only")
+def _median_p90(report):
+    """coffe-ohox (FPA-116/117): mediana y p90 reales de coste por sesión
+    desde session_spend.cost_effective (el tracker sí lo emite desde
+    c15.9). Filas con coste null + razón se descartan; provenance derived,
+    fuente session_spend, se reporta n."""
+    rows = sorted(r["cost_effective"]
+                  for r in (report.get("session_spend") or [])
+                  if r.get("cost_effective") is not None)
+    if not rows:
+        return None, ("session_spend no trae cost_effective en ninguna "
+                      "sesión de la ventana (FPA-116/117)")
+    def pct(p):
+        if len(rows) == 1:
+            return rows[0]
+        k = (len(rows) - 1) * p
+        f = int(k)
+        c = min(f + 1, len(rows) - 1)
+        return rows[f] + (rows[c] - rows[f]) * (k - f)
+    return {"median": round(pct(0.5), 2), "p90": round(pct(0.9), 2),
+            "n": len(rows)}, None
+
 def build_usage_sessions(report, cfg):
     """FPA-116…118: buckets de longitud de sesión (1–10, 11–50, 51–100,
-    100+), sesiones más largas, coste/mediana/p90 (n/a sin coste por
-    sesión) y resets por 100 sesiones con provenance por tool (coffe-i31:
-    /clear es una métrica claude-only; en pi el reset es /new = archivo
-    nuevo, el denominador del ratio es claude-only y se declara)."""
+    100+), sesiones más largas, mediana/p90 real de coste por sesión
+    (coffe-ohox: desde session_spend.cost_effective), coste por bucket
+    n/a con razón de join, y resets por 100 sesiones con provenance por
+    tool (coffe-i31: /clear es una métrica claude-only; en pi el reset es
+    /new = archivo nuevo, el denominador del ratio es claude-only y se
+    declara)."""
     sessions = report.get("sessions", {}) or {}
     raw = sessions.get("length_distribution", {}) or {}
-    cost_reason = "el tracker no emite coste por sesión (FPA-116/117)"
+    bucket_cost_reason = ("session_spend no trae turns por sesión — "
+                          "buckets sin join de coste (FPA-116/117)")
+    longest_reason = ("top_longest_by_turns no trae session_id para "
+                      "joinear (FPA-116/117)")
     longest = [{"turns": s.get("turns"), "date": s.get("date"),
                 "project": s.get("project"), "cost": None,
-                "cost_reason": cost_reason}
+                "cost_reason": longest_reason}
                for s in sessions.get("top_longest_by_turns", [])]
     clear_per_100, clear_scope_reason = _clear_per_100(
         sessions.get("by_tool", {}) or {})
@@ -45,11 +71,14 @@ def build_usage_sessions(report, cfg):
     long_turns = _cfg_int(cfg, "sessions", "long_turns", 100)
     no_clear, no_clear_reason = _na(
         "el tracker no marca /clear por sesión (FPA-118)")
+    median_p90, median_p90_reason = _median_p90(report)
     return {
         "buckets": _session_buckets(raw),
         "longest": longest,
-        "cost_by_bucket": None, "cost_by_bucket_reason": cost_reason,
-        "median_p90": None, "median_p90_reason": cost_reason,
+        "cost_by_bucket": None, "cost_by_bucket_reason": bucket_cost_reason,
+        "median_p90": median_p90, "median_p90_reason": median_p90_reason,
+        "median_p90_provenance": ("derived (session_spend)"
+                                  if median_p90 is not None else None),
         "clear_per_100": clear_per_100,
         "clear_scope_reason": clear_scope_reason,
         "resets_by_tool": resets_by_tool,

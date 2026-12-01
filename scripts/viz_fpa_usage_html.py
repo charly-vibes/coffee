@@ -52,6 +52,11 @@ def sessions_html(usage):
                           for b in s["buckets"])
     long_rows, show_all = _longest_rows(s)
     clear, clear_scope = _clear_bits(s)
+    mp = s.get("median_p90")
+    mp_txt = (
+        f"mediana {fmt_usd(mp['median'])} · p90 {fmt_usd(mp['p90'])} "
+        f"(n={fmt_int(mp['n'])}, {esc_html(s.get('median_p90_provenance') or '')})"
+        if mp else _na_cell(s["median_p90_reason"]))
     resets_rows = " · ".join(
         f"{esc_html(t)}: {fmt_int(v.get('count', 0))} ({esc_html(v.get('signal', ''))})"
         for t, v in sorted((s.get("resets_by_tool") or {}).items()))
@@ -64,7 +69,7 @@ def sessions_html(usage):
 <thead><tr><th>Turns</th><th>Fecha</th><th>Proyecto</th><th>Coste</th></tr></thead>
 <tbody>{long_rows}</tbody></table>
 {show_all}
-<p>Coste por bucket: {_na_or(s["cost_by_bucket"], s["cost_by_bucket_reason"])} · mediana/p90 por sesión: {_na_or(s["median_p90"], s["median_p90_reason"])}</p>
+<p>Coste por bucket: {_na_or(s["cost_by_bucket"], s["cost_by_bucket_reason"])} · mediana/p90 por sesión: {mp_txt}</p>
 <p>/clear por 100 sesiones (FPA-118){clear_scope}:
 {fig(clear, "reported")} · por mes: {_na_or(s["clear_monthly"], s["clear_monthly_reason"])} ·
 sesiones > {s["long_turns"]} turns sin /clear: {_na_or(s["long_no_clear"], s["long_no_clear_reason"])}</p>

@@ -404,28 +404,33 @@
       "clear_per_100": 25.0,
       "clear_scope_reason": null,
       "cost_by_bucket": null,
-      "cost_by_bucket_reason": "el tracker no emite coste por sesión (FPA-116/117)",
+      "cost_by_bucket_reason": "session_spend no trae turns por sesión — buckets sin join de coste (FPA-116/117)",
       "long_no_clear": null,
       "long_no_clear_reason": "el tracker no marca /clear por sesión (FPA-118)",
       "long_turns": 100,
       "longest": [
         {
           "cost": null,
-          "cost_reason": "el tracker no emite coste por sesión (FPA-116/117)",
+          "cost_reason": "top_longest_by_turns no trae session_id para joinear (FPA-116/117)",
           "date": "2026-05-12",
           "project": "charly-coffee",
           "turns": 260
         },
         {
           "cost": null,
-          "cost_reason": "el tracker no emite coste por sesión (FPA-116/117)",
+          "cost_reason": "top_longest_by_turns no trae session_id para joinear (FPA-116/117)",
           "date": "2026-06-03",
           "project": "charly-atril",
           "turns": 120
         }
       ],
-      "median_p90": null,
-      "median_p90_reason": "el tracker no emite coste por sesión (FPA-116/117)",
+      "median_p90": {
+        "median": 30.0,
+        "n": 5,
+        "p90": 76.0
+      },
+      "median_p90_provenance": "derived (session_spend)",
+      "median_p90_reason": null,
       "resets_by_tool": {
         "claude-cli": {
           "count": 5,
