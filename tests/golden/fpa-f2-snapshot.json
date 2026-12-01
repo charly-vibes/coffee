@@ -1041,6 +1041,7 @@
           "interactions_display": "300",
           "key": "provider:__all__",
           "label": "Todos los proveedores",
+          "ledger_html": "<p class=\"small ledger-chip\"><span class=\"fig\" data-provenance=\"reported\"><span class=\"na\">n/a</span></span> Atribución de lane — sin filas en el ledger de rutas del periodo</p>",
           "pct_display": "100.0%",
           "per_1k_display": "$483.33",
           "totals_only": false
@@ -1679,6 +1680,7 @@
           "interactions_display": "100",
           "key": "provider:__all__",
           "label": "Todos los proveedores",
+          "ledger_html": "<p class=\"small ledger-chip\"><span class=\"fig\" data-provenance=\"reported\"><span class=\"na\">n/a</span></span> Atribución de lane — sin filas en el ledger de rutas del periodo</p>",
           "pct_display": "100.0%",
           "per_1k_display": "$500.00",
           "totals_only": false
@@ -2313,6 +2315,7 @@
           "interactions_display": "100",
           "key": "provider:__all__",
           "label": "Todos los proveedores",
+          "ledger_html": "<p class=\"small ledger-chip\"><span class=\"fig\" data-provenance=\"reported\"><span class=\"na\">n/a</span></span> Atribución de lane — sin filas en el ledger de rutas del periodo</p>",
           "pct_display": "100.0%",
           "per_1k_display": "$650.00",
           "totals_only": false
@@ -2951,6 +2954,7 @@
           "interactions_display": "100",
           "key": "provider:__all__",
           "label": "Todos los proveedores",
+          "ledger_html": "<p class=\"small ledger-chip\"><span class=\"fig\" data-provenance=\"reported\"><span class=\"na\">n/a</span></span> Atribución de lane — sin filas en el ledger de rutas del periodo</p>",
           "pct_display": "100.0%",
           "per_1k_display": "$300.00",
           "totals_only": false
@@ -3590,6 +3594,7 @@
           "interactions_display": "200",
           "key": "provider:__all__",
           "label": "Todos los proveedores",
+          "ledger_html": "<p class=\"small ledger-chip\"><span class=\"fig\" data-provenance=\"reported\"><span class=\"na\">n/a</span></span> Atribución de lane — sin filas en el ledger de rutas del periodo</p>",
           "pct_display": "100.0%",
           "per_1k_display": "$575.00",
           "totals_only": false
@@ -4228,6 +4233,7 @@
           "interactions_display": "100",
           "key": "provider:__all__",
           "label": "Todos los proveedores",
+          "ledger_html": "<p class=\"small ledger-chip\"><span class=\"fig\" data-provenance=\"reported\"><span class=\"na\">n/a</span></span> Atribución de lane — sin filas en el ledger de rutas del periodo</p>",
           "pct_display": "100.0%",
           "per_1k_display": "$300.00",
           "totals_only": false
@@ -4867,6 +4873,7 @@
           "interactions_display": "200",
           "key": "provider:__all__",
           "label": "Todos los proveedores",
+          "ledger_html": "<p class=\"small ledger-chip\"><span class=\"fig\" data-provenance=\"reported\"><span class=\"na\">n/a</span></span> Atribución de lane — sin filas en el ledger de rutas del periodo</p>",
           "pct_display": "100.0%",
           "per_1k_display": "$575.00",
           "totals_only": false
@@ -5507,6 +5514,7 @@
           "interactions_display": "300",
           "key": "provider:__all__",
           "label": "Todos los proveedores",
+          "ledger_html": "<p class=\"small ledger-chip\"><span class=\"fig\" data-provenance=\"reported\"><span class=\"na\">n/a</span></span> Atribución de lane — sin filas en el ledger de rutas del periodo</p>",
           "pct_display": "100.0%",
           "per_1k_display": "$483.33",
           "totals_only": false
@@ -6146,6 +6154,7 @@
           "interactions_display": "200",
           "key": "provider:__all__",
           "label": "Todos los proveedores",
+          "ledger_html": "<p class=\"small ledger-chip\"><span class=\"fig\" data-provenance=\"reported\"><span class=\"na\">n/a</span></span> Atribución de lane — sin filas en el ledger de rutas del periodo</p>",
           "pct_display": "100.0%",
           "per_1k_display": "$475.00",
           "totals_only": false
@@ -6786,6 +6795,7 @@
           "interactions_display": "300",
           "key": "provider:__all__",
           "label": "Todos los proveedores",
+          "ledger_html": "<p class=\"small ledger-chip\"><span class=\"fig\" data-provenance=\"reported\"><span class=\"na\">n/a</span></span> Atribución de lane — sin filas en el ledger de rutas del periodo</p>",
           "pct_display": "100.0%",
           "per_1k_display": "$483.33",
           "totals_only": false
@@ -7426,6 +7436,7 @@
           "interactions_display": "300",
           "key": "provider:__all__",
           "label": "Todos los proveedores",
+          "ledger_html": "<p class=\"small ledger-chip\"><span class=\"fig\" data-provenance=\"reported\"><span class=\"na\">n/a</span></span> Atribución de lane — sin filas en el ledger de rutas del periodo</p>",
           "pct_display": "100.0%",
           "per_1k_display": "$483.33",
           "totals_only": false

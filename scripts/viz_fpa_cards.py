@@ -98,11 +98,16 @@ def tree_section(name, title, root, opts=None):
         cols += ("Presupuesto*", "Varianza", "Var %")
     head = "".join(f"<th>{c}</th>" for c in cols)
     rows = _tree_html(root, o.is_time)
+    # coffe-47u0/v7wn.1: chip de completitud del ledger de rutas, pre-render
+    # server-side en build_provider_tree (viz_fpa_trees.py); solo el árbol
+    # provider lo lleva. Dentro del mismo <details>, debajo de la tabla.
+    ledger = root.get("ledger_html") or ""
     open_attr = " open" if o.open_ else ""
     return (f'<details class="tree" data-tree="{name}"{open_attr}>'
             f'<summary><h2>{title}</h2></summary>'
             f'<table class="ttree"><thead><tr>{head}</tr></thead>'
             f'<tbody>{rows}</tbody></table>'
+            f'{ledger}'
             f'{_tree_footnote(o.is_time)}'
             f'</details>')
 

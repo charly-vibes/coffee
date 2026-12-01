@@ -13,6 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fpa_config  # noqa: F401,E402
 import schema_validate  # noqa: F401,E402
 import site_theme  # noqa: F401,E402
+from viz_fpa_budget import esc_html  # noqa: E402
+from viz_fpa_common import fmt_int  # noqa: E402
+from viz_fpa_cards import prov_tag  # noqa: E402
 
 
 
@@ -136,11 +139,53 @@ def _provider_tree_month(providers, root, ym, mo):
         _node_add(root, ym, _nv(ps["cost_effective"], ps["interactions"]))
 
 
+def _routing_ledger_agg(report):
+    """coffe-47u0/v7wn.1: agrega routing_ledger mensual por fuente (suma de
+    verified y total; pct recomputado sobre los totales agregados, nunca
+    promedio de porcentajes). Shape mensual (usage_agg_emit.py): cada fuente
+    es {total, verified, inferred, pct_verified}; fuentes sin filas no
+    aparecen en el mes (emit las descarta)."""
+    agg = {}
+    for mo in report.get("monthly", {}).values():
+        for src, ls in (mo.get("routing_ledger") or {}).items():
+            a = agg.setdefault(src, {"total": 0, "verified": 0})
+            a["total"] += ls.get("total", 0)
+            a["verified"] += ls.get("verified", 0)
+    return {src: {"total": a["total"], "verified": a["verified"],
+                  "inferred": a["total"] - a["verified"],
+                  "pct_verified": (round(a["verified"] * 100.0 / a["total"], 1)
+                                   if a["total"] else 0.0)}
+            for src, a in sorted(agg.items())}
+
+
+def _routing_ledger_chip(agg):
+    """coffe-v7wn.1: línea de completitud del ledger de rutas, server-side
+    (mismo estilo de chip de provenance que el resto del dashboard: span.fig
+    con data-provenance + span.prov-tag, sin JS). Todas las fuentes en 0 →
+    n/a-con-razón (FPA-042), nunca cero de mentira."""
+    rows = [f'  <span class="fig" data-provenance="reported">'
+            f'Atribución de lane — {esc_html(src)}: {ls["pct_verified"]}% '
+            f'verified (n={fmt_int(ls["total"])})</span>'
+            + prov_tag("reported")
+            for src, ls in agg.items() if ls["total"]]
+    if not rows:
+        return ('<p class="small ledger-chip">'
+                '<span class="fig" data-provenance="reported">'
+                '<span class="na">n/a</span></span>'
+                ' Atribución de lane — sin filas en el ledger de rutas '
+                'del periodo</p>')
+    return ('<p class="small ledger-chip">'
+            + '<br>'.join(rows) + '</p>')
+
+
 def build_provider_tree(report):
     """coffe-wy4b: árbol Provider (quien sirvió los tokens) con valores por
     mes. El shape mensual no anida models bajo providers, así que el árbol
     no lleva drill; el selector de periodo (FPA-026) recompute sumando
     meses pre-calculados. En reportes legacy la clave no existe → root solo.
+    coffe-47u0: además agrega el routing_ledger mensual por fuente y
+    pre-renderiza el chip de completitud (root["ledger_html"], server-side);
+    viz_fpa_views/cards lo hacen llegar al bloque de árboles del Desglose.
     """
     root = _node("provider:__all__", "Todos los proveedores")
     providers = {}
@@ -149,6 +194,10 @@ def build_provider_tree(report):
             continue
         _provider_tree_month(providers, root, ym, mo)
     root["children"] = sorted(providers.values(), key=lambda n: -_cost_of(n))
+    # coffe-47u0/v7wn.1: chip de completitud del ledger de rutas (server-side)
+    agg = _routing_ledger_agg(report)
+    root["routing_ledger"] = agg
+    root["ledger_html"] = _routing_ledger_chip(agg)
     return root
 
 

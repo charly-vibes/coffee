@@ -119,6 +119,8 @@ def _tree_rows_ctx(node, ctx):
     if node.get("url"):  # coffe-vp8: passthrough del link al repo
         row["url"] = node["url"]
         row["private"] = bool(node.get("private"))
+    if node.get("ledger_html"):  # coffe-47u0: chip del ledger de rutas (provider)
+        row["ledger_html"] = node["ledger_html"]
     row["children"] = [_tree_rows_ctx(c, dataclasses.replace(ctx))
                        for c in node["children"]
                        if ctx.full or not c.get("totals_only")]  # drill Model: solo periodo completo

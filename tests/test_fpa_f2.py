@@ -271,6 +271,43 @@ class TestProviderTree(F2Base):
         self.assertEqual([], tree["children"])
         self.assertEqual([], viz.check_rollup(tree))
 
+    def test_chip_ledger_agregado(self):
+        """coffe-47u0/v7wn.1: el chip de completitud del ledger aparece en la
+        salida de build_provider_tree, con verified/total sumados entre meses
+        y pct recomputado sobre el total agregado."""
+        fx = f2_fixture()
+        fx["monthly"]["2026-05"]["routing_ledger"] = {
+            "omp": {"total": 100, "verified": 80, "inferred": 20,
+                    "pct_verified": 80.0}}
+        fx["monthly"]["2026-06"]["routing_ledger"] = {
+            "omp": {"total": 50, "verified": 10, "inferred": 40,
+                    "pct_verified": 20.0}}
+        tree = viz.build_provider_tree(fx)
+        self.assertEqual({"omp": {"total": 150, "verified": 90, "inferred": 60,
+                                  "pct_verified": 60.0}},
+                         tree["routing_ledger"])
+        chip = tree["ledger_html"]
+        self.assertIn("Atribución de lane — omp: 60.0% verified (n=150)",
+                      chip)
+        self.assertIn('data-provenance="reported"', chip)
+        self.assertIn('class="prov-tag"', chip)
+
+    def test_chip_ledger_vacio_na_con_razon(self):
+        """coffe-47u0/v7wn.1: ledger ausente o todo en 0 → n/a-con-razón,
+        nunca un 0% de mentira (FPA-042)."""
+        fx = f2_fixture()
+        fx["monthly"]["2026-05"]["routing_ledger"] = {
+            "omp": {"total": 0, "verified": 0, "inferred": 0,
+                    "pct_verified": 0.0}}
+        chip = viz.build_provider_tree(fx)["ledger_html"]
+        self.assertIn('class="na"', chip)
+        self.assertIn("n/a", chip)
+        self.assertIn("ledger de rutas", chip)
+        self.assertNotIn("verified (n=", chip)
+        # reporte legacy sin la clave → mismo fallback
+        chip2 = viz.build_provider_tree(f2_fixture())["ledger_html"]
+        self.assertIn('class="na"', chip2)
+
 
 class TestTimeTree(F2Base):
     """FPA-020/024: Time Year→Quarter→Month con presupuesto y varianza."""
