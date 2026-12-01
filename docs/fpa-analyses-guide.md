@@ -492,17 +492,26 @@ Los IDs de requisito (FPA-xxx) apuntan a la spec.
   eventos que terminan la sesión sin recuperarse no se cuentan en la
   mediana), la latencia sesión→commit en horas y la tasa de CI fallida
   (runs de GitHub Actions, excluyendo dependabot). En **errores** trae las
-  tasas por 100 interacciones con el denominador a la vista. En
-  **calidad** muestra cuatro proxies separados: ratio de reverts, ratio de
-  fixes, ratio de commits con test y hallazgos de `ah check` — sin score
+  tasas por 100 interacciones con el denominador a la vista — las columnas
+  se leen "errores de API por 100 interacciones" y "errores de terapia por
+  100 interacciones". En
+  **calidad** muestra cuatro proxies separados: fracción de commits
+  revertidos, fracción de tareas arregladas, fracción de commits con test
+  y hallazgos de `ah check` — sin score
   compuesto, porque combinarlos inventaría una métrica que nadie midió.
-  Los meses sin señal muestran la razón, nunca un cero disfrazado.
+  Las ausencias se leen `n/a (razón)` en español (p. ej. "muestra
+  insuficiente", "sin datos en el reporte"): nunca un cero disfrazado ni
+  un None crudo; los ids del JSON (`errors_api_per_100`, `n_insuficiente`)
+  quedan en atributos `data-metric`/`data-raw-reason` para export y
+  consola. Los meses sin señal muestran la razón, nunca un cero
+  disfrazado.
 - **3 · Practicante:** Los estimadores del panel: serie interrumpida
   (ITS) pre/post adopción con media móvil trimestral e intervalo bootstrap
   de 10,000 resamples (seed fija, reproducible), diferencia-en-diferencias
   2×2 contra repos control (definidos por ausencia de `.ddl/` + topic,
   nunca por dosis 0) y dosis-respuesta con correlación de Spearman. Regla
-  dura: celdas con n < 3 no se grafican. La dosis (0–1) viene de la
+  dura: celdas con n < 3 no se grafican — el panel lo explica como
+  "muestra insuficiente". La dosis (0–1) viene de la
   fracción de herramientas del fleet con estado sano según `ddl status` y
   canarios git.
 - **4 · Experto:** El diseño es **asociativo, no causal**: los ITS/DiD
@@ -515,6 +524,7 @@ Los IDs de requisito (FPA-xxx) apuntan a la spec.
   máquina y servidor, clampeado a 0 y contado en metadata). Toda cifra
   lleva tag de procedencia: reported/derived (fuentes primarias y
   derivadas locales), cached (gh/terapia con fecha de fetch) o missing
-  (null con razón). Los IC bootstrap con n ~3 son gruesos por diseño —
+  (n/a con la razón en español; la razón cruda queda en `data-raw-reason`).
+  Los IC bootstrap con n ~3 son gruesos por diseño —
   es honestidad, no bug.
 

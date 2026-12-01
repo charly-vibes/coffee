@@ -65,10 +65,81 @@ def _fmt(x, nd=2):
     return "n/a" if x is None else f"{x:.{nd}f}"
 
 
+def _count_txt(v):
+    """n None → '?': jamás el literal 'None' impreso como valor
+    (coffe-tmm.11)."""
+    return "?" if v is None else v
+
+
+# coffe-tmm.11: los ids crudos del schema (métricas y razones) son contrato
+# de datos/export; lo visible se humaniza (nombre + unidad en español) y el
+# id crudo viaja en atributos data-* (data-metric / data-raw-reason). Lo
+# desconocido pasa tal cual — nunca una traducción inventada.
+_DDL_METRIC_LABELS = {
+    "errors_api_per_100": "errores de API por 100 interacciones",
+    "errors_terapia_per_100": "errores de terapia por 100 interacciones",
+    "recovery_p50_interactions": "recuperación (p50 de interacciones)",
+    "session_commit_latency_p50_h": "sesión→commit (horas, p50)",
+    "revert_ratio": "fracción de commits revertidos",
+    "fix_ratio": "fracción de tareas arregladas",
+    "test_commit_ratio": "fracción de commits con tests",
+    "ah_check_findings": "hallazgos de ah check",
+    "ci_fail_rate": "fracción de runs de CI fallidos",
+}
+
+_DDL_REASON_LABELS = {
+    "missing": "sin datos en el reporte",
+    "n_insuficiente": "muestra insuficiente",
+    "sin_varianza": "sin varianza en la muestra",
+    "ventana_pre_insuficiente": "ventana pre-adopción insuficiente",
+    "sin_meses_post": "sin meses post-adopción",
+    "ventana_ma_trimestral_insuficiente":
+        "media móvil trimestral sin ventana suficiente",
+    "repo_gone": "repo eliminado (404)",
+    "rate_limit": "la API devolvió límite de tasa",
+}
+
+
+def metric_label(mid):
+    """Id crudo de métrica → rótulo humano con unidad (coffe-tmm.11)."""
+    return _DDL_METRIC_LABELS.get(mid, mid)
+
+
+def reason_label(rid):
+    """Id crudo de razón → razón en español (coffe-tmm.11)."""
+    return _DDL_REASON_LABELS.get(rid, rid)
+
+
+def _na_cell(raw_reason=None):
+    """Celda de ausencia (coffe-tmm.11, patrón FPA-008 _na_cell de
+    viz_fpa_*): n/a con la razón en español — nunca un 0 ni una tasa
+    inventada. La razón cruda del JSON queda inspeccionable en
+    data-raw-reason (contrato de datos/export intacto)."""
+    if raw_reason:
+        return (f'<span class="fig" data-provenance="missing" '
+                f'data-raw-reason="{esc(raw_reason)}">n/a '
+                f'({esc(reason_label(raw_reason))})</span>')
+    return '<span class="fig" data-provenance="missing">n/a</span>'
+
+
+def _omitido_cell(raw_reason):
+    """Celda de estimador omitido (ITS/DiD, coffe-tmm.11): la razón se
+    lee en español y la cruda queda en data-raw-reason — nunca un delta
+    0 disfrazado."""
+    return (f'<span data-raw-reason="{esc(raw_reason)}">'
+            f'omitido: {esc(reason_label(raw_reason))}</span>')
+
+
 def _estimator_table(headers, rows_html, empty_msg):
+    """Tabla de estimadores. Los headers son strings (se escapan) o
+    tuplas (id_crudo, rótulo_humano) — coffe-tmm.11: el id viaja en
+    data-metric y lo visible es nombre + unidad en español."""
     if not rows_html:
         return f'<p class="placeholder">{esc(empty_msg)}</p>'
-    head = "".join(f"<th>{esc(h)}</th>" for h in headers)
+    head = "".join(
+        f'<th data-metric="{esc(h[0])}">{esc(h[1])}</th>'
+        if isinstance(h, tuple) else f"<th>{esc(h)}</th>"
+        for h in headers)
     body = "".join(rows_html)
     return (f'<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody>'
             f'</table>')
@@ -87,8 +158,7 @@ def _cell(row, field, nd=2, suffix=""):
     val = row.get(field)
     tag = (row.get("src") or {}).get(field) or "missing"
     if val is None:
-        reason = (row.get("reasons") or {}).get(field)
-        return fig("n/a" + (f" ({esc(reason)})" if reason else ""), "missing")
+        return _na_cell((row.get("reasons") or {}).get(field))
     if isinstance(val, dict):
         if not val:
             return fig("—", tag)  # {} = sin clases, distinto de missing
@@ -103,18 +173,23 @@ def its_rows_html(its):
     con reason explícito — nunca delta 0 disfrazado (spec)."""
     rows = []
     for e in its:
-        label = f"{esc(e.get('repo', '?'))} · {esc(e.get('metric', '?'))}"
+        mid = e.get("metric", "?")
+        label = (f"{esc(e.get('repo', '?'))} · "
+                 f'<span data-metric="{esc(mid)}">'
+                 f"{esc(metric_label(mid))}</span>")
         if e.get("delta") is None:
             rows.append(
                 f"<tr><td>{label}</td>"
-                f"<td colspan='3'>omitido: {esc(e.get('reason', 'sin razón'))}</td>"
+                f"<td colspan='3'>"
+                f"{_omitido_cell(e.get('reason', 'sin razón'))}</td>"
                 f"</tr>")
             continue
         rows.append(
             f"<tr><td>{label}</td>"
             f"<td>{fig(_fmt(e['delta']), 'derived')}</td>"
             f"<td>IC 95%: {_fmt(e.get('ci_low'))} … {_fmt(e.get('ci_high'))}</td>"
-            f"<td>n_pre {e.get('n_pre', '?')} · n_post {e.get('n_post', '?')}</td>"
+            f"<td>n_pre {_count_txt(e.get('n_pre'))} · "
+            f"n_post {_count_txt(e.get('n_post'))}</td>"
             f"</tr>")
     return rows
 
@@ -124,11 +199,14 @@ def did_rows_html(did_rows):
     regla dura n<3 → omitido con reason, el punto no se grafica (anti-anécdota)."""
     rows = []
     for e in did_rows:
-        label = esc(e.get("metric", "?"))
+        mid = e.get("metric", "?")
+        label = (f'<span data-metric="{esc(mid)}">'
+                 f"{esc(metric_label(mid))}</span>")
         if e.get("did") is None:
             rows.append(
                 f"<tr><td>{label}</td>"
-                f"<td colspan='3'>omitido: {esc(e.get('reason', 'sin razón'))}</td>"
+                f"<td colspan='3'>"
+                f"{_omitido_cell(e.get('reason', 'sin razón'))}</td>"
                 f"</tr>")
             continue
         rows.append(
@@ -137,7 +215,7 @@ def did_rows_html(did_rows):
             f"<td>IC 95%: {_fmt(e.get('ci_low'))} … {_fmt(e.get('ci_high'))}</td>"
             f"<td>Δ trat {_fmt(e.get('delta_treatment'))} · "
             f"Δ ctrl {_fmt(e.get('delta_control'))}</td>"
-            f"<td>n_treatment: {e.get('n_treatment', '?')} · "
-            f"n_control: {e.get('n_control', '?')}</td>"
+            f"<td>n_treatment: {_count_txt(e.get('n_treatment'))} · "
+            f"n_control: {_count_txt(e.get('n_control'))}</td>"
             f"</tr>")
     return rows

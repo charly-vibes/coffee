@@ -5,9 +5,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from viz_ddl_common import (VIEW_TITLES, _cell, _estimator_table, _fmt,
-                            _monthly_rows, did_rows_html, esc, fig,
-                            its_rows_html, placeholder, prov_tag)
+from viz_ddl_common import (VIEW_TITLES, _cell, _count_txt, _estimator_table,
+                            _fmt, _monthly_rows, _na_cell, did_rows_html,
+                            esc, fig, its_rows_html, metric_label, placeholder,
+                            prov_tag, reason_label)
 
 
 def view_adopcion(report):
@@ -126,12 +127,18 @@ def _dose_block(e):
 
     coffe-tmm.4: n, asociación y limitación causal en lenguaje llano; no se
     inventa significancia (el ρ se muestra sin p-valor)."""
-    label = esc(e.get("metric", "?"))
+    mid = e.get("metric", "?")
+    # coffe-tmm.11: el heading muestra nombre + unidad; el id crudo queda
+    # en data-metric (contrato de datos/export intacto).
+    label = esc(metric_label(mid))
     rho = e.get("spearman_rho")
     if rho is None or (e.get("n") or 0) < 3:
-        reason = esc(e.get("reason", "n_insuficiente"))
-        return (f'<p class="placeholder">{label}: no graficada ({reason}), '
-                f'n = {e.get("n", "?")}</p>')
+        reason = e.get("reason", "n_insuficiente")
+        # la razón cruda queda inspeccionable; lo visible es español
+        return (f'<p class="placeholder" data-metric="{esc(mid)}" '
+                f'data-raw-reason="{esc(reason)}">{label}: '
+                f'no graficada ({esc(reason_label(reason))}), '
+                f'n = {_count_txt(e.get("n"))}</p>')
     points = [p for p in (e.get("points") or [])
               if p.get("dose") is not None
               and p.get("outcome") is not None]
@@ -144,7 +151,8 @@ def _dose_block(e):
                    "causalidad)")
     else:
         lectura = "sin asociación monótona detectada con este n"
-    return (f'<div class="scatter-block"><h3>{label}</h3>'
+    return (f'<div class="scatter-block" data-metric="{esc(mid)}">'
+            f"<h3>{label}</h3>"
             f"{fig(f'ρ = {rho:.2f} · n = {e["n"]} — {lectura}', 'reported')}"
             f"{_scatter_svg(points, y_label=y_label)}</div>")
 
@@ -243,17 +251,26 @@ def view_errores(report):
                 f'{prov_tag("missing")}</p>')
     trs = []
     for r in rows:
+        # coffe-tmm.11: denominador None es n/a (con razón) — jamás el
+        # literal None, un 0 fake ni una tasa inventada.
+        inter = r.get("interactions")
+        inter_cell = (esc(str(inter)) if inter is not None
+                      else _na_cell((r.get("reasons") or {}).get("interactions")))
         trs.append(
             f'<tr data-repo="{esc(r.get("repo", "?"))}">'
             f'<td>{esc(r.get("repo", "?"))}</td><td>{esc(r.get("month", ""))}</td>'
-            f'<td>{esc(str(r.get("interactions")))}</td>'
+            f"<td>{inter_cell}</td>"
             f"<td>{_cell(r, 'errors_api_per_100')}</td>"
             f"<td>{_cell(r, 'errors_terapia_per_100')}</td></tr>")
     return (f'<h2>{esc(VIEW_TITLES["errores"])}</h2>'
             "<p>Errores por 100 interacciones (el denominador va en el row):</p>"
-            + _estimator_table(["repo", "mes", "interacciones", "errores API/100",
-                            "clases terapia/100"],
-                           trs, "Errores: sin datos"))
+            + _estimator_table(
+                ["repo", "mes", "interacciones",
+                 ("errors_api_per_100",
+                  "errores de API por 100 interacciones"),
+                 ("errors_terapia_per_100",
+                  "errores de terapia por 100 interacciones")],
+                trs, "Errores: sin datos"))
 
 
 def view_calidad(report):
@@ -277,9 +294,13 @@ def view_calidad(report):
     return (f'<h2>{esc(VIEW_TITLES["calidad"])}</h2>'
             "<p>Cuatro proxies separados — <strong>sin score compuesto</strong> "
             "(combinarlos inventaría una métrica que no medimos):</p>"
-            + _estimator_table(["repo", "mes", "revert_ratio", "fix_ratio",
-                            "test_commit_ratio", "ah_check_findings"],
-                           trs, "Calidad: sin datos"))
+            + _estimator_table(
+                ["repo", "mes",
+                 ("revert_ratio", "fracción de commits revertidos"),
+                 ("fix_ratio", "fracción de tareas arregladas"),
+                 ("test_commit_ratio", "fracción de commits con tests"),
+                 ("ah_check_findings", "hallazgos de ah check")],
+                trs, "Calidad: sin datos"))
 
 
 def view_html(view, report):

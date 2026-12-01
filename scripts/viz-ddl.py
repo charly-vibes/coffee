@@ -25,8 +25,9 @@ import viz_ddl_html  # noqa: E402
 import viz_ddl_views  # noqa: E402
 from viz_ddl_common import (  # noqa: E402,F401
     DDL_SCHEMA, SKELETON_REPORT, VIEWS, VIEW_TITLES,
-    _cell, _estimator_table, _fmt, _monthly_rows,
-    did_rows_html, esc, fig, its_rows_html, placeholder, prov_tag,
+    _cell, _count_txt, _estimator_table, _fmt, _monthly_rows, _na_cell,
+    _omitido_cell, did_rows_html, esc, fig, its_rows_html, metric_label,
+    placeholder, prov_tag, reason_label,
 )
 from viz_ddl_html import (  # noqa: E402,F401
     CSS_EXTRA, DISCLOSURE, JS,
@@ -42,8 +43,10 @@ from viz_ddl_views import (  # noqa: E402,F401
 __all__ = [  # re-export: nombres públicos que tests/consumidores esperan acá
     "DDL_SCHEMA", "SKELETON_REPORT", "VIEWS", "VIEW_TITLES",
     "DISCLOSURE", "CSS_EXTRA", "JS",
+    "_count_txt", "_na_cell", "_omitido_cell",
     "add_export_buttons", "build_html", "did_rows_html", "esc", "fig",
-    "its_rows_html", "load_report", "main", "placeholder", "prov_tag",
+    "its_rows_html", "load_report", "main", "metric_label", "placeholder",
+    "prov_tag", "reason_label",
     "sections_html", "tabs_html", "validate_report", "view_adopcion",
     "view_calidad", "view_dosis_respuesta", "view_errores", "view_html",
     "view_lazo_feedback", "view_pre_post",
