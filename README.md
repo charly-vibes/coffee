@@ -54,9 +54,12 @@ los cuida `tests/test_site_nav.py`.
 | `data/usage_hourly.json` | 398K | Datos hora a hora de v2 (sin filtrar). |
 | `data/daily_summary.json` | 32K | Resumen diario v2. |
 | `data/tool_timeline.json` | 1.5K | Timeline de herramientas (primera/última vez). |
-| `data/agent_metrics.json` | 2.2M | **Dataset del comportamiento del agente.** `daily` (prompts/turnos/segundos/abortos/errores/reintentos), `tasks` (series paralelas `day`/`s`/`sp`/`src`/`model`/`f` para percentiles exactos), `repos` (días con commit por mes) y `metadata.coverage` por fuente (pi, claude-cli con y sin señal de aborto; amp/omp/codex fuera con razón). |
+| `data/agent_metrics.json` | 2.5M | **Dataset del comportamiento del agente.** `daily` (prompts/turnos/segundos/abortos/errores/reintentos), `tasks` (series paralelas `day`/`s`/`sp`/`src`/`model`/`f` más `att`/`log` de reintentos (coffe-wdr), `cls` de taxonomía glue/judgment/repair (coffe-d7b) y `tokens` por tarea (coffe-o50) para percentiles exactos), `models_stats` (retry y shares por clase), `models_acceptance` (first-pass acceptance y rework por modelo, coffe-x4k), `models_attention` (minutos humanos por accepted ticket vs budget, coffe-93vb), `repos` (días con commit por mes), `ops` (10 slices: latency, completion+intervention, fallback, quota, subscription, concurrency, runway, offpeak, costshape, nightlane) y `metadata.coverage` por fuente (pi, claude-cli con y sin señal de aborto; amp/omp/codex fuera con razón). |
 | `data/agent-dashboard.html` | 583K | **Dashboard Comportamiento del agente.** Métricas del talk de Ronacher por período (prompts/día, P90 de tarea, horas de agente, abortos/reintentos, repos creados/mantenidos, escala) + detalle mensual, tabla por modelo y cobertura de fuentes. En <https://charly-vibes.github.io/coffee/data/agent-dashboard.html>. |
 | `data/ddl_effect.json` | 148K | **Efecto del toolset ddl.** Panel repo × mes (adopción, dosis, recovery, latencia, CI, proxies git, ah findings) + ITS/DiD/dosis-respuesta con provenance por cifra (coffe-q9z). |
+| `data/task_beads.json` | 699K | **Join tareas ↔ beads** (coffe-v7wn.5): cada tarea con su bead atribuida (explicit/git/temporal con confianza), coste por bead y accepted_beads del ledger. Lo leen ops.cost_per_bead, ops.completion y el estimador v0. |
+| `data/bead_index.json` | 57K | Agregados repo × mes desde `.beads/issues.jsonl` sin texto de issues (coffe-dnx.4); lo valida el nightly con `--validate-bead`. |
+| `data/model_eval.json` | 88B | Esqueleto de corridas del evaluador de modelos (`scripts/model-eval.py`, coffe-dnx.7/.9): vacío hasta la primera corrida. |
 | `data/ddl-dashboard.html` | 132K | **Dashboard ddl.** 6 vistas (adopción, dosis-respuesta, pre/post+DiD, lazo de feedback, errores, calidad) + disclosure de confusores (coffe-31l..46h). En <https://charly-vibes.github.io/coffee/data/ddl-dashboard.html>. |
 
 ### Documentos
@@ -66,6 +69,8 @@ los cuida `tests/test_site_nav.py`.
 | `data/resumen-datos-v3.md` | **Resumen final.** Datos filtrados solo charly, con tablas mensuales, sesiones, skills, comandos, proyectos top. Refleja el snapshot de 2026-06-10; el JSON actual ya lo supera (ver nota abajo). |
 | `data/resumen-datos-2026-06-10.md` | Resumen preliminar v2 (sin filtrar). |
 | `docs/model-cost-estimate-v0.md` (+ `.json`) | Salida del estimador v0 (`scripts/model-cost-estimate-v0.py`), generada a mano el 2026-11-26 para la ventana 2026-09-01 → fin del reporte. Trae la metodología, la cobertura (proyectos resueltos, eventos acreditados) y lo excluido con razón; el `.json` es la evidencia regenerable. **No** la refresca el nightly: si el reporte cambia, hay que re-correr el script. |
+| `docs/agent-ops-metrics.md` | **Catálogo de métricas del comportamiento del agente** (secciones A–E): qué mide cada slice `agent_metrics_ops_*`, definiciones, provenance y los faltantes por prioridad. Referenciado por los propios slices como fuente de la convención (p.ej. ops.runway, ops.nightlane). |
+| `docs/model-eval-protocol.md` | **Protocolo del evaluador de modelos** (coffe-dnx): esquema de `config/model_eval.json`, reglas de corrida y validación del runner (`scripts/model-eval.py`). |
 
 > **Nota:** el boceto de la serie vive en `microdancing/drafts/serie-aprendizaje-6-meses-boceto.md`, no en este repo.
 
@@ -142,7 +147,7 @@ Notas de reproducibilidad entre máquinas:
 
 ### Regeneración nocturna (coffe-nly1)
 
-`scripts/nightly-update.sh` corre el pipeline completo de regeneración (tracker → Gantt → dashboard → guía → index → README) y pushea a `main` si hay cambios; `scripts/update-readme-docs.py` refresca los bloques CHECK-DOCS/CTX-DOCS del README reutilizando `expected_doc_figures()` de `viz-fpa.py` (única fuente del formato) y deriva del disco la columna Tamaño de la tabla de datos generados. Corre vía timer de systemd user (`coffee-nightly.timer`, diario 03:30, `Persistent=true`), instalado en `~/.config/systemd/user/`. Logs: `journalctl --user -u coffee-nightly.service`. Flag `--no-push` para correr sin commit/push.
+`scripts/nightly-update.sh` corre el pipeline completo de regeneración (usage-tracker → agent-metrics-tracker (`--validate`) + los 10 slices `agent_metrics_ops_*` → ddl-effect-tracker → viz-agent (+`--update-docs`/`--check-docs`) → viz-ctx → Gantt → viz-fpa (+guía) → viz-ddl → viz-index → update-readme-docs → `--check-docs` ×2) y pushea a `main` si hay cambios; `scripts/update-readme-docs.py` refresca los bloques CHECK-DOCS/CTX-DOCS del README reutilizando `expected_doc_figures()` de `viz-fpa.py` (única fuente del formato) y deriva del disco la columna Tamaño de la tabla de datos generados. Corre vía timer de systemd user (`coffee-nightly.timer`, diario 03:30, `Persistent=true`), instalado en `~/.config/systemd/user/`. Logs: `journalctl --user -u coffee-nightly.service`. Flag `--no-push` para correr sin commit/push.
 
 ### GitHub Pages
 
@@ -233,8 +238,8 @@ Ronacher) sobre los logs locales, con selector de período pre-calculado:
 Las ventanas (todo, YTD, año, trimestre, mes y todo rango contiguo ≥2 meses)
 se calculan en Python con percentiles exactos sobre las tareas de la ventana
 — nunca promediando P90 mensuales. Esquema en
-`specs/agent-metrics.schema.json`; tests en `tests/test_agent_metrics.py` y
-`tests/test_viz_agent.py` (el JS se ejecuta en node con stub de DOM, incluida
+`specs/agent-metrics.schema.json`; tests en `tests/test_agent_metrics_{contract,tasks,beads,sessions,task_beads}.py`
+y `tests/test_viz_agent.py` (el JS se ejecuta en node con stub de DOM, incluida
 la ventana vacía y el deep-link por hash). Las cifras headline del README las
 escribe `scripts/viz-agent.py --update-docs` y las verifica `--check-docs`
 (bloque `AGENT-DOCS`, mismo patrón que FPA-143/CTX-DOCS).

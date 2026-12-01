@@ -28,11 +28,11 @@ quedan en manos del operador.
 
 | Métrica | Definición | Fuente / cómo | Ticket |
 |---|---|---|---|
-| **Shadow price del plan** | cost_imputed (API-equivalente) / monthly_fee por ventana; comparar vs utilization target 0.65–0.85 del window más binding | `ops.subscription` extendido a GLM Coding Plan: período+fee en `config/fpa.json`, rutas z-ai/glm → carril notional | coffe (creado: wire GLM Coding Plan) |
-| **Quota burn rate / runway** | tokens/min vs allowance restante de la ventana 5h ⇒ minutos hasta agotamiento; el lead predictor del sweep (claude: "quota runway") | derivable de turnos pi + fecha de reset; requiere mapear allowance del plan a créditos | (nuevo: ver ticket) |
+| **Shadow price del plan** | cost_imputed (API-equivalente) / monthly_fee por ventana; comparar vs utilization target 0.65–0.85 del window más binding | **implementado**: período+fee de GLM Coding Plan en `config/fpa.json`, rutas z-ai/glm → carril notional; utilización GLM medida en el nightly (30%) | coffe (creado: wire GLM Coding Plan) |
+| **Quota burn rate / runway** | tokens/min vs allowance restante de la ventana 5h ⇒ minutos hasta agotamiento; el lead predictor del sweep (claude: "quota runway") | derivable de turnos pi + fecha de reset; requiere mapear allowance del plan a créditos | **implementado: `ops.runway`** (`scripts/agent_metrics_ops_runway.py`, coffe-z31; consume `quota_signatures` + `credit_formula` del config) |
 | **Quota-exhaustion events por agent-hour** | conteo con firma (429/quota/limit) por hora de agente | `ops.quota_events` hoy vacío: faltan firmas pi para zai/deepseek/openrouter | coffe (creado: quota signatures) |
 | **Queue wait por causa** | wait atribuido a (a) scheduler, (b) quota/capacidad, (c) dependencia; solo (b) es accionable por compra | hoy `queue_wait` null-con-razón (no hay TTFT en logs locales); documentar permanente o capturar ttft | (nuevo) |
-| **Coste por accepted bead (v0 arreglado)** | $ sesión / bead cerrado, carriles real vs notional separados | `model-cost-estimate-v0.py` — hoy crashea (KeyError 'mixed') | coffe (creado: estimator crash) |
+| **Coste por accepted bead (v0)** | $ sesión / bead cerrado, carriles real vs notional separados | `model-cost-estimate-v0.py` — el crash histórico (KeyError 'mixed') está resuelto: `EXCLUDED_MODELS` excluye el modelo agregado con razón (model_cost_core.py) | coffe (creado: estimator crash) |
 
 ## C. Faltantes para trackear asignación de tareas (prioridad 2)
 
@@ -161,9 +161,7 @@ budget 150 min/día, ajustables por el dossier sin tocar código).
   se computa solo si las tareas traen `lane` (y rows/beads para la
   acceptance con `key="lane"`); si no, `by_lane` queda n/a con razón
   `sin_lane_en_tarea` — nunca una distribución inventada.
-- **Hook de emisión:** la función pura está lista y re-exportada; el
-  cableado en agent_metrics_report.py (hermano de `models_acceptance`) lo
-  hace otro cambio — gap declarado hasta que exista.
+- **Hook de emisión:** cableado — `agent_metrics_report.py` importa `models_attention` y lo emite en `build_report` (hermano de `models_acceptance`), con `window_days` derivado del rango de `days` y constantes de `config/fpa.json → attention` (coffe-93vb).
 
 ## D. Faltantes para aprovechar batch API + PAYG (prioridad 2)
 

@@ -18,3 +18,9 @@ data/cache/
 
 # Pretender local state (baseline pretender-baseline.json IS tracked)
 .pretender/
+
+# Housekeeping coffe-hk: tool state local (regenerable / conocimiento de sesiones)
+.pytest_cache/
+.genesis/
+.whisper/
+.beads.gate.lock
