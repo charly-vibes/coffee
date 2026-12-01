@@ -1005,6 +1005,46 @@
           "per_1k_display": "$483.33",
           "totals_only": false
         },
+        "provider": {
+          "children": [
+            {
+              "children": [],
+              "cost": 135.0,
+              "cost_display": "$135.00",
+              "delta_display": "n/a",
+              "interactions": 190,
+              "interactions_display": "190",
+              "key": "provider:anthropic",
+              "label": "anthropic",
+              "pct_display": "93.1%",
+              "per_1k_display": "$710.53",
+              "totals_only": false
+            },
+            {
+              "children": [],
+              "cost": 10.0,
+              "cost_display": "$10.00",
+              "delta_display": "n/a",
+              "interactions": 110,
+              "interactions_display": "110",
+              "key": "provider:openai",
+              "label": "openai",
+              "pct_display": "6.9%",
+              "per_1k_display": "$90.91",
+              "totals_only": false
+            }
+          ],
+          "cost": 145.0,
+          "cost_display": "$145.00",
+          "delta_display": "n/a",
+          "interactions": 300,
+          "interactions_display": "300",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "100.0%",
+          "per_1k_display": "$483.33",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$232.26 *",
           "children": [
@@ -1603,6 +1643,46 @@
           "per_1k_display": "$500.00",
           "totals_only": false
         },
+        "provider": {
+          "children": [
+            {
+              "children": [],
+              "cost": 40.0,
+              "cost_display": "$40.00",
+              "delta_display": "n/a",
+              "interactions": 60,
+              "interactions_display": "60",
+              "key": "provider:anthropic",
+              "label": "anthropic",
+              "pct_display": "80.0%",
+              "per_1k_display": "$666.67",
+              "totals_only": false
+            },
+            {
+              "children": [],
+              "cost": 10.0,
+              "cost_display": "$10.00",
+              "delta_display": "n/a",
+              "interactions": 40,
+              "interactions_display": "40",
+              "key": "provider:openai",
+              "label": "openai",
+              "pct_display": "20.0%",
+              "per_1k_display": "$250.00",
+              "totals_only": false
+            }
+          ],
+          "cost": 50.0,
+          "cost_display": "$50.00",
+          "delta_display": "n/a",
+          "interactions": 100,
+          "interactions_display": "100",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "100.0%",
+          "per_1k_display": "$500.00",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$100.00 *",
           "children": [
@@ -2193,6 +2273,46 @@
           "interactions_display": "100",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "100.0%",
+          "per_1k_display": "$650.00",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [
+            {
+              "children": [],
+              "cost": 65.0,
+              "cost_display": "$65.00",
+              "delta_display": "+62.5%",
+              "interactions": 100,
+              "interactions_display": "100",
+              "key": "provider:anthropic",
+              "label": "anthropic",
+              "pct_display": "100.0%",
+              "per_1k_display": "$650.00",
+              "totals_only": false
+            },
+            {
+              "children": [],
+              "cost": 0,
+              "cost_display": "n/a",
+              "delta_display": "-100.0%",
+              "interactions": 0,
+              "interactions_display": "0",
+              "key": "provider:openai",
+              "label": "openai",
+              "pct_display": "n/a",
+              "per_1k_display": "n/a",
+              "totals_only": false
+            }
+          ],
+          "cost": 65.0,
+          "cost_display": "$65.00",
+          "delta_display": "+30.0%",
+          "interactions": 100,
+          "interactions_display": "100",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "100.0%",
           "per_1k_display": "$650.00",
           "totals_only": false
@@ -2791,6 +2911,46 @@
           "interactions_display": "100",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "100.0%",
+          "per_1k_display": "$300.00",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [
+            {
+              "children": [],
+              "cost": 30.0,
+              "cost_display": "$30.00",
+              "delta_display": "-53.8%",
+              "interactions": 30,
+              "interactions_display": "30",
+              "key": "provider:anthropic",
+              "label": "anthropic",
+              "pct_display": "100.0%",
+              "per_1k_display": "$1,000.00",
+              "totals_only": false
+            },
+            {
+              "children": [],
+              "cost": 0.0,
+              "cost_display": "n/a",
+              "delta_display": "n/a",
+              "interactions": 70,
+              "interactions_display": "70",
+              "key": "provider:openai",
+              "label": "openai",
+              "pct_display": "n/a",
+              "per_1k_display": "n/a",
+              "totals_only": false
+            }
+          ],
+          "cost": 30.0,
+          "cost_display": "$30.00",
+          "delta_display": "-53.8%",
+          "interactions": 100,
+          "interactions_display": "100",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "100.0%",
           "per_1k_display": "$300.00",
           "totals_only": false
@@ -3394,6 +3554,46 @@
           "per_1k_display": "$575.00",
           "totals_only": false
         },
+        "provider": {
+          "children": [
+            {
+              "children": [],
+              "cost": 105.0,
+              "cost_display": "$105.00",
+              "delta_display": "n/a",
+              "interactions": 160,
+              "interactions_display": "160",
+              "key": "provider:anthropic",
+              "label": "anthropic",
+              "pct_display": "91.3%",
+              "per_1k_display": "$656.25",
+              "totals_only": false
+            },
+            {
+              "children": [],
+              "cost": 10.0,
+              "cost_display": "$10.00",
+              "delta_display": "n/a",
+              "interactions": 40,
+              "interactions_display": "40",
+              "key": "provider:openai",
+              "label": "openai",
+              "pct_display": "8.7%",
+              "per_1k_display": "$250.00",
+              "totals_only": false
+            }
+          ],
+          "cost": 115.0,
+          "cost_display": "$115.00",
+          "delta_display": "n/a",
+          "interactions": 200,
+          "interactions_display": "200",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "100.0%",
+          "per_1k_display": "$575.00",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$200.00 *",
           "children": [
@@ -3988,6 +4188,46 @@
           "interactions_display": "100",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "100.0%",
+          "per_1k_display": "$300.00",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [
+            {
+              "children": [],
+              "cost": 30.0,
+              "cost_display": "$30.00",
+              "delta_display": "n/a",
+              "interactions": 30,
+              "interactions_display": "30",
+              "key": "provider:anthropic",
+              "label": "anthropic",
+              "pct_display": "100.0%",
+              "per_1k_display": "$1,000.00",
+              "totals_only": false
+            },
+            {
+              "children": [],
+              "cost": 0.0,
+              "cost_display": "n/a",
+              "delta_display": "n/a",
+              "interactions": 70,
+              "interactions_display": "70",
+              "key": "provider:openai",
+              "label": "openai",
+              "pct_display": "n/a",
+              "per_1k_display": "n/a",
+              "totals_only": false
+            }
+          ],
+          "cost": 30.0,
+          "cost_display": "$30.00",
+          "delta_display": "n/a",
+          "interactions": 100,
+          "interactions_display": "100",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "100.0%",
           "per_1k_display": "$300.00",
           "totals_only": false
@@ -4587,6 +4827,46 @@
           "interactions_display": "200",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "100.0%",
+          "per_1k_display": "$575.00",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [
+            {
+              "children": [],
+              "cost": 105.0,
+              "cost_display": "$105.00",
+              "delta_display": "n/a",
+              "interactions": 160,
+              "interactions_display": "160",
+              "key": "provider:anthropic",
+              "label": "anthropic",
+              "pct_display": "91.3%",
+              "per_1k_display": "$656.25",
+              "totals_only": false
+            },
+            {
+              "children": [],
+              "cost": 10.0,
+              "cost_display": "$10.00",
+              "delta_display": "n/a",
+              "interactions": 40,
+              "interactions_display": "40",
+              "key": "provider:openai",
+              "label": "openai",
+              "pct_display": "8.7%",
+              "per_1k_display": "$250.00",
+              "totals_only": false
+            }
+          ],
+          "cost": 115.0,
+          "cost_display": "$115.00",
+          "delta_display": "n/a",
+          "interactions": 200,
+          "interactions_display": "200",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "100.0%",
           "per_1k_display": "$575.00",
           "totals_only": false
@@ -5191,6 +5471,46 @@
           "per_1k_display": "$483.33",
           "totals_only": false
         },
+        "provider": {
+          "children": [
+            {
+              "children": [],
+              "cost": 135.0,
+              "cost_display": "$135.00",
+              "delta_display": "n/a",
+              "interactions": 190,
+              "interactions_display": "190",
+              "key": "provider:anthropic",
+              "label": "anthropic",
+              "pct_display": "93.1%",
+              "per_1k_display": "$710.53",
+              "totals_only": false
+            },
+            {
+              "children": [],
+              "cost": 10.0,
+              "cost_display": "$10.00",
+              "delta_display": "n/a",
+              "interactions": 110,
+              "interactions_display": "110",
+              "key": "provider:openai",
+              "label": "openai",
+              "pct_display": "6.9%",
+              "per_1k_display": "$90.91",
+              "totals_only": false
+            }
+          ],
+          "cost": 145.0,
+          "cost_display": "$145.00",
+          "delta_display": "n/a",
+          "interactions": 300,
+          "interactions_display": "300",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "100.0%",
+          "per_1k_display": "$483.33",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$232.26 *",
           "children": [
@@ -5786,6 +6106,46 @@
           "interactions_display": "200",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "100.0%",
+          "per_1k_display": "$475.00",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [
+            {
+              "children": [],
+              "cost": 95.0,
+              "cost_display": "$95.00",
+              "delta_display": "n/a",
+              "interactions": 130,
+              "interactions_display": "130",
+              "key": "provider:anthropic",
+              "label": "anthropic",
+              "pct_display": "100.0%",
+              "per_1k_display": "$730.77",
+              "totals_only": false
+            },
+            {
+              "children": [],
+              "cost": 0.0,
+              "cost_display": "n/a",
+              "delta_display": "n/a",
+              "interactions": 70,
+              "interactions_display": "70",
+              "key": "provider:openai",
+              "label": "openai",
+              "pct_display": "n/a",
+              "per_1k_display": "n/a",
+              "totals_only": false
+            }
+          ],
+          "cost": 95.0,
+          "cost_display": "$95.00",
+          "delta_display": "n/a",
+          "interactions": 200,
+          "interactions_display": "200",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "100.0%",
           "per_1k_display": "$475.00",
           "totals_only": false
@@ -6390,6 +6750,46 @@
           "per_1k_display": "$483.33",
           "totals_only": false
         },
+        "provider": {
+          "children": [
+            {
+              "children": [],
+              "cost": 135.0,
+              "cost_display": "$135.00",
+              "delta_display": "n/a",
+              "interactions": 190,
+              "interactions_display": "190",
+              "key": "provider:anthropic",
+              "label": "anthropic",
+              "pct_display": "93.1%",
+              "per_1k_display": "$710.53",
+              "totals_only": false
+            },
+            {
+              "children": [],
+              "cost": 10.0,
+              "cost_display": "$10.00",
+              "delta_display": "n/a",
+              "interactions": 110,
+              "interactions_display": "110",
+              "key": "provider:openai",
+              "label": "openai",
+              "pct_display": "6.9%",
+              "per_1k_display": "$90.91",
+              "totals_only": false
+            }
+          ],
+          "cost": 145.0,
+          "cost_display": "$145.00",
+          "delta_display": "n/a",
+          "interactions": 300,
+          "interactions_display": "300",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "100.0%",
+          "per_1k_display": "$483.33",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$232.26 *",
           "children": [
@@ -6986,6 +7386,46 @@
           "interactions_display": "300",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "100.0%",
+          "per_1k_display": "$483.33",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [
+            {
+              "children": [],
+              "cost": 135.0,
+              "cost_display": "$135.00",
+              "delta_display": "n/a",
+              "interactions": 190,
+              "interactions_display": "190",
+              "key": "provider:anthropic",
+              "label": "anthropic",
+              "pct_display": "93.1%",
+              "per_1k_display": "$710.53",
+              "totals_only": false
+            },
+            {
+              "children": [],
+              "cost": 10.0,
+              "cost_display": "$10.00",
+              "delta_display": "n/a",
+              "interactions": 110,
+              "interactions_display": "110",
+              "key": "provider:openai",
+              "label": "openai",
+              "pct_display": "6.9%",
+              "per_1k_display": "$90.91",
+              "totals_only": false
+            }
+          ],
+          "cost": 145.0,
+          "cost_display": "$145.00",
+          "delta_display": "n/a",
+          "interactions": 300,
+          "interactions_display": "300",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "100.0%",
           "per_1k_display": "$483.33",
           "totals_only": false

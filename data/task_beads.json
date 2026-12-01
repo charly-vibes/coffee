@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-01T15:24:48.283251+00:00",
+    "generated_at": "2026-12-01T16:15:39.555069+00:00",
     "repo_roots": [
       "~/para/areas/dev/gh"
     ],
@@ -9,7 +9,7 @@
       "git": 0.8,
       "temporal": 0.5
     },
-    "n_beads": 8664,
+    "n_beads": 8666,
     "resolution": "explicit (id en el prompt de la tarea) > git (rama o commit del repo menciona el id, tarea dentro de la ventana del bead) > temporal (inicio de la tarea dentro de [started_at, closed_at] del bead, closed_at null = abierto, mismo repo).",
     "temporal_window": "[started_at, closed_at] del bead; techo de confianza 0.5 y ventana declarada en cada fila temporal",
     "formula": "S(b) = sesiones atribuidas a b con method ∈ {explicit, git}; cost_per_bead(b) = Σ c(s) con c(s) = session_spend[s].cost_effective; las filas temporal NO suman coste (solo n_temporal). Sesión en k beads: c(s) repartido por peso de confianza w (share = c(s)·w/Σw, w = mayor confianza de sus filas hacia el bead; explicit 1.0, git 0.8) con split: true. cost_per_bead_p50 = p50 sobre beads con |S(b)| >= 1; n_beads_sin_coste = beads con S(b) = ∅. accepted_beads (coffe-v7wn.5, métrica 11): bead aceptada = cerrada (closed_at) Y cohort no ambigua (n_sessions >= 1, n_temporal == 0); día de las cifras = closed_at en la TZ del reporte (task_day), mes = mes UTC de closed_at; cost del mes = Σ cost_per_bead de las beads aceptadas del mes; cost_per_bead del mes = cost / beads, null con razón 'no_accepted_beads_in_month' si el mes no tiene (FPA-008: nunca 0); temporal_rows_excluded_pct = % de filas de atribución que son temporal (nunca suman coste).",
@@ -30048,160 +30048,83 @@
       }
     },
     {
-      "task": 7186,
-      "session": 2236,
+      "task": 7173,
+      "session": 2228,
+      "bead": "campanas-51x",
+      "method": "git",
+      "confidence": 0.8
+    },
+    {
+      "task": 7177,
+      "session": 2228,
+      "bead": "campanas-51x",
+      "method": "git",
+      "confidence": 0.8
+    },
+    {
+      "task": 7179,
+      "session": 2230,
+      "bead": "campanas-51x",
+      "method": "git",
+      "confidence": 0.8
+    },
+    {
+      "task": 7180,
+      "session": 2228,
+      "bead": "campanas-51x",
+      "method": "git",
+      "confidence": 0.8
+    },
+    {
+      "task": 7182,
+      "session": 2228,
+      "bead": "campanas-51x",
+      "method": "git",
+      "confidence": 0.8
+    },
+    {
+      "task": 7201,
+      "session": 2242,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7187,
-      "session": 2236,
+      "task": 7202,
+      "session": 2242,
       "bead": "elegua-kaqt",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7187,
-      "session": 2236,
+      "task": 7202,
+      "session": 2242,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7188,
-      "session": 2236,
+      "task": 7203,
+      "session": 2242,
       "bead": "elegua-kaqt",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7188,
-      "session": 2236,
+      "task": 7203,
+      "session": 2242,
       "bead": "elegua-6yqy",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
-      "task": 7188,
-      "session": 2236,
-      "bead": "elegua-6igp",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7189,
-      "session": 2236,
-      "bead": "elegua-6yqy",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7189,
-      "session": 2236,
-      "bead": "elegua-6igp",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7190,
-      "session": 2236,
-      "bead": "elegua-wp8s",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7190,
-      "session": 2236,
-      "bead": "elegua-i67n",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7190,
-      "session": 2236,
-      "bead": "elegua-6igp",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7192,
-      "session": 2236,
-      "bead": "elegua-i67n",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7192,
-      "session": 2236,
-      "bead": "elegua-6igp",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7194,
-      "session": 2236,
-      "bead": "elegua-6igp",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7194,
-      "session": 2236,
-      "bead": "elegua-exgo",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7197,
-      "session": 2236,
-      "bead": "elegua-6igp",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7197,
-      "session": 2236,
-      "bead": "elegua-2r8",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7201,
-      "session": 2236,
-      "bead": "elegua-6igp",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7201,
-      "session": 2236,
-      "bead": "elegua-779",
-      "method": "git",
-      "confidence": 0.8,
-      "split": true
-    },
-    {
-      "task": 7204,
-      "session": 2236,
+      "task": 7203,
+      "session": 2242,
       "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
@@ -30209,105 +30132,170 @@
     },
     {
       "task": 7204,
-      "session": 2236,
-      "bead": "elegua-bon",
+      "session": 2242,
+      "bead": "elegua-6yqy",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7204,
+      "session": 2242,
+      "bead": "elegua-6igp",
       "method": "git",
       "confidence": 0.8,
       "split": true
     },
     {
       "task": 7205,
-      "session": 2240,
-      "bead": "pretender-ir7",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-05-22T17:22:50+00:00",
-        "closed_at": "2026-06-17T18:42:22+00:00"
-      }
+      "session": 2242,
+      "bead": "elegua-wp8s",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
-      "task": 7206,
-      "session": 2240,
-      "bead": "pretender-ir7",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-05-22T17:22:50+00:00",
-        "closed_at": "2026-06-17T18:42:22+00:00"
-      }
+      "task": 7205,
+      "session": 2242,
+      "bead": "elegua-i67n",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
-      "task": 7208,
-      "session": 2240,
-      "bead": "pretender-ir7",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-05-22T17:22:50+00:00",
-        "closed_at": "2026-06-17T18:42:22+00:00"
-      }
+      "task": 7205,
+      "session": 2242,
+      "bead": "elegua-6igp",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7207,
+      "session": 2242,
+      "bead": "elegua-i67n",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7207,
+      "session": 2242,
+      "bead": "elegua-6igp",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 7209,
-      "session": 2240,
-      "bead": "pretender-ir7",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-05-22T17:22:50+00:00",
-        "closed_at": "2026-06-17T18:42:22+00:00"
-      }
-    },
-    {
-      "task": 7210,
       "session": 2242,
-      "bead": "pretender-ir7",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-05-22T17:22:50+00:00",
-        "closed_at": "2026-06-17T18:42:22+00:00"
-      }
-    },
-    {
-      "task": 7211,
-      "session": 2242,
-      "bead": "pretender-hay",
+      "bead": "elegua-6igp",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7209,
+      "session": 2242,
+      "bead": "elegua-exgo",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
     },
     {
       "task": 7212,
-      "session": 2243,
-      "bead": "espectacular-6nm.12",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-06-11T17:05:37+00:00",
-        "closed_at": "2026-06-11T17:43:16+00:00"
-      }
-    },
-    {
-      "task": 7213,
-      "session": 2243,
-      "bead": "espectacular-6nm.12",
-      "method": "temporal",
-      "confidence": 0.5,
-      "window": {
-        "started_at": "2026-06-11T17:05:37+00:00",
-        "closed_at": "2026-06-11T17:43:16+00:00"
-      }
-    },
-    {
-      "task": 7214,
       "session": 2242,
-      "bead": "pretender-hay",
+      "bead": "elegua-6igp",
       "method": "git",
-      "confidence": 0.8
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7212,
+      "session": 2242,
+      "bead": "elegua-2r8",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7216,
+      "session": 2242,
+      "bead": "elegua-6igp",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7216,
+      "session": 2242,
+      "bead": "elegua-779",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7219,
+      "session": 2242,
+      "bead": "elegua-6igp",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7219,
+      "session": 2242,
+      "bead": "elegua-bon",
+      "method": "git",
+      "confidence": 0.8,
+      "split": true
+    },
+    {
+      "task": 7220,
+      "session": 2246,
+      "bead": "pretender-ir7",
+      "method": "temporal",
+      "confidence": 0.5,
+      "window": {
+        "started_at": "2026-05-22T17:22:50+00:00",
+        "closed_at": "2026-06-17T18:42:22+00:00"
+      }
+    },
+    {
+      "task": 7221,
+      "session": 2246,
+      "bead": "pretender-ir7",
+      "method": "temporal",
+      "confidence": 0.5,
+      "window": {
+        "started_at": "2026-05-22T17:22:50+00:00",
+        "closed_at": "2026-06-17T18:42:22+00:00"
+      }
+    },
+    {
+      "task": 7223,
+      "session": 2246,
+      "bead": "pretender-ir7",
+      "method": "temporal",
+      "confidence": 0.5,
+      "window": {
+        "started_at": "2026-05-22T17:22:50+00:00",
+        "closed_at": "2026-06-17T18:42:22+00:00"
+      }
     },
     {
       "task": 7224,
+      "session": 2246,
+      "bead": "pretender-ir7",
+      "method": "temporal",
+      "confidence": 0.5,
+      "window": {
+        "started_at": "2026-05-22T17:22:50+00:00",
+        "closed_at": "2026-06-17T18:42:22+00:00"
+      }
+    },
+    {
+      "task": 7225,
       "session": 2248,
       "bead": "pretender-ir7",
       "method": "temporal",
@@ -30318,30 +30306,44 @@
       }
     },
     {
+      "task": 7226,
+      "session": 2248,
+      "bead": "pretender-hay",
+      "method": "git",
+      "confidence": 0.8
+    },
+    {
       "task": 7227,
-      "session": 2250,
-      "bead": "pretender-ir7",
+      "session": 2249,
+      "bead": "espectacular-6nm.12",
       "method": "temporal",
       "confidence": 0.5,
       "window": {
-        "started_at": "2026-05-22T17:22:50+00:00",
-        "closed_at": "2026-06-17T18:42:22+00:00"
+        "started_at": "2026-06-11T17:05:37+00:00",
+        "closed_at": "2026-06-11T17:43:16+00:00"
       }
     },
     {
       "task": 7228,
-      "session": 2250,
-      "bead": "pretender-ir7",
+      "session": 2249,
+      "bead": "espectacular-6nm.12",
       "method": "temporal",
       "confidence": 0.5,
       "window": {
-        "started_at": "2026-05-22T17:22:50+00:00",
-        "closed_at": "2026-06-17T18:42:22+00:00"
+        "started_at": "2026-06-11T17:05:37+00:00",
+        "closed_at": "2026-06-11T17:43:16+00:00"
       }
     },
     {
       "task": 7229,
-      "session": 2250,
+      "session": 2248,
+      "bead": "pretender-hay",
+      "method": "git",
+      "confidence": 0.8
+    },
+    {
+      "task": 7239,
+      "session": 2254,
       "bead": "pretender-ir7",
       "method": "temporal",
       "confidence": 0.5,
@@ -30351,72 +30353,105 @@
       }
     },
     {
-      "task": 7320,
-      "session": 2273,
+      "task": 7242,
+      "session": 2256,
+      "bead": "pretender-ir7",
+      "method": "temporal",
+      "confidence": 0.5,
+      "window": {
+        "started_at": "2026-05-22T17:22:50+00:00",
+        "closed_at": "2026-06-17T18:42:22+00:00"
+      }
+    },
+    {
+      "task": 7243,
+      "session": 2256,
+      "bead": "pretender-ir7",
+      "method": "temporal",
+      "confidence": 0.5,
+      "window": {
+        "started_at": "2026-05-22T17:22:50+00:00",
+        "closed_at": "2026-06-17T18:42:22+00:00"
+      }
+    },
+    {
+      "task": 7244,
+      "session": 2256,
+      "bead": "pretender-ir7",
+      "method": "temporal",
+      "confidence": 0.5,
+      "window": {
+        "started_at": "2026-05-22T17:22:50+00:00",
+        "closed_at": "2026-06-17T18:42:22+00:00"
+      }
+    },
+    {
+      "task": 7335,
+      "session": 2279,
       "bead": "pretender-2jf",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7321,
-      "session": 2273,
+      "task": 7336,
+      "session": 2279,
       "bead": "pretender-5qf",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7322,
-      "session": 2273,
+      "task": 7337,
+      "session": 2279,
       "bead": "pretender-zls",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7324,
-      "session": 2273,
+      "task": 7339,
+      "session": 2279,
       "bead": "pretender-5td",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7325,
-      "session": 2273,
+      "task": 7340,
+      "session": 2279,
       "bead": "pretender-bhn",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7326,
-      "session": 2273,
+      "task": 7341,
+      "session": 2279,
       "bead": "pretender-s4k",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7327,
-      "session": 2273,
+      "task": 7342,
+      "session": 2279,
       "bead": "pretender-6hu",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7327,
-      "session": 2273,
+      "task": 7342,
+      "session": 2279,
       "bead": "pretender-qs3",
       "method": "explicit",
       "confidence": 1.0,
       "split": true
     },
     {
-      "task": 7328,
-      "session": 2273,
+      "task": 7343,
+      "session": 2279,
       "bead": "pretender-597",
       "method": "explicit",
       "confidence": 1.0,
@@ -30770,6 +30805,12 @@
       "bead": "bajan-xa2",
       "cost_per_bead": 0.08795501,
       "n_sessions": 1,
+      "n_temporal": 0
+    },
+    {
+      "bead": "campanas-51x",
+      "cost_per_bead": 0.21366898,
+      "n_sessions": 2,
       "n_temporal": 0
     },
     {
@@ -34673,12 +34714,12 @@
       "n_temporal": 0
     }
   ],
-  "cost_per_bead_p50": 0.19522729,
-  "n_beads_sin_coste": 8096,
+  "cost_per_bead_p50": 0.19750045,
+  "n_beads_sin_coste": 8097,
   "accepted_beads": {
     "definition": "bead aceptada = cerrada (closed_at del ledger) Y cohort no ambigua de la atribución (n_sessions >= 1, n_temporal == 0); día = closed_at en la TZ del reporte, mes = mes UTC de closed_at (evento de aceptación); cost del mes = Σ cost_per_bead de las beads aceptadas del mes (reparto por confianza: explicit 1.0 / git 0.8, temporal excluido); cost_per_bead = cost / beads; dominant_method = método con más filas con coste (empate → mayor confianza); by_month_lane_model (coffe-v7wn.5.2) = mismo coste desglosado por lane facturada (session_spend.plan) y modelo (session_spend.model), reparto por confianza idéntico; filas sin plan → 'sin-lane-verificada' con route inferred, nunca lane inventada.",
     "provenance": "derived",
-    "beads_attributed": 708,
+    "beads_attributed": 709,
     "total": 539,
     "by_day": {
       "2026-04-30": 2,

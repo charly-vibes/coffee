@@ -24,7 +24,7 @@
         "source": "pi",
         "turn_level": true,
         "abort_signal": true,
-        "sessions": 3251,
+        "sessions": 3258,
         "cost_parity": "sum(tasks.cost) por modelo == suma de las filas session_spend de pi (sesiones no-fork)",
         "note": "solo sesiones on-disk (pi rota las viejas; arranca 2026-04)"
       },
@@ -69,7 +69,7 @@
     "min_commit_days": 5,
     "min_returning_months": 2,
     "bulk_day_interactions": 5000,
-    "orphan_turns": 551408,
+    "orphan_turns": 551849,
     "preamble_prompts_skipped": 61
   },
   "days": [
@@ -2033,13 +2033,13 @@
       "retry": 1
     },
     "2026-12-01": {
-      "prompts": 20,
-      "tasks": 20,
-      "turns": 80,
-      "agent_s": 741.5,
-      "aborted": 1,
-      "errors": 0,
-      "tool_errors": 1,
+      "prompts": 35,
+      "tasks": 35,
+      "turns": 119,
+      "agent_s": 1064.3,
+      "aborted": 2,
+      "errors": 5,
+      "tool_errors": 2,
       "retry": 0
     },
     "2026-06-08": {
@@ -9267,6 +9267,21 @@
       176,
       176,
       176,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
       177,
       177,
       177,
@@ -16627,6 +16642,21 @@
       5,
       4,
       17,
+      22,
+      6,
+      15,
+      95,
+      5,
+      40,
+      24,
+      14,
+      63,
+      4,
+      3,
+      2,
+      14,
+      1,
+      14,
       160,
       79,
       3,
@@ -23967,6 +23997,21 @@
       5,
       4,
       17,
+      22,
+      6,
+      15,
+      95,
+      5,
+      40,
+      24,
+      16,
+      63,
+      4,
+      5,
+      4,
+      14,
+      1,
+      30,
       160,
       79,
       3,
@@ -24135,6 +24180,21 @@
       3
     ],
     "src": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -38647,6 +38707,21 @@
       23,
       23,
       23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
       9,
       9,
       9,
@@ -45990,6 +46065,21 @@
       0,
       0,
       0,
+      4,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -53328,171 +53418,186 @@
       2226,
       2222,
       2228,
+      2228,
+      2227,
+      2227,
       2229,
+      2228,
+      2227,
       2230,
+      2228,
       2231,
-      2230,
+      2228,
       2232,
+      2227,
       2233,
-      2234,
-      2234,
-      2234,
-      2234,
+      2227,
       2234,
       2235,
-      2235,
-      2236,
-      2236,
-      2236,
-      2236,
       2236,
       2237,
       2236,
       2238,
-      2236,
-      2238,
-      2237,
-      2236,
       2239,
-      2238,
-      2239,
-      2236,
-      2238,
-      2239,
-      2236,
+      2240,
+      2240,
+      2240,
       2240,
       2240,
       2241,
-      2240,
-      2240,
+      2241,
+      2242,
+      2242,
+      2242,
       2242,
       2242,
       2243,
+      2242,
+      2244,
+      2242,
+      2244,
       2243,
       2242,
-      2243,
-      2244,
-      2244,
-      2244,
+      2245,
       2244,
       2245,
+      2242,
+      2244,
       2245,
+      2242,
+      2246,
       2246,
       2247,
+      2246,
+      2246,
       2248,
-      2245,
+      2248,
+      2249,
+      2249,
+      2248,
       2249,
       2250,
       2250,
       2250,
+      2250,
+      2251,
       2251,
       2252,
-      2251,
-      2251,
-      2251,
       2253,
       2254,
-      2253,
+      2251,
       2255,
-      2254,
-      2253,
       2256,
       2256,
       2256,
       2257,
-      2257,
-      2257,
-      2255,
+      2258,
       2257,
       2257,
       2257,
-      2256,
-      2255,
-      2257,
-      2258,
-      2258,
-      2258,
-      2258,
-      2258,
-      2258,
-      2258,
-      2258,
-      2258,
       2259,
-      2258,
+      2260,
       2259,
-      2258,
+      2261,
+      2260,
       2259,
-      2258,
-      2260,
-      2260,
-      2260,
-      2261,
-      2261,
-      2261,
-      2261,
-      2261,
-      2261,
-      2261,
-      2261,
-      2261,
-      2261,
+      2262,
       2262,
       2262,
       2263,
       2263,
       2263,
-      2262,
+      2261,
       2263,
+      2263,
+      2263,
+      2262,
+      2261,
       2263,
       2264,
-      2262,
       2264,
-      2263,
+      2264,
+      2264,
+      2264,
+      2264,
+      2264,
+      2264,
+      2264,
       2265,
+      2264,
       2265,
-      2263,
+      2264,
       2265,
-      2265,
-      2265,
-      2266,
-      2266,
+      2264,
       2266,
       2266,
       2266,
       2267,
       2267,
       2267,
-      2266,
+      2267,
+      2267,
+      2267,
+      2267,
+      2267,
+      2267,
+      2267,
+      2268,
+      2268,
+      2269,
+      2269,
+      2269,
       2268,
       2269,
       2269,
       2270,
-      2271,
+      2268,
       2270,
+      2269,
       2271,
-      2270,
+      2271,
+      2269,
+      2271,
+      2271,
+      2271,
       2272,
       2272,
-      2273,
-      2273,
-      2273,
-      2273,
-      2273,
-      2273,
-      2273,
-      2273,
+      2272,
+      2272,
+      2272,
       2273,
       2273,
       2273,
       2272,
       2274,
-      2274,
-      2274,
-      2274,
-      2274,
-      2274,
-      2275
+      2275,
+      2275,
+      2276,
+      2277,
+      2276,
+      2277,
+      2276,
+      2278,
+      2278,
+      2279,
+      2279,
+      2279,
+      2279,
+      2279,
+      2279,
+      2279,
+      2279,
+      2279,
+      2279,
+      2279,
+      2278,
+      2280,
+      2280,
+      2280,
+      2280,
+      2280,
+      2280,
+      2281
     ],
     "cost": [
       0.0,
@@ -60667,6 +60772,21 @@
       0.00188627,
       0.00571392,
       0.01444288,
+      0.00400963,
+      0.0027692,
+      0.0116433,
+      0.03139423,
+      0.00243285,
+      0.00383998,
+      0.0,
+      0.00132657,
+      0.01768748,
+      0.00241635,
+      0.0,
+      0.0,
+      0.00645531,
+      0.0,
+      0.00610721,
       0.0,
       0.0,
       0.0,
@@ -103868,6 +103988,96 @@
         "cache_write": 0
       },
       {
+        "in": 15139,
+        "out": 1043,
+        "cache_read": 40576,
+        "cache_write": 0
+      },
+      {
+        "in": 2732,
+        "out": 130,
+        "cache_read": 76480,
+        "cache_write": 0
+      },
+      {
+        "in": 3166,
+        "out": 180,
+        "cache_read": 369280,
+        "cache_write": 0
+      },
+      {
+        "in": 11391,
+        "out": 7727,
+        "cache_read": 860736,
+        "cache_write": 0
+      },
+      {
+        "in": 15379,
+        "out": 252,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      {
+        "in": 3738,
+        "out": 2780,
+        "cache_read": 62976,
+        "cache_write": 0
+      },
+      {
+        "in": 0,
+        "out": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      {
+        "in": 1449,
+        "out": 429,
+        "cache_read": 29824,
+        "cache_write": 0
+      },
+      {
+        "in": 5870,
+        "out": 3781,
+        "cache_read": 497216,
+        "cache_write": 0
+      },
+      {
+        "in": 15379,
+        "out": 219,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      {
+        "in": 0,
+        "out": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      {
+        "in": 0,
+        "out": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      {
+        "in": 1101,
+        "out": 876,
+        "cache_read": 195072,
+        "cache_write": 0
+      },
+      {
+        "in": 0,
+        "out": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      {
+        "in": 589,
+        "out": 103,
+        "cache_read": 198912,
+        "cache_write": 0
+      },
+      {
         "in": 44,
         "out": 10069,
         "cache_read": 2405663,
@@ -116007,6 +116217,36 @@
       "session_id": "01a2322d-e894-7675-a371-2ec2df6c78c3"
     },
     {
+      "source": "pi",
+      "project": "campanas",
+      "session_id": "01a23235-9dda-77b3-a96a-fb2ca1904e7d"
+    },
+    {
+      "source": "pi",
+      "project": "wai",
+      "session_id": "01a23244-e1d6-7766-acfd-4c44a4e3a334"
+    },
+    {
+      "source": "pi",
+      "project": "campanas",
+      "session_id": "01a2324f-f6f7-7113-b648-30894d92f350"
+    },
+    {
+      "source": "pi",
+      "project": "wai",
+      "session_id": "01a2325d-eb57-71ae-9c20-6bb536622ba0"
+    },
+    {
+      "source": "pi",
+      "project": "wai",
+      "session_id": "01a2325f-24b9-721d-acdf-836ec468bb14"
+    },
+    {
+      "source": "pi",
+      "project": "wai",
+      "session_id": "01a23261-8c62-75ba-97df-bad64bb7015f"
+    },
+    {
       "source": "claude-cli",
       "project": null,
       "session_id": "a96fdf5c-ad10-42af-a206-f1d896c83753"
@@ -117870,9 +118110,9 @@
     "latency": {
       "sources": {
         "pi": {
-          "turns_total": 301129,
-          "turns_with_duration": 58163,
-          "coverage_pct": 19.3,
+          "turns_total": 301408,
+          "turns_with_duration": 58442,
+          "coverage_pct": 19.4,
           "models": {
             "MiniMax-M2.7": {
               "n": 2826,
@@ -118124,11 +118364,11 @@
               "coverage_pct": 100.0
             },
             "glm-5.3-flash": {
-              "n": 8472,
-              "p50_ms": 6384.5,
-              "p90_ms": 21862.7,
-              "p95_ms": 31724.249999999993,
-              "turns_total": 8472,
+              "n": 8751,
+              "p50_ms": 6336.0,
+              "p90_ms": 21860.0,
+              "p95_ms": 31938.0,
+              "turns_total": 8751,
               "coverage_pct": 100.0
             },
             "google/gemini-2.0-flash-001": {
@@ -118680,12 +118920,12 @@
           "coverage_pct": 3.3
         },
         "glm": {
-          "n": 37957,
-          "p50_ms": 7409.0,
-          "p90_ms": 27095.4,
-          "p95_ms": 40226.0,
-          "turns_total": 198576,
-          "coverage_pct": 19.1
+          "n": 38236,
+          "p50_ms": 7393.5,
+          "p90_ms": 27087.0,
+          "p95_ms": 40215.5,
+          "turns_total": 198855,
+          "coverage_pct": 19.2
         },
         "kimi": {
           "n": 1581,
@@ -118742,7 +118982,7 @@
       "coverage": [
         {
           "source": "pi",
-          "coverage_pct": 19.3,
+          "coverage_pct": 19.4,
           "reason": null
         },
         {
@@ -119144,13 +119384,13 @@
         "omp": {
           "method": "reported-resolvedModelIsFallback",
           "events": 24,
-          "denominator": 2151,
-          "rate": 0.0112
+          "denominator": 2175,
+          "rate": 0.011
         },
         "pi": {
           "method": "proxy-mid-task-switch",
           "events": 260,
-          "denominator": 300949,
+          "denominator": 301225,
           "rate": 0.0009
         },
         "claude-cli": {
@@ -124038,6 +124278,160 @@
           "source": "pi"
         },
         {
+          "ts": "2026-12-01T15:49:38.718000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T15:49:54.322000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:06:41.891000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:07:20.867000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:07:24.387000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:07:30.357000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:07:40.548000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:08:00.282000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:08:26.218000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:08:29.900000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:09:13.005000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:12:34.558000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:12:51.378000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:13:05.367000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:13:08.884000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:13:14.435000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:13:24.670000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:13:49.278000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:13:57.644000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:14:01.172000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:14:07.164000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:14:17.152000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
           "ts": "2026-07-07T15:54:22.977000+00:00",
           "provider": "openrouter",
           "lane": "openrouter",
@@ -124259,6 +124653,195 @@
           "provider": "openrouter",
           "lane": "openrouter",
           "signature": "This request requires more credits, or fewer max_tokens",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:02:25.920000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:06:24.383000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:06:27.895000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:06:33.826000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:07:20.153000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:07:23.664000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:07:37.325000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:07:41.951000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:07:59.872000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:08:03.403000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:08:09.333000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:08:19.423000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:09:44.698000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:09:48.182000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:09:54.849000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:10:04.759000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:10:36.708000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:11:01.286000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:11:04.780000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:11:10.289000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:11:20.237000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:12:32.668000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:12:39.486000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:12:42.996000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:12:48.974000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:12:59.088000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:03:00.251000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
           "source": "pi"
         },
         {
@@ -128063,6 +128646,97 @@
           "source": "pi"
         },
         {
+          "ts": "2026-12-01T16:09:20.082000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:09:55.144000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:09:58.032000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:10:03.327000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:10:12.625000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:10:27.496000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:10:30.388000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:10:35.859000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:10:45.178000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:13:05.056000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:13:07.925000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:13:13.408000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-12-01T16:13:22.720000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+          "source": "pi"
+        },
+        {
           "ts": "2026-11-04T21:07:05.142000+00:00",
           "provider": "openrouter",
           "lane": "openrouter",
@@ -128457,7 +129131,7 @@
       ],
       "counts": {
         "openrouter": 559,
-        "glm-plan": 444,
+        "glm-plan": 506,
         "minimax-token-plan": 75,
         "poolside": 222,
         "kimi-coding": 24
@@ -128529,10 +129203,10 @@
       ]
     },
     "completion": {
-      "started": 568,
+      "started": 569,
       "autonomous": 477,
-      "rate": 0.8398,
-      "ambiguous_share": 19.8,
+      "rate": 0.8383,
+      "ambiguous_share": 19.7,
       "cohort": "unambiguous",
       "provenance": {
         "completion": "derived"
@@ -128556,10 +129230,10 @@
       ]
     },
     "intervention": {
-      "aborts": 108,
+      "aborts": 109,
       "recovery_prompts": 144,
-      "per_100_accepted": 44.37,
-      "accepted_beads": 568,
+      "per_100_accepted": 44.46,
+      "accepted_beads": 569,
       "provenance": {
         "intervention": "derived"
       },
@@ -128650,9 +129324,9 @@
           "start": "2026-11-30",
           "end": "2026-12-30",
           "monthly_fee": 80,
-          "cost_imputed": 22.11,
-          "utilization": 0.2764,
-          "headroom_daily": 1.87
+          "cost_imputed": 24.04,
+          "utilization": 0.3005,
+          "headroom_daily": 1.81
         },
         {
           "source": "qwen-token-plan-individual",
@@ -129069,7 +129743,7 @@
         },
         {
           "source": "pi",
-          "coverage_pct": 19.3,
+          "coverage_pct": 19.4,
           "reason": null
         }
       ],
@@ -129974,13 +130648,13 @@
         },
         {
           "day": "2026-12-01",
-          "minutes_error_adjacent": 13.456,
-          "minutes_idle": 377.469
+          "minutes_error_adjacent": 33.942,
+          "minutes_idle": 463.302
         }
       ],
       "totals": {
-        "minutes_error_adjacent": 11744.63,
-        "minutes_idle": 178089.771
+        "minutes_error_adjacent": 11765.115,
+        "minutes_idle": 178175.604
       },
       "provenance": {
         "stall": "derived"
@@ -130008,17 +130682,17 @@
     "runway": {
       "channels": {
         "glm-plan": {
-          "turns_total": 8513,
-          "turns_credits": 8044,
+          "turns_total": 8781,
+          "turns_credits": 8249,
           "turns_skipped": 0,
           "reason": null,
           "windows": {
             "5h": {
-              "burn_credits_per_min": 18.334497351982858,
-              "credits_in_window": 2636.259315,
-              "elapsed_active_minutes": 143.7868333333333,
+              "burn_credits_per_min": 20.467243062640474,
+              "credits_in_window": 3910.3060159999995,
+              "elapsed_active_minutes": 191.05191666666667,
               "headroom_remaining": 11826.0,
-              "runway_minutes": 645.0135922990564,
+              "runway_minutes": 577.8013171488828,
               "provenance": {
                 "burn": "derived",
                 "headroom": "reported",
@@ -130028,11 +130702,11 @@
               "snapshot_at": "2026-11-30T19:12:18Z"
             },
             "week": {
-              "burn_credits_per_min": 3.682846494967479,
-              "credits_in_window": 37100.803713999994,
-              "elapsed_active_minutes": 10073.9479,
+              "burn_credits_per_min": 3.7021007669933144,
+              "credits_in_window": 37307.131499999996,
+              "elapsed_active_minutes": 10077.286883333332,
               "headroom_remaining": 59826.0,
-              "runway_minutes": 16244.500030547237,
+              "runway_minutes": 16160.013939487682,
               "provenance": {
                 "burn": "derived",
                 "headroom": "reported",

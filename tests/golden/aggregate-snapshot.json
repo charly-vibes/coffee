@@ -740,6 +740,7 @@
       },
       "output_tokens": 1000,
       "plans": {},
+      "plans_detail": {},
       "projects_active": 2,
       "providers": {
         "unknown": 2
@@ -777,6 +778,7 @@
       },
       "output_tokens": 500,
       "plans": {},
+      "plans_detail": {},
       "projects_active": 1,
       "providers": {
         "unknown": 1

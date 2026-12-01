@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-01T15:27:29+00:00",
+    "generated_at": "2026-12-01T16:18:16+00:00",
     "seed_bootstrap": 42,
     "managed_tools": [
       "wai",
@@ -23,7 +23,7 @@
         "wai": {
           "git": true,
           "gh": true,
-          "sessions": 84
+          "sessions": 89
         },
         "testaruda": {
           "git": true,
@@ -145,7 +145,7 @@
       },
       "sessions_bias": "sessions cuenta s\u00f3lo sesiones pi (las otras fuentes no exponen cwd por sesi\u00f3n; coffe-i31)"
     },
-    "clamped_negative_latencies": 231
+    "clamped_negative_latencies": 235
   },
   "repos": [
     {
@@ -1262,7 +1262,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0034482758620689655,
       "recovery_n": 290,
-      "session_commit_latency_p50_h": 626.3912627777778,
+      "session_commit_latency_p50_h": 627.1898738888889,
       "ci_fail_rate": 0.050505050505050504,
       "runs_total": 99,
       "runs_failed": 5,
@@ -1304,7 +1304,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.010309278350515464,
       "recovery_n": 97,
-      "session_commit_latency_p50_h": 762.4988722222222,
+      "session_commit_latency_p50_h": 762.5883166666666,
       "ci_fail_rate": 0.025,
       "runs_total": 40,
       "runs_failed": 1,
@@ -1346,7 +1346,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 14,
-      "session_commit_latency_p50_h": 93.24963611111112,
+      "session_commit_latency_p50_h": 93.41435833333334,
       "ci_fail_rate": 0.22727272727272727,
       "runs_total": 44,
       "runs_failed": 10,
@@ -1382,7 +1382,7 @@
       "repo": "coffee",
       "month": "2026-12",
       "sessions": null,
-      "interactions": 601,
+      "interactions": 829,
       "errors_api_per_100": null,
       "errors_terapia_per_100": null,
       "ci_fail_rate": 0.0,
@@ -1390,7 +1390,7 @@
       "runs_failed": 0,
       "revert_ratio": 0.0,
       "fix_ratio": null,
-      "test_commit_ratio": 0.6666666666666666,
+      "test_commit_ratio": 0.7,
       "dose": 0.46153846153846156,
       "src": {
         "sessions": "missing",
@@ -1673,7 +1673,7 @@
       "recovery_p50_interactions": 2,
       "recovery_censored_rate": 0.0,
       "recovery_n": 31,
-      "session_commit_latency_p50_h": 1790.8956877777778,
+      "session_commit_latency_p50_h": 1791.111521111111,
       "ci_fail_rate": 0.9411764705882353,
       "runs_total": 17,
       "runs_failed": 16,
@@ -1715,7 +1715,7 @@
       "recovery_p50_interactions": 2,
       "recovery_censored_rate": 0.0,
       "recovery_n": 47,
-      "session_commit_latency_p50_h": 1673.6899736111113,
+      "session_commit_latency_p50_h": 1673.8687236111111,
       "ci_fail_rate": 0.9333333333333333,
       "runs_total": 15,
       "runs_failed": 14,
@@ -1757,7 +1757,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 70,
-      "session_commit_latency_p50_h": 402.7328166666666,
+      "session_commit_latency_p50_h": 402.83073333333334,
       "ci_fail_rate": 0.31386861313868614,
       "runs_total": 137,
       "runs_failed": 43,
@@ -1799,7 +1799,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.008928571428571428,
       "recovery_n": 112,
-      "session_commit_latency_p50_h": 833.5499588888889,
+      "session_commit_latency_p50_h": 833.6292644444444,
       "ci_fail_rate": 0.21212121212121213,
       "runs_total": 297,
       "runs_failed": 63,
@@ -1841,7 +1841,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0,
       "recovery_n": 29,
-      "session_commit_latency_p50_h": 46.09049277777778,
+      "session_commit_latency_p50_h": 46.83340944444445,
       "ci_fail_rate": 0.1889763779527559,
       "runs_total": 127,
       "runs_failed": 24,
@@ -1877,7 +1877,7 @@
       "repo": "dulce-de-leche",
       "month": "2026-12",
       "sessions": 1,
-      "interactions": 473,
+      "interactions": 611,
       "errors_api_per_100": null,
       "errors_terapia_per_100": null,
       "recovery_p50_interactions": 1,
@@ -1888,7 +1888,7 @@
       "runs_total": null,
       "runs_failed": null,
       "revert_ratio": 0.0,
-      "fix_ratio": null,
+      "fix_ratio": 0.0,
       "test_commit_ratio": 0.0,
       "dose": 0.9230769230769231,
       "src": {
@@ -1901,7 +1901,7 @@
         "recovery_n": "derived",
         "session_commit_latency_p50_h": "derived",
         "revert_ratio": "reported",
-        "fix_ratio": "missing",
+        "fix_ratio": "reported",
         "test_commit_ratio": "reported",
         "ci_fail_rate": "missing",
         "runs_total": "missing",
@@ -2645,7 +2645,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0,
       "recovery_n": 281,
-      "session_commit_latency_p50_h": 229.25911555555555,
+      "session_commit_latency_p50_h": 229.69286555555556,
       "ci_fail_rate": 0.43414634146341463,
       "runs_total": 205,
       "runs_failed": 89,
@@ -2687,7 +2687,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0,
       "recovery_n": 739,
-      "session_commit_latency_p50_h": 528.5380452777778,
+      "session_commit_latency_p50_h": 529.8292952777778,
       "ci_fail_rate": 0.2702702702702703,
       "runs_total": 592,
       "runs_failed": 160,
@@ -2729,7 +2729,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 174,
-      "session_commit_latency_p50_h": 118.97829888888889,
+      "session_commit_latency_p50_h": 119.37357666666666,
       "ci_fail_rate": 0.44583333333333336,
       "runs_total": 240,
       "runs_failed": 107,
@@ -2765,19 +2765,19 @@
       "repo": "specodelic",
       "month": "2026-12",
       "sessions": 1,
-      "interactions": 167,
+      "interactions": 391,
       "errors_api_per_100": null,
       "errors_terapia_per_100": null,
       "recovery_p50_interactions": 0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 1,
-      "session_commit_latency_p50_h": 0.0,
+      "session_commit_latency_p50_h": 0.013184166666666667,
       "ci_fail_rate": null,
       "runs_total": null,
       "runs_failed": null,
       "revert_ratio": 0.0,
       "fix_ratio": null,
-      "test_commit_ratio": 0.0,
+      "test_commit_ratio": 0.09090909090909091,
       "dose": 0.7692307692307693,
       "src": {
         "sessions": "reported",
@@ -3425,7 +3425,7 @@
       "recovery_p50_interactions": 2,
       "recovery_censored_rate": 0.0,
       "recovery_n": 39,
-      "session_commit_latency_p50_h": 3788.620576388889,
+      "session_commit_latency_p50_h": 3803.5373819444444,
       "ci_fail_rate": 0.3728813559322034,
       "runs_total": 59,
       "runs_failed": 22,
@@ -3467,7 +3467,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0,
       "recovery_n": 39,
-      "session_commit_latency_p50_h": 3483.6003477777776,
+      "session_commit_latency_p50_h": 3483.676181111111,
       "ci_fail_rate": 0.0,
       "runs_total": 27,
       "runs_failed": 0,
@@ -3542,7 +3542,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0072992700729927005,
       "recovery_n": 137,
-      "session_commit_latency_p50_h": 1657.7667913888888,
+      "session_commit_latency_p50_h": 1657.771513611111,
       "ci_fail_rate": 0.3548387096774194,
       "runs_total": 62,
       "runs_failed": 22,
@@ -3584,7 +3584,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 76,
-      "session_commit_latency_p50_h": 1554.443813888889,
+      "session_commit_latency_p50_h": 1554.5635361111113,
       "ci_fail_rate": 0.46153846153846156,
       "runs_total": 13,
       "runs_failed": 6,
@@ -3626,7 +3626,7 @@
       "recovery_p50_interactions": 1,
       "recovery_censored_rate": 0.0,
       "recovery_n": 53,
-      "session_commit_latency_p50_h": 353.29231277777774,
+      "session_commit_latency_p50_h": 353.3339794444444,
       "ci_fail_rate": 0.24390243902439024,
       "runs_total": 41,
       "runs_failed": 10,
@@ -3668,7 +3668,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 270,
-      "session_commit_latency_p50_h": 404.6200427777778,
+      "session_commit_latency_p50_h": 404.76865388888893,
       "ci_fail_rate": 0.3076923076923077,
       "runs_total": 156,
       "runs_failed": 48,
@@ -3710,7 +3710,7 @@
       "recovery_p50_interactions": 1.0,
       "recovery_censored_rate": 0.0,
       "recovery_n": 38,
-      "session_commit_latency_p50_h": 95.82716916666666,
+      "session_commit_latency_p50_h": 95.88828027777778,
       "ci_fail_rate": 0.2916666666666667,
       "runs_total": 24,
       "runs_failed": 7,
@@ -3745,22 +3745,30 @@
     {
       "repo": "wai",
       "month": "2026-12",
-      "sessions": null,
-      "interactions": 45,
+      "sessions": 5,
+      "interactions": 287,
       "errors_api_per_100": null,
       "errors_terapia_per_100": null,
+      "recovery_p50_interactions": null,
+      "recovery_censored_rate": 0.0,
+      "recovery_n": 0,
+      "session_commit_latency_p50_h": 0.0,
       "ci_fail_rate": null,
       "runs_total": null,
       "runs_failed": null,
       "revert_ratio": 0.0,
       "fix_ratio": null,
-      "test_commit_ratio": 0.0,
+      "test_commit_ratio": 0.2,
       "dose": 0.6923076923076923,
       "src": {
-        "sessions": "missing",
+        "sessions": "reported",
         "interactions": "reported",
         "errors_api_per_100": "missing",
         "errors_terapia_per_100": "missing",
+        "recovery_p50_interactions": "missing",
+        "recovery_censored_rate": "derived",
+        "recovery_n": "derived",
+        "session_commit_latency_p50_h": "derived",
         "revert_ratio": "reported",
         "fix_ratio": "missing",
         "test_commit_ratio": "reported",
@@ -3772,7 +3780,8 @@
       "reasons": {
         "interactions": null,
         "errors_api_per_100": "el reporte de usage no desglosa errores API por repo-mes",
-        "errors_terapia_per_100": "terapia es una query global (sin filtro por proyecto); desglose en metadata"
+        "errors_terapia_per_100": "terapia es una query global (sin filtro por proyecto); desglose en metadata",
+        "session_commit_latency_p50_h": null
       }
     },
     {
@@ -3886,7 +3895,7 @@
         "adoption_month": "2026-11",
         "delta": null,
         "n_pre": 6,
-        "n_post": 1,
+        "n_post": 2,
         "reason": "ventana_ma_trimestral_insuficiente"
       },
       {
@@ -4417,7 +4426,7 @@
         "adoption_month": "2026-09",
         "delta": null,
         "n_pre": 2,
-        "n_post": 3,
+        "n_post": 4,
         "reason": "ventana_pre_insuficiente"
       },
       {
@@ -4456,7 +4465,7 @@
         "adoption_frontier": "2026-09",
         "n_treatment": 7,
         "n_control": 1,
-        "delta_treatment": -1558.2644195965609,
+        "delta_treatment": -1568.9542254464286,
         "delta_control": -1037.7778775925924,
         "did": null,
         "reason": "n_insuficiente"
@@ -4486,7 +4495,7 @@
         "adoption_frontier": "2026-09",
         "n_treatment": 7,
         "n_control": 1,
-        "delta_treatment": -0.9547619047619048,
+        "delta_treatment": -1.1779761904761905,
         "delta_control": -3.996212121212122,
         "did": null,
         "reason": "n_insuficiente"
@@ -4496,7 +4505,7 @@
         "adoption_frontier": "2026-09",
         "n_treatment": 7,
         "n_control": 1,
-        "delta_treatment": -0.1457076476755032,
+        "delta_treatment": -0.13856479053264606,
         "delta_control": -0.013204555007833685,
         "did": null,
         "reason": "n_insuficiente"
@@ -4590,7 +4599,7 @@
           {
             "repo": "wai",
             "dose": 1.0,
-            "outcome": 1619.7387220238095
+            "outcome": 1419.1924407986112
           },
           {
             "repo": "testaruda",
@@ -4630,7 +4639,7 @@
           {
             "repo": "specodelic",
             "dose": 1.0,
-            "outcome": 219.19386493055555
+            "outcome": 219.72723041666666
           },
           {
             "repo": "funkalization",
@@ -4645,12 +4654,12 @@
           {
             "repo": "dulce-de-leche",
             "dose": 1.0,
-            "outcome": 791.1598216203705
+            "outcome": 791.3789419907407
           },
           {
             "repo": "coffee",
             "dose": 0.46153846153846156,
-            "outcome": 494.0465903703703
+            "outcome": 494.3975162962963
           }
         ]
       },
@@ -4856,7 +4865,7 @@
           {
             "repo": "dulce-de-leche",
             "dose": 1.0,
-            "outcome": 5.55
+            "outcome": 4.625
           }
         ]
       },
@@ -4868,7 +4877,7 @@
           {
             "repo": "wai",
             "dose": 1.0,
-            "outcome": 0.2017828134880197
+            "outcome": 0.21996463166983785
           },
           {
             "repo": "testaruda",
@@ -4908,7 +4917,7 @@
           {
             "repo": "specodelic",
             "dose": 1.0,
-            "outcome": 0.23469898576131248
+            "outcome": 0.2574262584885852
           },
           {
             "repo": "funkalization",
@@ -4928,7 +4937,7 @@
           {
             "repo": "coffee",
             "dose": 0.46153846153846156,
-            "outcome": 0.4262784377904392
+            "outcome": 0.4346117711237726
           }
         ]
       }

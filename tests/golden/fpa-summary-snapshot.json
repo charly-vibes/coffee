@@ -8780,6 +8780,19 @@
           "per_1k_display": "$20.94",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$664.52 *",
           "children": [
@@ -12031,6 +12044,19 @@
           "interactions_display": "8",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "n/a",
           "per_1k_display": "n/a",
           "totals_only": false
@@ -15290,6 +15316,19 @@
           "per_1k_display": "n/a",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "n/a",
           "children": [
@@ -18541,6 +18580,19 @@
           "interactions_display": "719",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "n/a",
           "per_1k_display": "n/a",
           "totals_only": false
@@ -21810,6 +21862,19 @@
           "per_1k_display": "$1.45",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "n/a",
           "children": [
@@ -25073,6 +25138,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$75.35",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -28340,6 +28418,19 @@
           "per_1k_display": "$67.28",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$100.00 *",
           "children": [
@@ -31603,6 +31694,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$42.43",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -34870,6 +34974,19 @@
           "per_1k_display": "$5.32",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$100.00 *",
           "children": [
@@ -38133,6 +38250,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$4.06",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -41400,6 +41530,19 @@
           "per_1k_display": "$2.60",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$100.00 *",
           "children": [
@@ -44661,6 +44804,19 @@
           "per_1k_display": "$4.24",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$64.52 *",
           "children": [
@@ -47912,6 +48068,19 @@
           "interactions_display": "8",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "n/a",
           "per_1k_display": "n/a",
           "totals_only": false
@@ -51183,6 +51352,19 @@
           "per_1k_display": "$0.30",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "n/a",
           "children": [
@@ -54448,6 +54630,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$66.88",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -57717,6 +57912,19 @@
           "per_1k_display": "$4.19",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$300.00 *",
           "children": [
@@ -60978,6 +61186,19 @@
           "per_1k_display": "$4.24",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$64.52 *",
           "children": [
@@ -64230,6 +64451,19 @@
           "interactions_display": "1,029",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "n/a",
           "per_1k_display": "n/a",
           "totals_only": false
@@ -67487,6 +67721,19 @@
           "interactions_display": "1,748",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "n/a",
           "per_1k_display": "n/a",
           "totals_only": false
@@ -70759,6 +71006,19 @@
           "per_1k_display": "$0.30",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "n/a",
           "children": [
@@ -74026,6 +74286,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$68.76",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -77296,6 +77569,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$67.82",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -80569,6 +80855,19 @@
           "per_1k_display": "$65.00",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$300.00 *",
           "children": [
@@ -83839,6 +84138,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$40.30",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -87114,6 +87426,19 @@
           "per_1k_display": "$38.37",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$500.00 *",
           "children": [
@@ -90386,6 +90711,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$30.69",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -93663,6 +94001,19 @@
           "per_1k_display": "$20.94",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$664.52 *",
           "children": [
@@ -96915,6 +97266,19 @@
           "interactions_display": "1,740",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "n/a",
           "per_1k_display": "n/a",
           "totals_only": false
@@ -100186,6 +100550,19 @@
           "per_1k_display": "$0.30",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "n/a",
           "children": [
@@ -103452,6 +103829,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$68.79",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -106721,6 +107111,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$67.83",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -109993,6 +110396,19 @@
           "per_1k_display": "$65.00",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$300.00 *",
           "children": [
@@ -113262,6 +113678,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$40.31",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -116536,6 +116965,19 @@
           "per_1k_display": "$38.37",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$500.00 *",
           "children": [
@@ -119807,6 +120249,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$30.69",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -123083,6 +123538,19 @@
           "per_1k_display": "$20.94",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$664.52 *",
           "children": [
@@ -126347,6 +126815,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$0.56",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -129616,6 +130097,19 @@
           "per_1k_display": "$71.70",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$100.00 *",
           "children": [
@@ -132882,6 +133376,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$68.84",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -136153,6 +136660,19 @@
           "per_1k_display": "$65.87",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$300.00 *",
           "children": [
@@ -139421,6 +139941,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$40.62",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -142694,6 +143227,19 @@
           "per_1k_display": "$38.65",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$500.00 *",
           "children": [
@@ -145964,6 +146510,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$30.87",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -149239,6 +149798,19 @@
           "per_1k_display": "$21.02",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$664.52 *",
           "children": [
@@ -152503,6 +153075,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$73.91",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -155770,6 +156355,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$69.58",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -159040,6 +159638,19 @@
           "per_1k_display": "$66.49",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$300.00 *",
           "children": [
@@ -162307,6 +162918,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$40.84",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -165579,6 +166203,19 @@
           "per_1k_display": "$38.85",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$500.00 *",
           "children": [
@@ -168848,6 +169485,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$30.99",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -172122,6 +172772,19 @@
           "per_1k_display": "$21.07",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$664.52 *",
           "children": [
@@ -175386,6 +176049,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$70.04",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -178655,6 +179331,19 @@
           "per_1k_display": "$66.88",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$300.00 *",
           "children": [
@@ -181921,6 +182610,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$40.98",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -185192,6 +185894,19 @@
           "per_1k_display": "$38.97",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$500.00 *",
           "children": [
@@ -188460,6 +189175,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$31.07",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -191733,6 +192461,19 @@
           "per_1k_display": "$21.10",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$664.52 *",
           "children": [
@@ -194997,6 +195738,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$63.20",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -198264,6 +199018,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$33.66",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -201534,6 +202301,19 @@
           "per_1k_display": "$31.74",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$400.00 *",
           "children": [
@@ -204801,6 +205581,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$24.46",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -208073,6 +208866,19 @@
           "per_1k_display": "$16.28",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$564.52 *",
           "children": [
@@ -211337,6 +212143,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$10.36",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -214606,6 +215425,19 @@
           "per_1k_display": "$9.70",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$300.00 *",
           "children": [
@@ -217872,6 +218704,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$7.21",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -221143,6 +221988,19 @@
           "per_1k_display": "$5.76",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$464.52 *",
           "children": [
@@ -224407,6 +225265,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$5.17",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -227674,6 +228545,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$4.19",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -230944,6 +231828,19 @@
           "per_1k_display": "$4.21",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$364.52 *",
           "children": [
@@ -234208,6 +235105,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$2.84",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {
@@ -237477,6 +238387,19 @@
           "per_1k_display": "$3.81",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$264.52 *",
           "children": [
@@ -240743,6 +241666,19 @@
           "per_1k_display": "$3.80",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$164.52 *",
           "children": [
@@ -243994,6 +244930,19 @@
           "interactions_display": "8",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "n/a",
           "per_1k_display": "n/a",
           "totals_only": false
@@ -247272,6 +248221,19 @@
           "per_1k_display": "$20.94",
           "totals_only": false
         },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
         "time": {
           "budget_display": "$664.52 *",
           "children": [
@@ -250523,6 +251485,19 @@
           "interactions_display": "8",
           "key": "pf:__all__",
           "label": "Portfolio",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
           "pct_display": "n/a",
           "per_1k_display": "n/a",
           "totals_only": false
@@ -253799,6 +254774,19 @@
           "label": "Portfolio",
           "pct_display": "100.0%",
           "per_1k_display": "$20.94",
+          "totals_only": false
+        },
+        "provider": {
+          "children": [],
+          "cost": 0,
+          "cost_display": "n/a",
+          "delta_display": "n/a",
+          "interactions": 0,
+          "interactions_display": "0",
+          "key": "provider:__all__",
+          "label": "Todos los proveedores",
+          "pct_display": "n/a",
+          "per_1k_display": "n/a",
           "totals_only": false
         },
         "time": {

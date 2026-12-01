@@ -6,13 +6,13 @@
         "target": "https://github.com/charly-vibes/coffee/blob/main/config/fpa.json"
       },
       "evidence": {
-        "claude_eff": 60.0,
+        "claude_eff": 65.0,
         "month": "2026-06",
         "multiple": null,
         "plan_fee": 0.0,
         "threshold": 25.0
       },
-      "message": "jun 26: efectivo Claude $60.00 sin plan activo en el calendario (suscripción cancelada/expirada) — revisar fechas del plan u otras cuentas pagas",
+      "message": "jun 26: efectivo Claude $65.00 sin plan activo en el calendario (suscripción cancelada/expirada) — revisar fechas del plan u otras cuentas pagas",
       "rule": "verify-plan",
       "severity": "high"
     },

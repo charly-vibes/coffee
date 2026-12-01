@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-01T15:24:39.508597+00:00",
+    "generated_at": "2026-12-01T16:15:31.309591+00:00",
     "repo_roots": [
       "~/para/areas/dev/gh"
     ],
@@ -350,7 +350,7 @@
       "months": {
         "2026-11": {
           "created": 4,
-          "started": 1,
+          "started": 2,
           "closed": 1,
           "lead_time_p50_min": 189.8,
           "lead_time_n": 1,
@@ -358,7 +358,7 @@
           "reopened": null
         },
         "2026-12": {
-          "created": 2,
+          "created": 3,
           "started": 0,
           "closed": 0,
           "lead_time_p50_min": null,
@@ -610,20 +610,20 @@
         },
         "2026-11": {
           "created": 102,
-          "started": 20,
-          "closed": 62,
-          "lead_time_p50_min": 19.0,
-          "lead_time_n": 19,
-          "completeness": 0.3065,
+          "started": 21,
+          "closed": 64,
+          "lead_time_p50_min": 16.8,
+          "lead_time_n": 20,
+          "completeness": 0.3125,
           "reopened": null
         },
         "2026-12": {
-          "created": 22,
+          "created": 23,
           "started": 0,
-          "closed": 0,
+          "closed": 1,
           "lead_time_p50_min": null,
           "lead_time_n": 0,
-          "completeness": null,
+          "completeness": 0.0,
           "reopened": null
         }
       }
@@ -1519,9 +1519,9 @@
         "2026-12": {
           "created": 15,
           "started": 2,
-          "closed": 1,
+          "closed": 2,
           "lead_time_p50_min": 3.2,
-          "lead_time_n": 1,
+          "lead_time_n": 2,
           "completeness": 1.0,
           "reopened": null
         }
@@ -2436,7 +2436,7 @@
     },
     {
       "name": "at/vandelay",
-      "issues": 56
+      "issues": 94
     },
     {
       "name": "donp/SundaeMachine",
