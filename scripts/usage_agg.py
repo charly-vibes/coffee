@@ -227,16 +227,20 @@ def _agg_row(st, r):
     return st
 
 
-def _agg_apply_fees(monthly_dicts, sub_fees, monthly, daily):
-    # --- Subscription fees ---
+def _agg_apply_fees(monthly_dicts, sub_fees, monthly):
+    # --- Subscription fees --- coffe-c15.10
+    # Los fees van SOLO al bucket mensual. Antes se repartía fee/30 por cada
+    # día activo del mes, lo que no cuadraba ni entre sí ni con el mensual
+    # (sum(daily.cost_real) ≠ monthly.cost_real; p.ej. abril 107.41 vs
+    # 139.99). Ahora daily[].cost_real es tracker-only (p2p real), igual que
+    # project_daily_spend y session_spend. Reconciliación exacta y sin
+    # parámetros mágicos:
+    #   monthly.cost_real == sum(daily.cost_real del mes) + subscription_fees
     for m_key, fee in sub_fees.items():
         if m_key in monthly:
             monthly[m_key].cost_real += fee
             monthly_dicts[m_key]["cost_real"] = round(monthly[m_key].cost_real, 2)
             monthly_dicts[m_key]["subscription_fees"] = fee
-        for d_key, d_data in daily.items():
-            if d_key[:7] == m_key:
-                d_data.cost_real += fee / 30.0  # prorated roughly
     return monthly_dicts
 
 

@@ -93,7 +93,7 @@ def _agg_fees_and_charges(st, monthly_dicts, opts):
     """(sub_fees, tracker_total, charges) tras fees, split tracker,
     emisiones F2 y energía."""
     sub_fees = calc_subscription_fees(monthly_dicts)
-    _agg_apply_fees(monthly_dicts, sub_fees, st.monthly, st.daily)
+    _agg_apply_fees(monthly_dicts, sub_fees, st.monthly)
     _agg_tracker_split(monthly_dicts)
     tracker_total = round(sum(b.cost_real for b in st.hourly.values()), 2)
 

@@ -683,7 +683,7 @@
       "cache_read_tokens": 0,
       "cache_write_tokens": 0,
       "cost_effective": 0.02,
-      "cost_real": 1.33,
+      "cost_real": 0.0,
       "input_tokens": 2000,
       "interactions": 2,
       "models": {
