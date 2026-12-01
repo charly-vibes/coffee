@@ -56,8 +56,31 @@ TEMPLATE = """<!DOCTYPE html>
   }
   .banner h1 { font-size: 20px; margin: 0; font-weight: bold; letter-spacing: 1px; }
   .banner .tag { color: #c0c0c0; font-size: 11px; font-style: italic; }
-  marquee { background: var(--yellow); color: #000; border: 2px inset #fff;
-            font-weight: bold; font-size: 12px; padding: 3px 0; margin-bottom: 14px; }
+  /* coffe-tmm.13: anuncio retro sin el elemento marquee (obsoleto, scroll
+     continuo sin control). Misma franja amarilla y tipografía que el
+     índice; el desfile es un keyframe CSS sobre .anuncio-pista (dos copias
+     y translateX(-50%) = bucle sin saltos). Con prefers-reduced-motion:
+     reduce la animación se apaga (0 movimiento) y el texto completo queda
+     visible porque deja de recortarse (wrap); la media query reacciona en
+     vivo al cambio de preferencia del SO — el JS no la lee. En modo
+     normal, el botón .anuncio-btn pausa/reanuda (teclado y toque). */
+  .anuncio { background: var(--yellow); color: #000; border: 2px inset #fff;
+             font-weight: bold; font-size: 12px; padding: 3px 6px 3px 0;
+             margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .anuncio-clip { flex: 1; overflow: hidden; }
+  .anuncio-pista { display: inline-block; white-space: nowrap;
+                   animation: anuncio 45s linear infinite; }
+  .anuncio-btn { background: #c0c0c0; color: #000; border: 2px outset #fff;
+                 flex: none; padding: 2px 8px; cursor: pointer;
+                 font: bold 11px Arial, sans-serif; }
+  .anuncio-btn:active { border-style: inset; }
+  @media (prefers-reduced-motion: reduce) {
+    .anuncio-pista { animation: none; white-space: normal; }
+    .anuncio-texto + .anuncio-texto { display: none; }
+  }
+  .anuncio.pausado .anuncio-pista { animation: none; white-space: normal; }
+  .anuncio.pausado .anuncio-texto + .anuncio-texto { display: none; }
+  @keyframes anuncio { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .sub { color: var(--muted); margin-bottom: 16px; font-size: 12px; }
   .controls { margin-bottom: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .controls button {
@@ -102,7 +125,31 @@ TEMPLATE = """<!DOCTYPE html>
   <h1>☢ charly analytics — GRÁFICO DE GANTT MULTITASKING</h1>
   <div class="tag">anexo estadístico · actividad concurrente por proyecto y día</div>
 </div>
-<marquee scrollamount="4">★★★ NUEVO: modo activo/inactivo ★★★ hasta 12 proyectos simultáneos registrados en una sola hora ★★★ esta página se ve mejor en Netscape Navigator 4.0 a 800×600 ★★★</marquee>
+<!-- coffe-tmm.13: el elemento marquee se reemplaza por esta franja equivalente
+     (idéntica a la del índice). La 2ª copia del texto alimenta el bucle
+     continuo (aria-hidden); con movimiento reducido o pausado se oculta y
+     el texto completo envuelve. -->
+<div class="anuncio" id="anuncio">
+  <div class="anuncio-clip"><div class="anuncio-pista" id="anuncio-pista"><span class="anuncio-texto">★★★ NUEVO: modo activo/inactivo ★★★ hasta 12 proyectos simultáneos registrados en una sola hora ★★★ esta página se ve mejor en Netscape Navigator 4.0 a 800×600 ★★★</span><span class="anuncio-texto" aria-hidden="true">★★★ NUEVO: modo activo/inactivo ★★★ hasta 12 proyectos simultáneos registrados en una sola hora ★★★ esta página se ve mejor en Netscape Navigator 4.0 a 800×600 ★★★</span></div></div>
+  <button type="button" id="anuncio-pausa" class="anuncio-btn" aria-pressed="false" aria-controls="anuncio-pista">⏸ pausar aviso</button>
+</div>
+<script>
+// coffe-tmm.13: pausa/reanudar del anuncio. <button> nativo: teclado
+// (Enter/Espacio) y toque disparan click. El estado queda en aria-pressed
+// y en el label; la preferencia del SO la maneja solo la media query CSS
+// (acá NO se lee matchMedia, así el cambio en vivo queda cubierto).
+// Script propio, antes del JS del gráfico: el gráfico hace throw cuando
+// no hay datos y igual el botón tiene que funcionar.
+(function () {
+  const btn = document.getElementById('anuncio-pausa');
+  const strip = document.getElementById('anuncio');
+  btn.addEventListener('click', function () {
+    const pausado = strip.classList.toggle('pausado');
+    btn.setAttribute('aria-pressed', String(pausado));
+    btn.textContent = pausado ? '▶ reanudar aviso' : '⏸ pausar aviso';
+  });
+})();
+</script>
 <div class="sub">__SUB__</div>
 @@MARGINALIA@@
 <div class="controls">

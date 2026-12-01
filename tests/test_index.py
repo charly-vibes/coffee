@@ -5,6 +5,9 @@ Cubre:
 - build_stats: cifras derivadas del reporte/charges (función pura)
 - render: enlaces a los 5 dashboards + JSON, título coffee, sin entradas
   retiradas (v2 sin filtrar, tool_timeline), determinismo byte-a-byte
+- anuncio retro (coffe-tmm.13): sin <marquee> obsoleto; con
+  prefers-reduced-motion queda 0 movimiento y texto completo sin recorte;
+  en modo normal, botón nativo pausa/reanudar con aria-pressed
 """
 
 import importlib.util
@@ -104,7 +107,7 @@ class TestRender(unittest.TestCase):
         self.assertIn("<title>coffee — tracking de uso de IA</title>", self.html)
         self.assertNotIn("coffe ", self.html.replace("coffee ", ""))
 
-    def test_marquee_carries_dataset_figures(self):
+    def test_anuncio_carries_dataset_figures(self):
         # derivado del reporte, no hardcodeado: la fecha es date_range.end
         # y las interacciones el total del metadata (cambia con cada regen)
         end = FIXTURE_REPORT["metadata"]["date_range"]["end"]
@@ -117,6 +120,63 @@ class TestRender(unittest.TestCase):
         self.assertEqual(self.html, again)
 
 
+class TestAnuncioAccesible(unittest.TestCase):
+    """coffe-tmm.13: el anuncio retro sin movimiento forzado ni recorte.
+
+    El <marquee> era scroll continuo sin control (elemento obsoleto).
+    Contrato: con prefers-reduced-motion: reduce → 0 movimiento y texto
+    completo visible (wrap, sin recorte); en modo normal → botón nativo
+    de pausa/reanudar (teclado: Enter/Espacio; toque: tap) con estado en
+    aria-pressed. La media query CSS maneja el cambio de preferencia en
+    vivo; el JS nunca lee matchMedia.
+    """
+
+    def setUp(self):
+        self.html = viz_index.render(viz_index.build_stats(FIXTURE_REPORT, FIXTURE_CHARGES), SITE_NAME)
+
+    def _css(self):
+        return self.html.split("<style>")[1].split("</style>")[0]
+
+    def test_sin_elemento_marquee(self):
+        self.assertNotIn("<marquee", self.html)
+
+    def test_franja_amarilla_conservada(self):
+        # misma franja del tema: la estética 90s no cambia (bd tmm)
+        bloque = self._css().split(".anuncio {")[1].split("}")[0]
+        self.assertIn("background: var(--yellow)", bloque)
+        self.assertIn("border: 2px inset #fff", bloque)
+
+    def test_media_query_reduce_apaga_la_animacion(self):
+        mq = self._css().split("@media (prefers-reduced-motion: reduce)")[1].split("}")[0]
+        self.assertIn("animation: none", mq)
+        # sin recorte: al quedar estático el texto envuelve en vez de
+        # desbordar el clip horizontal
+        self.assertIn("white-space: normal", mq)
+
+    def test_boton_pausa_nativo_con_estado_aria(self):
+        self.assertIn('<button type="button" id="anuncio-pausa"', self.html)
+        self.assertIn('aria-pressed="false"', self.html)
+        self.assertIn('aria-controls="anuncio-pista"', self.html)
+        self.assertIn('id="anuncio-pista"', self.html)
+
+    def test_pausa_manual_mismo_tratamiento_que_reduce(self):
+        css = self._css()
+        self.assertIn(".anuncio.pausado .anuncio-pista { animation: none; white-space: normal; }", css)
+        # el duplicado que alimenta el bucle se oculta al pausar: una sola
+        # copia visible/leíble
+        self.assertIn(".anuncio.pausado .anuncio-texto + .anuncio-texto { display: none; }", css)
+
+    def test_texto_del_anuncio_intacto(self):
+        self.assertIn("firma nuestro guestbook", self.html)
+        self.assertIn("Netscape Navigator 4.0", self.html)
+        end = FIXTURE_REPORT["metadata"]["date_range"]["end"]
+        self.assertIn(f"datos actualizados al {end}", self.html)
+
+    def test_toggle_actualiza_aria_pressed(self):
+        self.assertIn("classList.toggle('pausado')", self.html)
+        self.assertIn("setAttribute('aria-pressed'", self.html)
+
+
 class TestGoldenRealData(unittest.TestCase):
     """El index generado desde el dataset real es estable byte-a-byte."""
 
@@ -125,7 +185,7 @@ class TestGoldenRealData(unittest.TestCase):
         html = viz_index.render(viz_index.build_stats(report, None), SITE_NAME)
         end = report["metadata"]["date_range"]["end"]
         self.assertIn(f"datos actualizados al {end}", html)
-        self.assertNotIn("{", html.split("<marquee")[1].split("</marquee>")[0])
+        self.assertNotIn("{", html.split('id="anuncio-pista"')[1].split("</div>")[0])
 
 
 if __name__ == "__main__":

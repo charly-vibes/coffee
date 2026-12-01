@@ -83,8 +83,31 @@ TEMPLATE = """<!DOCTYPE html>
             border: 2px outset #fff; margin-bottom: 10px; }
   .banner h1 { font-size: 22px; margin: 0; letter-spacing: 1px; }
   .banner .tag { color: var(--bg); font-size: 11px; font-style: italic; }
-  marquee { background: var(--yellow); color: #000; border: 2px inset #fff;
-            font-weight: bold; font-size: 12px; padding: 3px 0; margin-bottom: 16px; }
+  /* coffe-tmm.13: anuncio retro sin el elemento marquee (obsoleto, scroll
+     continuo sin control). Misma franja amarilla y tipografía; el desfile
+     es un keyframe CSS sobre .anuncio-pista (dos copias y translateX(-50%)
+     = bucle sin saltos). Con prefers-reduced-motion: reduce la animación
+     se apaga (0 movimiento) y el texto completo queda visible porque
+     deja de recortarse (wrap); la media query reacciona en vivo al cambio
+     de preferencia del SO — el JS no la lee. En modo normal, el botón
+     .anuncio-btn pausa/reanuda (mismo tratamiento que reduce). */
+  .anuncio { background: var(--yellow); color: #000; border: 2px inset #fff;
+             font-weight: bold; font-size: 12px; padding: 3px 6px 3px 0;
+             margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .anuncio-clip { flex: 1; overflow: hidden; }
+  .anuncio-pista { display: inline-block; white-space: nowrap;
+                   animation: anuncio 45s linear infinite; }
+  .anuncio-btn { background: #c0c0c0; color: #000; border: 2px outset #fff;
+                 flex: none; padding: 2px 8px; cursor: pointer;
+                 font: bold 11px Arial, sans-serif; }
+  .anuncio-btn:active { border-style: inset; }
+  @media (prefers-reduced-motion: reduce) {
+    .anuncio-pista { animation: none; white-space: normal; }
+    .anuncio-texto + .anuncio-texto { display: none; }
+  }
+  .anuncio.pausado .anuncio-pista { animation: none; white-space: normal; }
+  .anuncio.pausado .anuncio-texto + .anuncio-texto { display: none; }
+  @keyframes anuncio { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .frame { background: var(--panel); border: 2px outset #fff; padding: 18px; max-width: 680px; margin: 0 auto; }
   blockquote.epigraph { margin: 0 0 18px; padding: 10px 14px; border-left: 4px double var(--navy);
     color: var(--muted); font-style: italic; font-size: 12px; }
@@ -105,7 +128,28 @@ TEMPLATE = """<!DOCTYPE html>
   <h1>☕ coffee — tracking de uso de IA</h1>
   <div class="tag">Charly Vibes Analytics S.A. · división de métricas y Productivity Enhancement</div>
 </div>
-<marquee scrollamount="4">★★★ BIENVENIDO A NUESTRO SITIO ★★★ datos actualizados al @@ACTUALIZADO@@ ★★★ @@INTERACCIONES@@ interacciones · @@PROYECTOS@@ proyectos · @@PROVEEDORES@@ proveedores ★★★ esta página se ve mejor en Netscape Navigator 4.0 a 800×600 ★★★ firma nuestro guestbook ★★★</marquee>
+<!-- coffe-tmm.13: el elemento marquee se reemplaza por esta franja equivalente.
+     La 2ª copia del texto alimenta el bucle continuo (aria-hidden); con
+     movimiento reducido o pausado se oculta y el texto completo envuelve. -->
+<div class="anuncio" id="anuncio">
+  <div class="anuncio-clip"><div class="anuncio-pista" id="anuncio-pista"><span class="anuncio-texto">★★★ BIENVENIDO A NUESTRO SITIO ★★★ datos actualizados al @@ACTUALIZADO@@ ★★★ @@INTERACCIONES@@ interacciones · @@PROYECTOS@@ proyectos · @@PROVEEDORES@@ proveedores ★★★ esta página se ve mejor en Netscape Navigator 4.0 a 800×600 ★★★ firma nuestro guestbook ★★★</span><span class="anuncio-texto" aria-hidden="true">★★★ BIENVENIDO A NUESTRO SITIO ★★★ datos actualizados al @@ACTUALIZADO@@ ★★★ @@INTERACCIONES@@ interacciones · @@PROYECTOS@@ proyectos · @@PROVEEDORES@@ proveedores ★★★ esta página se ve mejor en Netscape Navigator 4.0 a 800×600 ★★★ firma nuestro guestbook ★★★</span></div></div>
+  <button type="button" id="anuncio-pausa" class="anuncio-btn" aria-pressed="false" aria-controls="anuncio-pista">⏸ pausar aviso</button>
+</div>
+<script>
+// coffe-tmm.13: pausa/reanudar del anuncio. <button> nativo: teclado
+// (Enter/Espacio) y toque disparan click. El estado queda en aria-pressed
+// y en el label; la preferencia del SO la maneja solo la media query CSS
+// (acá NO se lee matchMedia, así el cambio en vivo queda cubierto).
+(function () {
+  const btn = document.getElementById('anuncio-pausa');
+  const strip = document.getElementById('anuncio');
+  btn.addEventListener('click', function () {
+    const pausado = strip.classList.toggle('pausado');
+    btn.setAttribute('aria-pressed', String(pausado));
+    btn.textContent = pausado ? '▶ reanudar aviso' : '⏸ pausar aviso';
+  });
+})();
+</script>
 
 <div class="frame">
   <blockquote class="epigraph">
