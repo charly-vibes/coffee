@@ -11,7 +11,7 @@ import json
 import os
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -73,6 +73,30 @@ def synthetic_sessions():
     ]
 
 # ============================ aggregate ============================
+
+class TestDateRangeLocal(unittest.TestCase):
+    """coffe-c15.7: una sola convención de período — date_range vive en la
+    TZ local de los buckets (LOCAL_TZ) y date_range_utc declara el borde
+    UTC. Evento cercano a medianoche UTC: el prefijo del string UTC diría
+    12-01, el contrato local dice 11-30."""
+
+    def test_near_utc_midnight(self):
+        import usage_agg_report
+        from datetime import timedelta
+        old = usage_agg_report.LOCAL_TZ
+        usage_agg_report.LOCAL_TZ = timezone(timedelta(hours=-3))
+        try:
+            rows = synthetic_rows() + [
+                row(ts="2026-12-01T01:59:00+00:00"),  # local 2026-11-30 22:59
+            ]
+            report = ut.aggregate(rows, synthetic_sessions())
+        finally:
+            usage_agg_report.LOCAL_TZ = old
+        self.assertEqual(report["metadata"]["date_range"]["end"],
+                         "2026-11-30")
+        self.assertEqual(report["metadata"]["date_range_utc"]["end"],
+                         "2026-12-01")
+
 
 class TestAggregate(unittest.TestCase):
 

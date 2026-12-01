@@ -90,15 +90,28 @@ def _agg_metadata_energy():
 
 
 def _agg_metadata(st, interactions, bundle):
+    # coffe-c15.7: una sola convención de período — los buckets hourly/daily
+    # viven en LOCAL_TZ (usage_state), así que date_range se deriva de las
+    # MISMAS filas convertidas a local (min/max de la hora local, no del
+    # prefijo del string UTC); date_range_utc declara explícito el borde UTC.
     if interactions:
-        date_range = {
-            "start": min(r["timestamp"] for r in interactions)[:10],
-            "end": max(r["timestamp"] for r in interactions)[:10],
-        }
+        stamps = [t for t in (parse_ts(r.get("timestamp"))
+                              for r in interactions) if t is not None]
+        if stamps:
+            lo, hi = min(stamps), max(stamps)
+            date_range = {
+                "start": lo.astimezone(LOCAL_TZ).strftime("%Y-%m-%d"),
+                "end": hi.astimezone(LOCAL_TZ).strftime("%Y-%m-%d"),
+            }
+            date_range_utc = {"start": lo.strftime("%Y-%m-%d"),
+                              "end": hi.strftime("%Y-%m-%d")}
+        else:
+            date_range = date_range_utc = {"start": None, "end": None}
     else:
-        date_range = {"start": None, "end": None}
+        date_range = date_range_utc = {"start": None, "end": None}
     out = {
         "date_range": date_range,
+        "date_range_utc": date_range_utc,  # coffe-c15.7
         "filter": "in-scope" if CHARLY_FILTER else "all",
         "pay_per_token_note": (
             "pay_per_token_charges es *reported* cuando el ledger tiene "

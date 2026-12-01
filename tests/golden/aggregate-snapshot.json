@@ -722,6 +722,10 @@
       "end": "2026-06-01",
       "start": "2026-05-10"
     },
+    "date_range_utc": {
+      "end": "2026-06-01",
+      "start": "2026-05-10"
+    },
     "energy_band_cache_factors": [
       0.0,
       1.0
