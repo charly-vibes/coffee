@@ -116,9 +116,21 @@
   },
   "quota_signatures": {
     "$comment": "Purpose: firmas de agotamiento de cuota + headroom por ventana, por lane (ids alineados con scripts/usage_state.py ROUTE_LANES; coffe-v7wn.2). Responsibilities: este bloque es DATA — el detector (scripts/agent_metrics_ops_quota.py) compila error_patterns case-insensitive sobre error_message de pi y transcribe windows tal cual a ops.quota_events.headroom; las ventanas son transcripciones point-in-time, NUNCA leídas en runtime. Rationale/evidencia: glm-plan — consola z.ai 2026-11-30 (ak/ryan/archive/catitas/data/raw/subscription-subsidies/zai_glm_coding_plan_console_2026-11-30.json, GLM Coding Pro #1081820, exp 2026-12-02 21:02:04, ventana 5h 173/12000 créditos usados → 11826 restantes, semana 173/60000 → 59826 restantes, fetched_at 2026-11-30T19:12:18Z) y firma de error de la propia lane: 429 \"Weekly/Monthly Limit Exhausted. Your limit will reset at ...\" (omp raw 2026-11-29, provider zai; coffe-v7wn.1 etiqueta route zai → lane glm-plan). qwen-token-plan-individual — QwenCloud RPC solo expone per1MonthPercentage (1.0 = 100% de cuota mensual al 2026-11-30); no existe forma 5h/semana ⇒ headroom n/a con razón (FPA-008: ausente con razón, nunca 0). No se aflojan firmas más allá de lo que las lanes emiten realmente.",
+    "openrouter": {
+      "$comment": "coffe-770: pseudo-lane provider-keyed del canal agregador PAYG (openrouter nunca declara plan, coffe-fj6i/v7wn.1). Evidencia pi 2026-12-01: 373x 402 'requires more credits, or fewer max_tokens' (todas con urls openrouter.ai / limit_source openrouter_credits), 19x 402 'would exceed your available credits given your current in-flight', 9x 429 'could not verify available credits', 125x 429 raw 'z-ai/glm-* is temporarily rate-limited upstream' (provider_name Morph — OpenRouter, NO z.ai directo), 34x 429 limit_source openrouter_free_tier_daily, 19x 429 openrouter_free_tier_per_minute. coffe-770 fix: hoisteado ANTES de las lanes de suscripción — los 402 de OpenRouter embeben metadata.previous_errors con code 1310 'Weekly/Monthly Limit Exhausted' de z.ai; first-match-wins con glm-plan primero atribuía esos 402 PAYG a glm-plan (62/506 eventos del dataset 2026-12-01).",
+      "error_patterns": ["This request requires more credits, or fewer max_tokens",
+                         "would exceed your available credits given your current in-flight",
+                         "OpenRouter could not verify available credits",
+                         "z-ai/glm-[^\" ]+ is temporarily rate-limited upstream",
+                         "\"limit_source\":\"openrouter_free_tier_daily\"",
+                         "\"limit_source\":\"openrouter_free_tier_per_minute\""]
+    },
     "glm-plan": {
       "$comment": "used redondeado por la consola (crédito fraccional) — remaining transcrito verbatim del snapshot; recalcular limit−used no reproduce el 11826/59826",
-      "error_patterns": ["Weekly/Monthly Limit Exhausted"],
+      "$comment_770": "coffe-770: patterns añadidos por evidencia del dataset pi 2026-12-01 — 429 code 1302 'Rate limit reached for requests' (439 turnos; provider crudo 'zai' verificado en el jsonl de pi, p.ej. session 01a21481 espectacular) y 429 code 1308 'Usage limit reached for 5 hour' (1 turno, mismo canal z.ai directo). Sin aflojar más allá de lo que la lane emite.",
+      "error_patterns": ["Weekly/Monthly Limit Exhausted",
+                         "429: {\"code\":\"1302\",\"message\":\"Rate limit reached for requests",
+                         "429: {\"code\":\"1308\",\"message\":\"Usage limit reached for 5 hour"],
       "windows": {
         "5h": {
           "limit": 12000,
@@ -167,6 +179,19 @@
         },
         "source": "docs.z.ai/devpack/overview; verificados 2026-11-30; plan actual Pro (v7wn.2 snapshot)"
       }
+    },
+    "minimax-token-plan": {
+      "$comment": "coffe-770: lane de _TAXONOMY_PLAN_RULES ('minimax', pi). Evidencia pi 2026-12-01: 75 turnos 'Token Plan usage/rate limit reached: Upgrade your Token Plan or purchase Credits' (modelo MiniMax-M3.1-Flash; provider crudo 'minimax' en el mismo jsonl de pi). El cluster 'Token Plan' del ticket NO es Qwen: QwenCloud no emite 429 de quota en el dataset.",
+      "error_patterns": ["Token Plan usage limit reached: Upgrade your Token Plan",
+                         "Token Plan rate limit reached: Upgrade your Token Plan"]
+    },
+    "kimi-coding": {
+      "$comment": "coffe-770: lane de _TAXONOMY_PLAN_RULES ('kimi-coding', pi). Evidencia pi 2026-12-01: 24 turnos 'You've reached your 5-hour usage limit' (modelo kimi-for-coding).",
+      "error_patterns": ["You've reached your 5-hour usage limit. Your quota will reset"]
+    },
+    "poolside": {
+      "$comment": "coffe-770: pseudo-lane provider-keyed — poolside NO es lane de suscripción (_TAXONOMY_PLAN_RULES no lo mapea); estos 429 suben por OpenRouter (framing 'Provider returned error', urls openrouter.ai) y el provider canónico 'poolside' pasa tal cual en taxonomy_provider. Evidencia pi 2026-12-01: 222 turnos, siempre modelo poolside/laguna-s-2.1:free.",
+      "error_patterns": ["poolside/laguna-s-2.1:free is temporarily rate-limited"]
     },
     "qwen-token-plan-individual": {
       "error_patterns": [],
@@ -409,6 +434,19 @@
     }
   },
   "model_pricing": {
+    "host_overrides": {
+      "$comment": "coffe-98w: pricing HOST-AWARE — la tarifa depende de quien SIRVIO los tokens (provider canonico de la fila), no solo del model id. Rationale: (1) OpenRouter-enrutado — el export de actividad (38,403 generaciones, 2026-11) factura $0.4364 TODO el canal (GLM-5.3-Flash $0.1908 = $0.0000539/M prompt, 98% cacheado, corriendo sobre un pool de creditos OpenRouter, solo 507 generaciones con coste no nulo); la ruta local NO tiene tarifa per-token verificada y NUNCA debe imputar precio de lista/default z.ai — el coste del canal lo reporta el export (provenance reported, charges por canal en usage_charges.channel_reported_by_month). Evidencia archivada: ak/ryan/archive/catitas/data/raw/subscription-subsidies/openrouter_activity_2026-11-30.csv (+ openrouter-activity-2026-11-analysis.md), referenciada por mes como el resto de la evidencia cruda. (2) QwenCloud-served — deepseek-v4.1-flash-1017 y los qwen3.8.* via qwen-token-plan-individual son lanes de creditos NOTIONALES (sin dollar-imputacion, coffe-9of8): rates null = no imputable a precio de lista/PAYG. Estructura: {host: {familia: {\"rates\": <dict>|null}}} — rates null prohibe imputar (fila cost 0, provenance missing); rates dict = tarifa verificada para ese host (provenance derived). Familia/version sin entrada aqui sigue la ruta generica (model_pricing.versions).",
+      "openrouter": {
+        "glm": {
+          "rates": null
+        }
+      },
+      "qwen": {
+        "qwen": {
+          "rates": null
+        }
+      }
+    },
     "default_rates": {
       "input": 3e-06,
       "output": 1.5e-05,
@@ -486,10 +524,11 @@
             }
           },
           "deepseek": {
+            "$comment": "coffe-98w: tarifas deepseek direct API verificadas contra deepseek.com. cache_read = $0.006/M PEAK (antes 3e-08 = $0.03/M, 10x sobre el off-peak oficial). El off-peak $0.003/M (50% off nocturno deepseek) NO se codifica: el pipeline no soporta tiers horarios de pricing (estimate_cost resuelve por fecha, FPA-016); se codifica el peak conservador y la limitación queda documentada. NOTA host-aware: deepseek-v4.1-flash-1017 via omp es SERVIDO por QwenCloud (posible base distinta + night 50% off) — no aplica esta tarifa deepseek direct: ver host_overrides.",
             "v4-flash": {
               "input": 3e-07,
               "output": 1.2e-06,
-              "cache_read": 3e-08
+              "cache_read": 6e-09
             }
           },
           "kimi": {
