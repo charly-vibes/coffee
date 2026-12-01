@@ -711,6 +711,12 @@
       "frontier": 0.2
     }
   },
+  "tier_cliffs": {
+    "$comment": "coffe-2h7: umbrales de contexto que disparan salto de tarifa (tier cliff) del provider — ops.costshape cruza estos thresholds con el peak_ctx_est YA estimado por context_metrics por sesión. model_substring matchea (lowercase, substring) el modelo dominante de la sesión. Valores del ticket: Haiku 5.5 >100K prompt = 5×, Grok 4.7 >200K = 2×, Qwen Coder >32K = 2×.",
+    "haiku-5.5": {"threshold_prompt_tokens": 100000, "multiplier": 5},
+    "grok-4.7": {"threshold_prompt_tokens": 200000, "multiplier": 2},
+    "qwen3-coder": {"threshold_prompt_tokens": 32000, "multiplier": 2}
+  },
   "ddl_effect": {
     "repo_aliases": {
       "wai": [
