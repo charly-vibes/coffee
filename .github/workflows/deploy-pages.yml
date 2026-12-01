@@ -47,8 +47,12 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _pages
+          mkdir -p _pages/docs
           cp index.html _pages/
           cp -r data _pages/data
+          # coffe-n8u1: publicar los docs del estimador de costos (v0,
+          # regeneración manual, fuera del nightly)
+          cp docs/model-cost-estimate-v0.md docs/model-cost-estimate-v0.json _pages/docs/
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

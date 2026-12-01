@@ -187,6 +187,10 @@ TEMPLATE = """<!DOCTYPE html>
           <span class="desc">Adopción, dosis-respuesta, pre/post con DiD e ITS, lazo de feedback y calidad</span></td>
     </tr>
     <tr>
+      <td><a href="docs/model-cost-estimate-v0.md">Documentos</a> (<a href="docs/model-cost-estimate-v0.json">.json</a>)<br>
+          <span class="desc">Coste por unidad aceptada, estimador v0 — se regenera a mano, fuera del nightly (coffe-n8u1)</span></td>
+    </tr>
+    <tr>
       <td><a href="data/usage_report_v3.json">usage_report_v3.json</a><br>
           <span class="desc">Los datos crudos del reporte, por si querés correr tu propio análisis</span></td>
     </tr>
