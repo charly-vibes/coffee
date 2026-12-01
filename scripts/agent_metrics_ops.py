@@ -230,6 +230,11 @@ def bead_cost_block(tb):
                 "dominant_method": v.get("dominant_method")}
         if v.get("reason"):
             cell["reason"] = v["reason"]
+        # coffe-v7wn.5.2: desglose mes × lane × model del dataset,
+        # passthrough additivo (ausente en artefactos anteriores).
+        lm = (acc.get("by_month_lane_model") or {}).get(m)
+        if lm:
+            cell["lane_model"] = lm
         months_out.append(cell)
     with_value = [c for c in months_out if c["cost_per_bead"] is not None]
     block = {

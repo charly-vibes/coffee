@@ -3,7 +3,10 @@
 Purpose: atribución tarea↔bead (coffe-dnx.5) y coste por bead
 (coffe-v7wn.5, métrica 11 del epic ops-continuity: unit economics
 normalizadas a beads aceptadas — la única cifra de coste comparable entre
-modelos, Grok 2026-11-30).
+modelos, Grok 2026-11-30), con desglose por lane facturada y modelo
+(coffe-v7wn.5.2). La agregación vive en ESTE archivo (build_task_beads_doc /
+accepted_beads_block), no en agent_metrics_aggregate.py (ese solo trae
+_sessions_from_tasks).
 
 Responsibilities: atribuir cada tarea a beads con orden de resolución
 explicit (id en el prompt) > git (rama o commit menciona el id) > temporal
@@ -190,6 +193,13 @@ def attribute_task_beads(tasks, beads, run=_git):
 SESSION_UUID_RE = re.compile(
     r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
+# coffe-v7wn.5.2: bucket para filas sin lane facturada verificable —
+# session_spend.plan es la única declaración de lane del reporte (omp solo
+# la reclama desde una ruta cruda verificada, coffe-v7wn.1; pi desde el
+# provider). Sin plan no se adivina lane: ruta inferred.
+NO_VERIFIED_LANE = "sin-lane-verificada"
+NO_MODEL = "sin-modelo"
+
 
 def _spend_index(session_spend):
     """{session_id: fila} y {uuid embutido: fila} del reporte."""
@@ -205,13 +215,52 @@ def _spend_index(session_spend):
     return spend, spend_uuid
 
 
-def _session_cost(sid, sessions, spend_maps):
-    """c(s) = session_spend[s].cost_effective (0.0 si no hay fila o es null)."""
+def _session_row(sid, sessions, spend_maps):
+    """Fila de session_spend de la sesión (None si no hay)."""
     s = sessions[sid] if isinstance(sid, int) and 0 <= sid < len(sessions) else {}
     sid = s.get("session_id")
-    row = next((m[sid] for m in spend_maps if sid in m), None)
+    return next((m[sid] for m in spend_maps if sid in m), None)
+
+
+def _session_cost(sid, sessions, spend_maps):
+    """c(s) = session_spend[s].cost_effective (0.0 si no hay fila o es null)."""
+    row = _session_row(sid, sessions, spend_maps)
     c = (row or {}).get("cost_effective")
     return float(c) if isinstance(c, (int, float)) else 0.0
+
+
+def _session_lane_model(sid, sessions, spend_maps):
+    """(lane, model, route) de la sesión (coffe-v7wn.5.2): lane = plan del
+    reporte (lane facturada; None → 'sin-lane-verificada'), model = model
+    del reporte ('sin-modelo' si falta), route = 'verified' si hay plan
+    declarada (v7wn.1: ruta explícita), 'inferred' si no."""
+    row = _session_row(sid, sessions, spend_maps) or {}
+    plan = row.get("plan")
+    lane = plan if plan else NO_VERIFIED_LANE
+    model = row.get("model") or NO_MODEL
+    return lane, model, ("verified" if plan else "inferred")
+
+
+def _bead_cost_by_session(rows, sessions, spend_maps):
+    """Coste repartido por (bead, sesión) (coffe-v7wn.5.2): misma fórmula
+    del padre (share = c(s)·w/Σw, w = mayor confianza de las filas con
+    coste de esa sesión hacia el bead) pero sin colapsar por bead — el
+    desglose por lane/modelo necesita saber qué sesión aporta cada peso."""
+    s_beads = defaultdict(dict)
+    for row in rows:
+        if row["method"] in ("explicit", "git"):
+            cur = s_beads[row["session"]].get(row["bead"])
+            if cur is None or row["confidence"] > cur:
+                s_beads[row["session"]][row["bead"]] = row["confidence"]
+    by = defaultdict(float)
+    for sid, weights in s_beads.items():
+        total_w = sum(weights.values())
+        if not total_w:
+            continue
+        unit = _session_cost(sid, sessions, spend_maps) / total_w
+        for b, w in weights.items():
+            by[(b, sid)] += unit * w
+    return by
 
 
 def _split_bead_costs(rows, sessions, spend_maps):
@@ -307,7 +356,58 @@ def _dominant_method(rows):
     return max(counts, key=lambda m: (counts[m], TASK_BEAD_CONFIDENCE[m]))
 
 
-def accepted_beads_block(rows, beads, per_bead, months=None, tz=None):
+def _lane_model_cells(rows, month_cells, accepted, by_id, sessions,
+                      session_spend):
+    """Desglose mes × lane × model del coste de beads aceptadas
+    (coffe-v7wn.5.2): mismas beads aceptadas y mismos shares por confianza
+    que el padre (shares por (bead, sesión), no colapsados); lane =
+    session_spend.plan (None → 'sin-lane-verificada', route inferred), model
+    = session_spend.model. beads de cada celda = beads aceptadas del mes con
+    al menos un share de esa (lane, model). Mes sin beads aceptadas →
+    'lanes' ausente y razón (FPA-008: nunca 0 fake)."""
+    spend_maps = _spend_index(session_spend)
+    by = _bead_cost_by_session(rows, sessions, spend_maps)
+    month_bids = defaultdict(list)
+    for bid in accepted:
+        month_bids[by_id[bid]["closed_at"].strftime("%Y-%m")].append(bid)
+    cells = {}
+    for m, parent in sorted(month_cells.items()):
+        count = parent["beads"]
+        bids = set(month_bids[m])
+        if not bids:
+            cells[m] = {"beads": 0, "cost": None, "cost_per_bead": None,
+                        "reason": NO_ACCEPTED_IN_MONTH_REASON}
+            continue
+        lanes = defaultdict(lambda: None)
+        for (b, sid), share in by.items():
+            if b not in bids or not share:
+                continue
+            lane, model, route = _session_lane_model(
+                sid, sessions, spend_maps)
+            lm = lanes[lane]
+            if lm is None:
+                lm = lanes[lane] = {"route": route, "models": defaultdict(dict)}
+            cell = lm["models"].setdefault(
+                model, {"beads": set(), "cost": 0.0})
+            cell["beads"].add(b)
+            cell["cost"] += share
+        out_lanes = {}
+        for lane in sorted(lanes):
+            lm = lanes[lane]
+            out_lanes[lane] = {
+                "route": lm["route"],
+                "models": {mo: {"beads": len(v["beads"]),
+                                "cost": round(v["cost"], 8),
+                                "cost_per_bead": round(
+                                    v["cost"] / len(v["beads"]), 8)}
+                           for mo, v in sorted(lm["models"].items())},
+            }
+        cells[m] = {"beads": count, "lanes": out_lanes}
+    return cells
+
+
+def accepted_beads_block(rows, beads, per_bead, months=None, tz=None,
+                         sessions=None, session_spend=None):
     """Figuras de aceptación (coffe-v7wn.5, métrica 11 del epic
     ops-continuity). Día de cada cifra = día de closed_at del bead (el
     evento de aceptación) en la TZ del reporte (`tz`, tzinfo del offset del
@@ -320,7 +420,14 @@ def accepted_beads_block(rows, beads, per_bead, months=None, tz=None):
     'no_accepted_beads_in_month' si el mes no tiene (FPA-008: nunca 0).
     dominant_method = método con más filas con coste de las beads aceptadas
     (por mes y para la población completa). Filas temporal excluidas del
-    coste siempre: % sobre todas las filas de atribución."""
+    coste siempre: % sobre todas las filas de atribución.
+
+    Con `sessions` y `session_spend`, `by_month_lane_model` (coffe-v7wn.5.2)
+    desglosa el coste del mes por lane facturada (session_spend.plan) y
+    modelo (session_spend.model), con el mismo reparto por confianza y las
+    mismas exclusiones que el padre: month → lanes[lane] → models[model] →
+    {beads, cost, cost_per_bead}, route 'verified' si hay plan declarada,
+    'inferred' en el bucket 'sin-lane-verificada' (nunca lane inventada)."""
     by_id = {b["id"]: b for b in beads}
     accepted = _accepted_bead_ids(per_bead, beads)
     cost_rows = defaultdict(list)
@@ -353,6 +460,10 @@ def accepted_beads_block(rows, beads, per_bead, months=None, tz=None):
         else:
             month_cells[m] = {"beads": 0, "cost": None, "cost_per_bead": None,
                               "reason": NO_ACCEPTED_IN_MONTH_REASON}
+    lane_cells = None
+    if sessions is not None and session_spend is not None:
+        lane_cells = _lane_model_cells(
+            rows, month_cells, accepted, by_id, sessions, session_spend)
     block = {
         "definition": (
             "bead aceptada = cerrada (closed_at del ledger) Y cohort no "
@@ -362,7 +473,12 @@ def accepted_beads_block(rows, beads, per_bead, months=None, tz=None):
             "cost_per_bead de las beads aceptadas del mes (reparto por "
             "confianza: explicit 1.0 / git 0.8, temporal excluido); "
             "cost_per_bead = cost / beads; dominant_method = método con más "
-            "filas con coste (empate → mayor confianza)."),
+            "filas con coste (empate → mayor confianza); "
+            "by_month_lane_model (coffe-v7wn.5.2) = mismo coste desglosado "
+            "por lane facturada (session_spend.plan) y modelo "
+            "(session_spend.model), reparto por confianza idéntico; filas "
+            "sin plan → 'sin-lane-verificada' con route inferred, nunca "
+            "lane inventada."),
         "provenance": "derived",
         "beads_attributed": len(per_bead),
         "total": len(accepted),
@@ -371,6 +487,8 @@ def accepted_beads_block(rows, beads, per_bead, months=None, tz=None):
         "dominant_method": _dominant_method(
             [r for b in accepted for r in cost_rows[b]]),
     }
+    if lane_cells is not None:
+        block["by_month_lane_model"] = lane_cells
     if rows:
         block["temporal_rows_excluded_pct"] = round(
             100.0 * temporal_rows / len(rows), 1)
@@ -439,7 +557,9 @@ def build_task_beads_doc(tasks, repo_paths, **opts):
         "cost_per_bead_p50": round(_pctl(with_cost, 0.5), 8) if with_cost else None,
         "n_beads_sin_coste": len(beads) - len(with_cost),
         "accepted_beads": accepted_beads_block(rows, beads, per_bead,
-                                               months=months, tz=tz),
+                                               months=months, tz=tz,
+                                               sessions=sessions,
+                                               session_spend=session_spend),
     }
 
 

@@ -134,7 +134,46 @@
           "minimum": 0,
           "maximum": 100
         },
-        "reason": { "type": "string" }
+        "reason": { "type": "string" },
+        "by_month_lane_model": {
+          "type": "object",
+          "description": "coffe-v7wn.5.2: desglose del coste por bead aceptada por lane facturada (session_spend.plan) y modelo (session_spend.model), mismo reparto por confianza y mismas exclusiones que by_month. Lane = plan del reporte; sin plan → bucket 'sin-lane-verificada' con route inferred (v7wn.1: ruta explícita = verified), nunca lane inventada. FPA-008: mes sin beads aceptadas → null con razón.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["beads"],
+            "additionalProperties": false,
+            "properties": {
+              "beads": { "type": "integer", "minimum": 0 },
+              "cost_per_bead": { "type": ["number", "null"], "minimum": 0 },
+              "cost": { "type": ["number", "null"], "minimum": 0 },
+              "reason": { "type": "string" },
+              "lanes": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "required": ["route", "models"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "route": { "enum": ["verified", "inferred"] },
+                    "models": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["beads", "cost", "cost_per_bead"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "beads": { "type": "integer", "minimum": 0 },
+                          "cost": { "type": "number", "minimum": 0 },
+                          "cost_per_bead": { "type": "number", "minimum": 0 }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }
