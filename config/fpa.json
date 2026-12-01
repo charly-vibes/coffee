@@ -79,6 +79,39 @@
         "monthly_fee": 80,
         "provider": "glm"
       }
+    ],
+    "qwen-token-plan-individual": [
+      {
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "label": "Token Plan Individual (notional, créditos)",
+        "monthly_fee": null,
+        "notional": true,
+        "promo": true,
+        "$comment": "Lane notional-unpriced (coffe-9of8): no hay tarifa mensual verificada en la evidencia (el plan se vende por tiers con cuota de créditos mensual — 20k/45k/80k/200k, semanal eliminada 2026-09-22), así que monthly_fee queda null y NO se inventa. La utilización de este lane NO es dollar-imputada: se computaría en créditos (tokens × rate de créditos por modelo × factor nocturno por hora de consumo) / cuota mensual de créditos, pero el pipeline no expone rates de crédito por turno ni hora de consumo, así que utilization queda n/a con razón. Descuento nocturno limitado en tiempo (ventana 22:00–08:00 UTC+8 = 11:00–21:00 ART): qwen3.8-max/flash 60% off → factor 0.4; deepseek-v4-pro-0813, deepseek-v4-flash-0731, deepseek-v4.1-flash, deepseek-v4.1-flash-1017 50% off → factor 0.5; auto/glm-5.3/glm-5.2/qwen4-max sin descuento → 1.0. Evidencia 2026-12-01: docs.qwencloud.com/token-plan/personal/token-plan-personal-overview (corroborado por /token-plan/token-plan-usage-quota y /token-plan/token-plan-product-updates); el '40%' de marketing es Token Plan vs PAYG, no por modelo; 'hasta 80%' es material vencido de la era qwen3.7. promo=true: validez no publicada.",
+        "credits": {
+          "quota_per_month": "tier-dependent (20k/45k/80k/200k credits); semanal eliminada 2026-09-22",
+          "night_window": {"start": "22:00", "end": "08:00", "tz": "UTC+8",
+                           "art": "11:00–21:00 ART (UTC-3)"},
+          "night_factors": {
+            "qwen3.8-max": 0.4,
+            "qwen3.8-flash": 0.4,
+            "deepseek-v4-pro-0813": 0.5,
+            "deepseek-v4-flash-0731": 0.5,
+            "deepseek-v4.1-flash": 0.5,
+            "deepseek-v4.1-flash-1017": 0.5,
+            "auto": 1.0,
+            "glm-5.3": 1.0,
+            "glm-5.2": 1.0,
+            "qwen4-max": 1.0
+          },
+          "sources": [
+            "docs.qwencloud.com/token-plan/personal/token-plan-personal-overview",
+            "docs.qwencloud.com/token-plan/token-plan-usage-quota",
+            "docs.qwencloud.com/token-plan/token-plan-product-updates"
+          ]
+        }
+      }
     ]
   },
   "quota_signatures": {
@@ -109,6 +142,30 @@
           "snapshot_at": "2026-11-30T19:12:18Z",
           "source": "zai_glm_coding_plan_console_2026-11-30.json account.subscription[0].valid"
         }
+      },
+      "credit_formula": {
+        "$comment": "Purpose: fórmula de créditos del GLM Coding Plan, multipliers por modelo, ventana peak, factor off-peak y límites por tier (coffe-z31, quota runway). Responsibilities: este bloque es DATA — scripts/agent_metrics_ops_runway.py convierte tokens de los turnos (usage in/cache_read/out × multipliers) en créditos, aplica off_peak_factor fuera de la ventana peak y calcula burn/runway contra el headroom transcrita de quota_signatures.windows (snapshot point-in-time, nunca re-medido); nada se lee en runtime fuera de este config. Rationale/evidencia (docs.z.ai/devpack/overview, verificados 2026-11-30): credits = (input × input_mult + cached_input × cached_mult + output × out_mult) / 10000; multipliers glm-5.3-flash 2.3/1.15/0.56, glm-5.3 6.9/1.7/24, glm-5.4 4.6/1.1/16; off-peak consume 50% de la tarifa estándar; PEAK = Mon-Fri 14:00-18:00 Singapore (UTC+8) = 03:00-07:00 ART (UTC-3) — ambos relojes de offset fijo. Límites por tier: Pro 12000 créditos/5h (rolling reset 5h tras el consumo) + 60000/semana (reset cada 7 días), Lite 2000/10000, Max 28000/140000. Plan actual = Pro (v7wn.2 snapshot: ventana 5h 173/12000, semana 173/60000). El cache write no participa de la fórmula del devpack; la promo GLM-5.3-Flash (~18707 cr/semana medidos nov 2026) no se codifica porque no está publicada como factor por token — no se imputa.",
+        "formula": "credits = (input * input_mult + cached_input * cached_mult + output * out_mult) / 10000",
+        "credit_multipliers": {
+          "glm-5.3-flash": {"input": 2.3, "cached_input": 1.15, "output": 0.56},
+          "glm-5.3": {"input": 6.9, "cached_input": 1.7, "output": 24},
+          "glm-5.4": {"input": 4.6, "cached_input": 1.1, "output": 16}
+        },
+        "peak_window": {
+          "days": "Mon-Fri",
+          "sgt": "14:00-18:00",
+          "art": "03:00-07:00",
+          "tz_sgt": "UTC+8",
+          "tz_art": "UTC-3",
+          "source": "docs.z.ai/devpack/overview (PEAK = Mon-Fri 14:00-18:00 Singapore, UTC+8)"
+        },
+        "off_peak_factor": 0.5,
+        "plan_tiers": {
+          "pro": {"credits_5h": 12000, "credits_week": 60000},
+          "lite": {"credits_5h": 2000, "credits_week": 10000},
+          "max": {"credits_5h": 28000, "credits_week": 140000}
+        },
+        "source": "docs.z.ai/devpack/overview; verificados 2026-11-30; plan actual Pro (v7wn.2 snapshot)"
       }
     },
     "qwen-token-plan-individual": {

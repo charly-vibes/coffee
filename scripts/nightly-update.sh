@@ -62,7 +62,8 @@ fi
 # avisa loud pero no congela el resto del sitio.
 for ops_slice in agent_metrics_ops agent_metrics_ops_fallback \
                  agent_metrics_ops_quota agent_metrics_ops_completion \
-                 agent_metrics_ops_subscription agent_metrics_ops_concurrency; do
+                 agent_metrics_ops_subscription agent_metrics_ops_concurrency \
+                 agent_metrics_ops_runway; do
     if ! python3 "scripts/$ops_slice.py"; then
         log "AVISO: ops slice $ops_slice falló — dashboard ops incompleto"
     fi
