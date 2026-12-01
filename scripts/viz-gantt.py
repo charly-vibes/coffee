@@ -108,6 +108,19 @@ TEMPLATE = """<!DOCTYPE html>
   }
   .weekend { background: #e8e8e8; }
   .monthtick { font-size: 10px; color: #000; white-space: nowrap; overflow: visible; font-weight: bold; }
+  /* coffe-tmm.6: indicador de foco/selección visible (outline inverso a
+     la intensidad de la celda, no depende del color de fondo). */
+  .cell.sel { outline: 2px solid #000; outline-offset: -2px; z-index: 1; }
+  .grid:focus-visible { outline: 2px dashed var(--navy); outline-offset: 2px; }
+  /* coffe-tmm.6: readout persistente (patrón FPA-175): mismo body que el
+     tooltip flotante, pero fijo y anunciado a lectores de pantalla. */
+  #readout {
+    background: #ffffcc; border: 2px inset #fff; padding: 6px 10px;
+    font-size: 12px; max-width: 340px; min-height: 1.45em; margin-top: 10px;
+  }
+  #readout b { color: var(--navy); }
+  #readout .o { color: var(--muted); }
+  #readout:empty { display: none; }
   #tip {
     position: fixed; display: none; pointer-events: none; z-index: 10;
     background: #ffffcc; border: 2px outset #fff; padding: 8px 10px;
@@ -157,7 +170,12 @@ TEMPLATE = """<!DOCTYPE html>
   <button id="b-bin">activo/inactivo</button>
   <div id="legend"></div>
 </div>
-<div class="wrap"><div id="grid" class="grid"></div><div id="empty" style="display:none;color:var(--muted)">Sin datos: ejecuta primero <code>python scripts/usage-tracker.py</code></div></div>
+<!-- coffe-tmm.6: la grilla es el ÚNICO tab stop (roving por selección
+     interna con flechas), el detalle persiste en #readout (FPA-175). -->
+<div class="wrap"><div id="grid" class="grid" tabindex="0" aria-label="Matriz proyecto × día: flechas mueven la selección, Escape deselecciona"></div><div id="empty" style="display:none;color:var(--muted)">Sin datos: ejecuta primero <code>python scripts/usage-tracker.py</code></div></div>
+<!-- coffe-tmm.6: readout persistente del detalle (fecha, proyecto, valor,
+     concurrencia); aria-live para anunciar cambios sin robar el foco. -->
+<div id="readout" aria-live="polite"></div>
 <div id="tip"></div>
 <footer><hr noshade size="2">© 1996–2026 Charly Vibes Analytics S.A. · <i>Best viewed in Netscape Navigator 4.0 at 800×600</i> · 🚧 UNDER CONSTRUCTION 🚧</footer>
 <script>
@@ -237,25 +255,94 @@ grid.innerHTML = rows.join('');
 const lg = document.getElementById('legend');
 lg.innerHTML = legendHTML(mode);
 
-// tooltip
-document.addEventListener('mousemove', e => {
-  const el = e.target.closest('.cell');
-  if (!el) { tip.style.display = 'none'; return; }
-  let body;
+// coffe-tmm.6: el body del detalle se arma UNA vez y lo consumen el
+// tooltip flotante (hover) y el readout persistente (toque/teclado,
+// patrón FPA-175 de viz_fpa_render_script.py).
+function cellBody(el) {
   if (el.dataset.conc) {
     const i = +el.dataset.day, { tot, nproj } = dayInfo[i];
     const act = projects.filter(p => M[p][i] > 0);
-    body = `<b>${dateEs(days[i])}</b><br>${nproj} proyectos simultáneos · ${fmt(tot)} interacciones<br><span class="o">${act.join(', ') || 'sin actividad'}</span>`;
-  } else {
-    const i = +el.dataset.i, v = M[el.dataset.p][i];
-    const { nproj } = dayInfo[i];
-    body = `<b>${el.dataset.p}</b> — ${dateEs(days[i])}<br>${v ? fmt(v) + ' interacciones' : 'sin actividad'} · <span class="o">${nproj} proyectos ese día</span>`;
+    return `<b>${dateEs(days[i])}</b><br>${nproj} proyectos simultáneos · ${fmt(tot)} interacciones<br><span class="o">${act.join(', ') || 'sin actividad'}</span>`;
   }
-  tip.innerHTML = body;
+  const i = +el.dataset.i, v = M[el.dataset.p][i];
+  const { nproj } = dayInfo[i];
+  return `<b>${el.dataset.p}</b> — ${dateEs(days[i])}<br>${v ? fmt(v) + ' interacciones' : 'sin actividad'} · <span class="o">${nproj} proyectos ese día</span>`;
+}
+
+// tooltip flotante por hover (coffe-tmm.6: se conserva intacto en
+// comportamiento; solo reusa cellBody)
+document.addEventListener('mousemove', e => {
+  const el = e.target.closest('.cell');
+  if (!el) { tip.style.display = 'none'; return; }
+  tip.innerHTML = cellBody(el);
   tip.style.display = 'block';
   const x = Math.max(0, Math.min(e.clientX + 14, innerWidth - 360));
   tip.style.left = x + 'px';
   tip.style.top = (e.clientY + 14) + 'px';
+});
+
+// coffe-tmm.6: selección por toque/teclado con readout persistente
+// (patrón FPA-175: tap/focus escriben en el contenedor; roving interno —
+// la grilla es 1 tab stop, jamás tabindex por celda).
+const readout = document.getElementById('readout');
+// sel = [pIdx, dayIdx]; pIdx -1 = fila de concurrencia
+let sel = null;
+function cellEl(p, i) {
+  return p < 0
+    ? grid.querySelector(`.cell[data-day="${i}"]`)
+    : grid.querySelector(`.cell[data-p="${CSS.escape(projects[p])}"][data-i="${i}"]`);
+}
+function clearSel() {
+  if (sel) {
+    const el = cellEl(sel[0], sel[1]);
+    if (el) el.classList.remove('sel');
+  }
+  sel = null;
+  readout.innerHTML = '';
+}
+function select(p, i) {
+  if (sel) {
+    const prev = cellEl(sel[0], sel[1]);
+    if (prev) prev.classList.remove('sel');
+  }
+  sel = [p, i];
+  const el = cellEl(p, i);
+  if (!el) { sel = null; return; }
+  el.classList.add('sel');
+  readout.innerHTML = cellBody(el);
+  el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+grid.addEventListener('click', e => {
+  const el = e.target.closest('.cell');
+  if (!el) return;
+  if (el.dataset.conc) select(-1, +el.dataset.day);
+  else select(projects.indexOf(el.dataset.p), +el.dataset.i);
+});
+// click afuera de la grilla deselecciona (no queda detalle viejo)
+document.addEventListener('click', e => {
+  if (!e.target.closest('#grid')) clearSel();
+});
+grid.addEventListener('keydown', e => {
+  const key = e.key;
+  if (key === 'Escape') { clearSel(); return; }
+  // sin selección, ArrowRight/Down/Home empiezan en la primer celda;
+  // flechas sin selección que no inician no consumen el evento
+  if (!sel) {
+    if (key === 'ArrowRight' || key === 'ArrowDown' || key === 'Home') { select(0, 0); e.preventDefault(); }
+    else if (key === 'ArrowLeft' || key === 'ArrowUp') { select(0, 0); e.preventDefault(); }
+    else if (key === 'End') { select(0, NCOL - 1); e.preventDefault(); }
+    return;
+  }
+  let [p, i] = sel;
+  if (key === 'ArrowRight') i = Math.min(NCOL - 1, i + 1);
+  else if (key === 'ArrowLeft') i = Math.max(0, i - 1);
+  else if (key === 'ArrowDown') p = Math.min(NROW - 1, p < 0 ? 0 : p + 1);
+  else if (key === 'ArrowUp') p = p <= 0 ? -1 : p - 1;
+  else if (key === 'Home') i = 0;
+  else if (key === 'End') i = NCOL - 1;
+  else return;
+  e.preventDefault();
+  select(p, i);
 });
 
 // toggle de modo
