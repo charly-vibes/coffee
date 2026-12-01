@@ -117,9 +117,16 @@ MARGINALIA_CSS = (
 # página generada (los dashboards viven en data/ y el índice en la raíz,
 # por eso el href relativo ../index.html — jamás data/data: coffe-ulw).
 BACK_LINK_CSS = (
-    # position:absolute sin ancestro posicionado → ancla al origen del
-    # documento (esquina superior derecha), SIN desplazar el layout: el
-    # smoke 390×844 del primer viewport (FPA-109) no tolera filas extra.
+    # coffe-tmm.9: a 390px el overlay position:absolute tapaba el h1 del
+    # dashboard DDL (screenshot). En angosto (≤599px, el mismo breakpoint
+    # de fpa) el botón pasa a pill fija abajo a la derecha (zona del
+    # pulgar): position:fixed no toma espacio de layout (0 filas extra) y
+    # no pisa el título. Las alternativas que reservan ancho para el h1
+    # (float, position:static, padding-right) suman ~1 línea envuelta y
+    # el smoke 390×844 del primer viewport (FPA-109) no la tolera:
+    # .headline quedaba a 853px > 844 (verificado con Chromium). En ancho
+    # (≥600px) el overlay arriba a la derecha no pisa títulos (contenedor
+    # 960px, D2) y se conserva. Target táctil HIG: 44px en ambos casos.
     'a.back-index { position: absolute; top: .35rem; right: .4rem; '
     'z-index: 10; display: inline-flex; align-items: center; '
     'min-height: 44px; padding: .3rem .55rem; font-size: .78rem; '
@@ -127,6 +134,10 @@ BACK_LINK_CSS = (
     'border: 2px outset #fff; text-decoration: none; }\n'
     'a.back-index:hover { color: var(--accent); '
     'border-style: inset; }\n'
+    '@media (max-width:599px) {\n'
+    '  a.back-index { position: fixed; top: auto; bottom: .4rem; '
+    'right: .4rem; }\n'
+    '}\n'
 )
 
 

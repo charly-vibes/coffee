@@ -12,10 +12,20 @@ publicada tenía vuelta al índice):
   (los generadores lo insertan vía site_theme.back_link())
 """
 
+import importlib.util
+import sys
 import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+
+# site_theme (el CSS compartido vive acá; el guard lo pinnea sin generar
+# páginas): mismo patrón spec_from_file_location que test_viz_ddl_lazo.py.
+_spec = importlib.util.spec_from_file_location(
+    "site_theme", REPO / "scripts" / "site_theme.py")
+site_theme = importlib.util.module_from_spec(_spec)
+sys.modules["site_theme"] = site_theme
+_spec.loader.exec_module(site_theme)
 
 
 def published_pages():
@@ -52,6 +62,34 @@ class TestBackLinks(unittest.TestCase):
                 html = page.read_text(encoding="utf-8")
                 self.assertNotIn('href="data/index.html"', html)
                 self.assertNotIn('href="data/data/', html)
+
+
+class TestBackLinkMovil(unittest.TestCase):
+    """coffe-tmm.9: a 390px el back-link overlay (position:absolute arriba
+    a la derecha) tapaba el h1 del DDL (screenshot). Gate: título legible
+    a 390px SIN filas extra en el primer viewport (el smoke 390×844 de
+    FPA-109 no tolera ni una línea: float/estático/padding suman ~18px y
+    .headline quedaba a 853px > 844, verificado con Chromium)."""
+
+    def test_en_movil_el_boton_sale_del_area_del_titulo(self):
+        """En angosto el botón es una pill fija abajo a la derecha (zona
+        del pulgar): position:fixed no toma espacio de layout (0 filas
+        extra) y no pisa el h1."""
+        css = site_theme.BACK_LINK_CSS
+        self.assertIn("@media (max-width:599px)", css,
+                      "falta el breakpoint angosto (mismo que fpa)")
+        movil = css.split("@media (max-width:599px)", 1)[1]
+        self.assertIn("position: fixed", movil,
+                      "en angosto el botón debe dejar de ser overlay del "
+                      "título (coffe-tmm.9)")
+        self.assertIn("bottom:", movil)
+        self.assertIn("top: auto", movil,
+                      "sin top: auto hereda el anclaje superior del "
+                      "overlay de escritorio")
+
+    def test_back_link_conserva_target_tactil_44px(self):
+        """El fix de legibilidad no sacrifica el target táctil HIG."""
+        self.assertIn("min-height: 44px", site_theme.BACK_LINK_CSS)
 
 
 class TestIndexCoverage(unittest.TestCase):
