@@ -86,8 +86,57 @@ _PAGE_SCRIPT_VIEWS = """  // ============ F6: vistas, tabs, top-5, export, share
       }).join(",");
     }).join("\\n");
   }
+  // coffe-tmm.10: export SVG standalone — los charts usan clases (.axis,
+  // .bar, ...) estiladas por el <style> de la PÁGINA; serializar el nodo
+  // pelado perdía stroke/fill/font al abrir el archivo fuera del dashboard.
+  // Clonamos el SVG y embebemos las reglas del documento que matchean
+  // elementos del clon, dentro de un <style> propio del SVG.
+  function svgRulesFor(svg) {
+    var seen = {}, vars = {}, out = [];
+    Array.prototype.forEach.call(document.styleSheets, function (sheet) {
+      var rules;
+      try { rules = sheet.cssRules; } catch (err) { return; } // hoja CORS
+      Array.prototype.forEach.call(rules, function (rule) {
+        if (rule.type !== 1 || !rule.selectorText || !rule.style) return;
+        var hit;
+        try { hit = svg.querySelector(rule.selectorText); }
+        catch (err) { return; } // selector no matcheable (p.ej. ::hover)
+        // coffe-tmm.10: custom properties (--fg, --line, ...) viven en
+        // :root/html — sin ellas var() no resuelve en el SVG standalone
+        var rootHit = false;
+        try { rootHit = svg.matches(rule.selectorText)
+          || document.documentElement.matches(rule.selectorText); }
+        catch (err) { /* selector ya filtrado arriba */ }
+        if (rootHit) {
+          for (var i = 0; i < rule.style.length; i++) {
+            var prop = rule.style[i];
+            if (prop.indexOf("--") === 0)
+              vars[prop] = rule.style.getPropertyValue(prop);
+          }
+        }
+        if (!hit || seen[rule.selectorText]) return;
+        seen[rule.selectorText] = true;
+        out.push(rule.cssText);
+      });
+    });
+    var names = Object.keys(vars);
+    if (names.length)
+      out.unshift(":root {" + names.map(function (n) {
+        return n + ": " + vars[n] + ";";
+      }).join(" ") + "}");
+    return out.join("\\n");
+  }
   function svgXml(svg) {
-    return '<?xml version="1.0" encoding="UTF-8"?>\\n' + svg.outerHTML;
+    var clone = svg.cloneNode(true);
+    var st = document.createElementNS("http://www.w3.org/2000/svg", "style");
+    st.textContent = svgRulesFor(svg);
+    clone.insertBefore(st, clone.firstChild);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    // coffe-tmm.10: la font se hereda del body — fijarla en el clon para
+    // que el texto del chart se vea igual fuera del dashboard
+    clone.setAttribute("font-family", getComputedStyle(svg).fontFamily);
+    return '<?xml version="1.0" encoding="UTF-8"?>\\n'
+      + new XMLSerializer().serializeToString(clone);
   }
   function downloadText(name, text, mime) {
     var blob = new Blob([text], {type: mime});

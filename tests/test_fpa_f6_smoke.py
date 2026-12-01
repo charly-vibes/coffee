@@ -203,6 +203,28 @@ class TestF6Smoke(unittest.TestCase):
         self.assertIn("<svg", xml)
         self._sin_errores()
 
+    def test_export_svg_standalone(self):
+        """coffe-tmm.10: el XML del chart lleva un <style> con las reglas
+        que estilan sus clases (.axis/.bar/...) — stroke/fill/fuentes
+        resueltas — y no depende del CSS del documento."""
+        self._fresh()
+        p = self.page
+        xml = p.evaluate("window.__fpa.svgXml("
+                         "document.querySelector('.wf.chart'))")
+        self.assertTrue(xml.startswith("<?xml"))
+        self.assertIn("<svg", xml)
+        self.assertIn("xmlns=\"http://www.w3.org/2000/svg\"", xml)
+        # reglas embebidas con propiedades resueltas para ejes/barras
+        self.assertIn("<style", xml)
+        self.assertIn("stroke", xml)
+        self.assertIn("fill", xml)
+        self.assertIn("font-family", xml)
+        # sin referencias al documento origen
+        self.assertNotIn("<link", xml)
+        self.assertNotIn("@import", xml)
+        self.assertNotIn("url(http", xml)
+        self._sin_errores()
+
     def test_readout_persistente(self):
         """FPA-175: focus en una barra del chart actualiza el readout.
         coffe-2ni: el bridge ya no abre por defecto (D5/F5.1) → se abre

@@ -177,7 +177,37 @@ class TestVizDdlChromium(unittest.TestCase):
         dl = dl_info.value
         path = Path(dl.path())
         contenido = path.read_text()
-        self.assertIn("revert_ratio", contenido)
+        # coffe-tmm.11: headings de métricas en español (data-metric crudo
+        # queda en el DOM, no en el CSV)
+        self.assertIn("fracción de commits revertidos", contenido)
+        self.assertEqual(errors, [])
+        pg.close()
+
+    def test_ddl_export_svg_standalone(self):
+        """coffe-tmm.10: el SVG descargado es autónomo — lleva embebidas las
+        custom properties (:root) y la font que usa en el dashboard, y no
+        depende del CSS del documento (sin <link>, sin @import). Los charts
+        ddl no tienen reglas por clase en la página (stroke/fill van por
+        defecto), así que el estilo embebido cubre exactamente lo que la
+        página aportaba: variables y font."""
+        pg, errors = self._open(self.data_path)
+        pg.click("a.tab[data-view='dosis-respuesta']")
+        pg.wait_for_timeout(200)
+        with pg.expect_download() as dl_info:
+            pg.click("section#dosis-respuesta button.dl-svg")
+        xml = Path(dl_info.value.path()).read_text()
+        self.assertTrue(xml.startswith("<?xml"))
+        self.assertIn("<svg", xml)
+        self.assertIn('xmlns="http://www.w3.org/2000/svg"', xml)
+        # custom properties del tema embebidas: var() resuelve standalone
+        self.assertIn("<style", xml)
+        self.assertIn(":root {", xml)
+        self.assertIn("--fg:", xml)
+        self.assertIn('font-family="Arial', xml)
+        # sin referencias al documento origen
+        self.assertNotIn("<link", xml)
+        self.assertNotIn("@import", xml)
+        self.assertNotIn("url(http", xml)
         self.assertEqual(errors, [])
         pg.close()
 
