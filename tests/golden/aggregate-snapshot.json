@@ -78,6 +78,13 @@
         "cost_effective": 0.0,
         "fee_month_total": 0.0,
         "subscription_fee_implicit": 0.0
+      },
+      "qwen-token-plan-individual": {
+        "charges_provenance": "reported",
+        "charges_real": 0.0,
+        "cost_effective": 0.0,
+        "fee_month_total": 0.0,
+        "subscription_fee_implicit": 0.0
       }
     },
     "2025-12": {
@@ -117,6 +124,13 @@
         "subscription_fee_implicit": 0.0
       },
       "openrouter": {
+        "charges_provenance": "reported",
+        "charges_real": 0.0,
+        "cost_effective": 0.0,
+        "fee_month_total": 19.99,
+        "subscription_fee_implicit": 0.0
+      },
+      "qwen-token-plan-individual": {
         "charges_provenance": "reported",
         "charges_real": 0.0,
         "cost_effective": 0.0,
@@ -166,6 +180,13 @@
         "cost_effective": 0.0,
         "fee_month_total": 19.99,
         "subscription_fee_implicit": 0.0
+      },
+      "qwen-token-plan-individual": {
+        "charges_provenance": "reported",
+        "charges_real": 0.0,
+        "cost_effective": 0.0,
+        "fee_month_total": 19.99,
+        "subscription_fee_implicit": 0.0
       }
     },
     "2026-02": {
@@ -210,6 +231,13 @@
         "cost_effective": 0.0,
         "fee_month_total": 19.99,
         "subscription_fee_implicit": 0.0
+      },
+      "qwen-token-plan-individual": {
+        "charges_provenance": "reported",
+        "charges_real": 0.0,
+        "cost_effective": 0.0,
+        "fee_month_total": 19.99,
+        "subscription_fee_implicit": 0.0
       }
     },
     "2026-03": {
@@ -249,6 +277,13 @@
         "subscription_fee_implicit": 0.0
       },
       "openrouter": {
+        "charges_provenance": "reported",
+        "charges_real": 0.0,
+        "cost_effective": 0.0,
+        "fee_month_total": 119.99,
+        "subscription_fee_implicit": 0.0
+      },
+      "qwen-token-plan-individual": {
         "charges_provenance": "reported",
         "charges_real": 0.0,
         "cost_effective": 0.0,
@@ -298,6 +333,13 @@
         "cost_effective": 0.0,
         "fee_month_total": 139.99,
         "subscription_fee_implicit": 0.0
+      },
+      "qwen-token-plan-individual": {
+        "charges_provenance": "reported",
+        "charges_real": 0.0,
+        "cost_effective": 0.0,
+        "fee_month_total": 139.99,
+        "subscription_fee_implicit": 0.0
       }
     },
     "2026-05": {
@@ -337,6 +379,13 @@
         "subscription_fee_implicit": 0.0
       },
       "openrouter": {
+        "charges_provenance": "reported",
+        "charges_real": 0.0,
+        "cost_effective": 0.0,
+        "fee_month_total": 59.99,
+        "subscription_fee_implicit": 0.0
+      },
+      "qwen-token-plan-individual": {
         "charges_provenance": "reported",
         "charges_real": 0.0,
         "cost_effective": 0.0,
@@ -386,6 +435,13 @@
         "cost_effective": 0.0,
         "fee_month_total": 0.0,
         "subscription_fee_implicit": 0.0
+      },
+      "qwen-token-plan-individual": {
+        "charges_provenance": "reported",
+        "charges_real": 0.0,
+        "cost_effective": 0.0,
+        "fee_month_total": 0.0,
+        "subscription_fee_implicit": 0.0
       }
     },
     "2026-07": {
@@ -427,6 +483,13 @@
       "openrouter": {
         "charges_provenance": "reported",
         "charges_real": 380.0,
+        "cost_effective": 0.0,
+        "fee_month_total": 0.0,
+        "subscription_fee_implicit": 0.0
+      },
+      "qwen-token-plan-individual": {
+        "charges_provenance": "reported",
+        "charges_real": 0.0,
         "cost_effective": 0.0,
         "fee_month_total": 0.0,
         "subscription_fee_implicit": 0.0
@@ -474,6 +537,13 @@
         "cost_effective": 0.0,
         "fee_month_total": 0.0,
         "subscription_fee_implicit": 0.0
+      },
+      "qwen-token-plan-individual": {
+        "charges_provenance": "reported",
+        "charges_real": 0.0,
+        "cost_effective": 0.0,
+        "fee_month_total": 0.0,
+        "subscription_fee_implicit": 0.0
       }
     },
     "2026-10": {
@@ -515,6 +585,13 @@
       "openrouter": {
         "charges_provenance": "reported",
         "charges_real": 300.0,
+        "cost_effective": 0.0,
+        "fee_month_total": 0.0,
+        "subscription_fee_implicit": 0.0
+      },
+      "qwen-token-plan-individual": {
+        "charges_provenance": "reported",
+        "charges_real": 0.0,
         "cost_effective": 0.0,
         "fee_month_total": 0.0,
         "subscription_fee_implicit": 0.0
@@ -1746,6 +1823,43 @@
         "monthly_fee": 80,
         "provider": "glm",
         "start": "2026-11-30"
+      }
+    ],
+    "qwen-token-plan-individual": [
+      {
+        "$comment": "Lane notional-unpriced (coffe-9of8): no hay tarifa mensual verificada en la evidencia (el plan se vende por tiers con cuota de cr\u00e9ditos mensual \u2014 20k/45k/80k/200k, semanal eliminada 2026-09-22), as\u00ed que monthly_fee queda null y NO se inventa. La utilizaci\u00f3n de este lane NO es dollar-imputada: se computar\u00eda en cr\u00e9ditos (tokens \u00d7 rate de cr\u00e9ditos por modelo \u00d7 factor nocturno por hora de consumo) / cuota mensual de cr\u00e9ditos, pero el pipeline no expone rates de cr\u00e9dito por turno ni hora de consumo, as\u00ed que utilization queda n/a con raz\u00f3n. Descuento nocturno limitado en tiempo (ventana 22:00\u201308:00 UTC+8 = 11:00\u201321:00 ART): qwen3.8-max/flash 60% off \u2192 factor 0.4; deepseek-v4-pro-0813, deepseek-v4-flash-0731, deepseek-v4.1-flash, deepseek-v4.1-flash-1017 50% off \u2192 factor 0.5; auto/glm-5.3/glm-5.2/qwen4-max sin descuento \u2192 1.0. Evidencia 2026-12-01: docs.qwencloud.com/token-plan/personal/token-plan-personal-overview (corroborado por /token-plan/token-plan-usage-quota y /token-plan/token-plan-product-updates); el '40%' de marketing es Token Plan vs PAYG, no por modelo; 'hasta 80%' es material vencido de la era qwen3.7. promo=true: validez no publicada.",
+        "credits": {
+          "night_factors": {
+            "auto": 1.0,
+            "deepseek-v4-flash-0731": 0.5,
+            "deepseek-v4-pro-0813": 0.5,
+            "deepseek-v4.1-flash": 0.5,
+            "deepseek-v4.1-flash-1017": 0.5,
+            "glm-5.2": 1.0,
+            "glm-5.3": 1.0,
+            "qwen3.8-flash": 0.4,
+            "qwen3.8-max": 0.4,
+            "qwen4-max": 1.0
+          },
+          "night_window": {
+            "art": "11:00\u201321:00 ART (UTC-3)",
+            "end": "08:00",
+            "start": "22:00",
+            "tz": "UTC+8"
+          },
+          "quota_per_month": "tier-dependent (20k/45k/80k/200k credits); semanal eliminada 2026-09-22",
+          "sources": [
+            "docs.qwencloud.com/token-plan/personal/token-plan-personal-overview",
+            "docs.qwencloud.com/token-plan/token-plan-usage-quota",
+            "docs.qwencloud.com/token-plan/token-plan-product-updates"
+          ]
+        },
+        "end": "2026-11-30",
+        "label": "Token Plan Individual (notional, cr\u00e9ditos)",
+        "monthly_fee": null,
+        "notional": true,
+        "promo": true,
+        "start": "2026-11-01"
       }
     ]
   },
