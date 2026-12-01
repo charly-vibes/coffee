@@ -2,11 +2,11 @@
   "metadata": {
     "date_range": {
       "start": "2025-12-23",
-      "end": "2026-11-30"
+      "end": "2026-12-01"
     },
     "timezone": "-03",
     "first_task": "2026-04-14",
-    "last_task": "2026-11-30",
+    "last_task": "2026-12-01",
     "task_definition": "una tarea = un prompt de usuario y los turnos que dispara hasta el prompt siguiente; el tiempo del agente es la suma de los turnos (durationMs reportado, o gap desde el evento previo con tope gap_cap). coffe-dnx.3: una tarea no cruza sesiones — si el prompt siguiente abre otra sesión, es otra tarea; sid indexa sessions[] = {source, project, session_id}, y cost/tokens suman los turnos assistant de la tarea.",
     "gap_cap_minutes": 30,
     "retry_window_minutes": 5,
@@ -24,7 +24,7 @@
         "source": "pi",
         "turn_level": true,
         "abort_signal": true,
-        "sessions": 3243,
+        "sessions": 3249,
         "cost_parity": "sum(tasks.cost) por modelo == suma de las filas session_spend de pi (sesiones no-fork)",
         "note": "solo sesiones on-disk (pi rota las viejas; arranca 2026-04)"
       },
@@ -69,7 +69,7 @@
     "min_commit_days": 5,
     "min_returning_months": 2,
     "bulk_day_interactions": 5000,
-    "orphan_turns": 550181,
+    "orphan_turns": 550819,
     "preamble_prompts_skipped": 61
   },
   "days": [
@@ -249,7 +249,8 @@
     "2026-11-27",
     "2026-11-28",
     "2026-11-29",
-    "2026-11-30"
+    "2026-11-30",
+    "2026-12-01"
   ],
   "sources": [
     "claude-cli",
@@ -2022,14 +2023,24 @@
       "retry": 1
     },
     "2026-11-30": {
-      "prompts": 95,
-      "tasks": 95,
-      "turns": 1135,
-      "agent_s": 11332.5,
+      "prompts": 103,
+      "tasks": 103,
+      "turns": 1202,
+      "agent_s": 12225.3,
       "aborted": 1,
       "errors": 2,
-      "tool_errors": 48,
+      "tool_errors": 51,
       "retry": 1
+    },
+    "2026-12-01": {
+      "prompts": 8,
+      "tasks": 8,
+      "turns": 51,
+      "agent_s": 481.8,
+      "aborted": 0,
+      "errors": 0,
+      "tool_errors": 0,
+      "retry": 0
     },
     "2026-06-08": {
       "prompts": 5,
@@ -9248,6 +9259,22 @@
       176,
       176,
       176,
+      176,
+      176,
+      176,
+      176,
+      176,
+      176,
+      176,
+      176,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
+      177,
       37,
       37,
       39,
@@ -16560,6 +16587,22 @@
       447,
       73,
       583,
+      32,
+      307,
+      101,
+      41,
+      87,
+      13,
+      132,
+      180,
+      39,
+      94,
+      29,
+      239,
+      30,
+      21,
+      19,
+      11,
       160,
       79,
       3,
@@ -23872,6 +23915,22 @@
       447,
       73,
       583,
+      32,
+      307,
+      101,
+      41,
+      87,
+      13,
+      132,
+      180,
+      39,
+      94,
+      29,
+      239,
+      30,
+      21,
+      19,
+      11,
       160,
       79,
       3,
@@ -24040,6 +24099,22 @@
       3
     ],
     "src": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -38496,6 +38571,22 @@
       23,
       23,
       23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
       9,
       9,
       9,
@@ -45808,6 +45899,22 @@
       4,
       0,
       4,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -53120,172 +53227,188 @@
       2218,
       2218,
       2218,
+      2218,
+      2218,
       2219,
+      2218,
+      2219,
+      2219,
+      2220,
+      2220,
+      2220,
       2220,
       2221,
       2222,
-      2221,
+      2222,
       2223,
       2224,
       2225,
-      2225,
-      2225,
-      2225,
-      2225,
-      2226,
       2226,
       2227,
-      2227,
-      2227,
-      2227,
-      2227,
       2228,
-      2227,
-      2229,
-      2227,
       2229,
       2228,
-      2227,
       2230,
-      2229,
-      2230,
-      2227,
-      2229,
-      2230,
-      2227,
-      2231,
       2231,
       2232,
-      2231,
-      2231,
+      2232,
+      2232,
+      2232,
+      2232,
       2233,
       2233,
       2234,
       2234,
-      2233,
+      2234,
+      2234,
       2234,
       2235,
-      2235,
-      2235,
-      2235,
+      2234,
       2236,
+      2234,
+      2236,
+      2235,
+      2234,
+      2237,
       2236,
       2237,
+      2234,
+      2236,
+      2237,
+      2234,
+      2238,
       2238,
       2239,
-      2236,
+      2238,
+      2238,
+      2240,
       2240,
       2241,
       2241,
+      2240,
       2241,
       2242,
+      2242,
+      2242,
+      2242,
       2243,
-      2242,
-      2242,
-      2242,
+      2243,
       2244,
       2245,
-      2244,
       2246,
-      2245,
-      2244,
-      2247,
-      2247,
+      2243,
       2247,
       2248,
       2248,
       2248,
-      2246,
-      2248,
-      2248,
-      2248,
-      2247,
-      2246,
-      2248,
-      2249,
-      2249,
-      2249,
-      2249,
-      2249,
-      2249,
-      2249,
-      2249,
       2249,
       2250,
       2249,
-      2250,
       2249,
-      2250,
       2249,
       2251,
+      2252,
       2251,
+      2253,
+      2252,
       2251,
-      2252,
-      2252,
-      2252,
-      2252,
-      2252,
-      2252,
-      2252,
-      2252,
-      2252,
-      2252,
-      2253,
-      2253,
       2254,
-      2254,
-      2254,
-      2253,
       2254,
       2254,
       2255,
+      2255,
+      2255,
       2253,
       2255,
+      2255,
+      2255,
       2254,
+      2253,
+      2255,
       2256,
       2256,
-      2254,
+      2256,
+      2256,
+      2256,
+      2256,
       2256,
       2256,
       2256,
       2257,
+      2256,
       2257,
+      2256,
       2257,
-      2257,
-      2257,
+      2256,
       2258,
       2258,
       2258,
-      2257,
+      2259,
+      2259,
+      2259,
+      2259,
+      2259,
+      2259,
+      2259,
+      2259,
+      2259,
       2259,
       2260,
       2260,
       2261,
-      2262,
+      2261,
+      2261,
+      2260,
+      2261,
       2261,
       2262,
+      2260,
+      2262,
       2261,
       2263,
       2263,
-      2264,
-      2264,
-      2264,
-      2264,
-      2264,
-      2264,
-      2264,
-      2264,
-      2264,
-      2264,
-      2264,
+      2261,
       2263,
+      2263,
+      2263,
+      2264,
+      2264,
+      2264,
+      2264,
+      2264,
       2265,
       2265,
       2265,
-      2265,
-      2265,
-      2265,
-      2266
+      2264,
+      2266,
+      2267,
+      2267,
+      2268,
+      2269,
+      2268,
+      2269,
+      2268,
+      2270,
+      2270,
+      2271,
+      2271,
+      2271,
+      2271,
+      2271,
+      2271,
+      2271,
+      2271,
+      2271,
+      2271,
+      2271,
+      2270,
+      2272,
+      2272,
+      2272,
+      2272,
+      2272,
+      2272,
+      2273
     ],
     "cost": [
       0.0,
@@ -60432,6 +60555,22 @@
       0.15537783,
       0.05922836,
       0.40746262,
+      0.01199388,
+      0.29460079,
+      0.01232137,
+      0.05432215,
+      0.0172893,
+      0.0041937,
+      0.02306241,
+      0.10607676,
+      0.00752963,
+      0.08662356,
+      0.00801434,
+      0.04023033,
+      0.00800964,
+      0.00783044,
+      0.00342407,
+      0.0056642,
       0.0,
       0.0,
       0.0,
@@ -103465,6 +103604,102 @@
         "cache_write": 0
       },
       {
+        "in": 658,
+        "out": 1791,
+        "cache_read": 366656,
+        "cache_write": 0
+      },
+      {
+        "in": 38759,
+        "out": 11915,
+        "cache_read": 9427648,
+        "cache_write": 0
+      },
+      {
+        "in": 8415,
+        "out": 5372,
+        "cache_read": 279104,
+        "cache_write": 0
+      },
+      {
+        "in": 3421,
+        "out": 2018,
+        "cache_read": 1760000,
+        "cache_write": 0
+      },
+      {
+        "in": 8582,
+        "out": 2916,
+        "cache_read": 484800,
+        "cache_write": 0
+      },
+      {
+        "in": 634,
+        "out": 210,
+        "cache_read": 133120,
+        "cache_write": 0
+      },
+      {
+        "in": 8071,
+        "out": 9516,
+        "cache_read": 569792,
+        "cache_write": 0
+      },
+      {
+        "in": 15138,
+        "out": 10647,
+        "cache_read": 3282752,
+        "cache_write": 0
+      },
+      {
+        "in": 745,
+        "out": 2206,
+        "cache_read": 210496,
+        "cache_write": 0
+      },
+      {
+        "in": 218828,
+        "out": 4080,
+        "cache_read": 1725312,
+        "cache_write": 0
+      },
+      {
+        "in": 3038,
+        "out": 1324,
+        "cache_read": 229888,
+        "cache_write": 0
+      },
+      {
+        "in": 16889,
+        "out": 9273,
+        "cache_read": 1102016,
+        "cache_write": 0
+      },
+      {
+        "in": 2134,
+        "out": 1221,
+        "cache_read": 235968,
+        "cache_write": 0
+      },
+      {
+        "in": 38358,
+        "out": 613,
+        "cache_read": 59008,
+        "cache_write": 0
+      },
+      {
+        "in": 20051,
+        "out": 829,
+        "cache_read": 64,
+        "cache_write": 0
+      },
+      {
+        "in": 3746,
+        "out": 163,
+        "cache_read": 167360,
+        "cache_write": 0
+      },
+      {
         "in": 44,
         "out": 10069,
         "cache_read": 2405663,
@@ -115559,6 +115794,41 @@
       "session_id": "01a22e98-01e3-72be-8dc8-94f399c544fb"
     },
     {
+      "source": "pi",
+      "project": "uarup",
+      "session_id": "01a22f5b-4262-76b1-b829-1bf229a552c6"
+    },
+    {
+      "source": "pi",
+      "project": "campanas",
+      "session_id": "01a22ebc-eb50-77b3-a96a-fb29364613c9"
+    },
+    {
+      "source": "pi",
+      "project": "catitas",
+      "session_id": "01a231b4-2ad1-7256-9f5e-48bf52edcdf5"
+    },
+    {
+      "source": "pi",
+      "project": "campanas",
+      "session_id": "01a231c5-b7a5-77b3-a96a-fb2ad4b564db"
+    },
+    {
+      "source": "pi",
+      "project": "catitas",
+      "session_id": "01a231e3-22a4-73cf-80f3-6b9230e1f51c"
+    },
+    {
+      "source": "pi",
+      "project": "sasha",
+      "session_id": "01a231fa-4dfd-746f-a4ff-6b646165b5c2"
+    },
+    {
+      "source": "pi",
+      "project": "specodelic",
+      "session_id": "01a231e1-0033-710b-bae4-c6e87fd41a57"
+    },
+    {
       "source": "claude-cli",
       "project": null,
       "session_id": "a96fdf5c-ad10-42af-a206-f1d896c83753"
@@ -115833,7 +116103,8 @@
       "name": "ak/alfa",
       "first_commit": "2026-11-30",
       "days_by_month": {
-        "2026-11": 1
+        "2026-11": 1,
+        "2026-12": 1
       }
     },
     {
@@ -115898,7 +116169,8 @@
       "first_commit": "2026-10-15",
       "days_by_month": {
         "2026-10": 12,
-        "2026-11": 17
+        "2026-11": 17,
+        "2026-12": 1
       }
     },
     {
@@ -115934,7 +116206,8 @@
         "2026-05": 3,
         "2026-09": 3,
         "2026-10": 7,
-        "2026-11": 2
+        "2026-11": 2,
+        "2026-12": 1
       }
     },
     {
@@ -116065,7 +116338,8 @@
       "first_commit": "2026-10-19",
       "days_by_month": {
         "2026-10": 5,
-        "2026-11": 18
+        "2026-11": 18,
+        "2026-12": 1
       }
     },
     {
@@ -116119,7 +116393,8 @@
       "days_by_month": {
         "2026-05": 1,
         "2026-10": 14,
-        "2026-11": 16
+        "2026-11": 16,
+        "2026-12": 1
       }
     },
     {
@@ -116166,7 +116441,8 @@
       "first_commit": "2026-09-05",
       "days_by_month": {
         "2026-09": 8,
-        "2026-10": 2
+        "2026-10": 2,
+        "2026-11": 1
       }
     },
     {
@@ -116397,7 +116673,8 @@
       "first_commit": "2026-10-13",
       "days_by_month": {
         "2026-10": 6,
-        "2026-11": 26
+        "2026-11": 26,
+        "2026-12": 1
       }
     },
     {
@@ -116419,7 +116696,8 @@
       "name": "at/vandelay",
       "first_commit": "2026-11-27",
       "days_by_month": {
-        "2026-11": 3
+        "2026-11": 3,
+        "2026-12": 1
       }
     },
     {
@@ -116501,7 +116779,8 @@
       "name": "charly/campanas",
       "first_commit": "2026-11-30",
       "days_by_month": {
-        "2026-11": 1
+        "2026-11": 1,
+        "2026-12": 1
       }
     },
     {
@@ -116553,7 +116832,8 @@
         "2026-06": 1,
         "2026-09": 11,
         "2026-10": 16,
-        "2026-11": 20
+        "2026-11": 20,
+        "2026-12": 1
       }
     },
     {
@@ -116588,7 +116868,8 @@
         "2026-08": 2,
         "2026-09": 9,
         "2026-10": 11,
-        "2026-11": 13
+        "2026-11": 13,
+        "2026-12": 1
       }
     },
     {
@@ -116706,7 +116987,8 @@
         "2026-08": 1,
         "2026-09": 8,
         "2026-10": 9,
-        "2026-11": 6
+        "2026-11": 6,
+        "2026-12": 1
       }
     },
     {
@@ -116829,7 +117111,8 @@
       "name": "charly/podras",
       "first_commit": "2026-11-17",
       "days_by_month": {
-        "2026-11": 5
+        "2026-11": 5,
+        "2026-12": 1
       }
     },
     {
@@ -116899,7 +117182,8 @@
       "days_by_month": {
         "2026-09": 3,
         "2026-10": 18,
-        "2026-11": 19
+        "2026-11": 19,
+        "2026-12": 1
       }
     },
     {
@@ -117405,9 +117689,9 @@
     "latency": {
       "sources": {
         "pi": {
-          "turns_total": 300366,
-          "turns_with_duration": 57400,
-          "coverage_pct": 19.1,
+          "turns_total": 300797,
+          "turns_with_duration": 57831,
+          "coverage_pct": 19.2,
           "models": {
             "MiniMax-M2.7": {
               "n": 2826,
@@ -117659,11 +117943,11 @@
               "coverage_pct": 100.0
             },
             "glm-5.3-flash": {
-              "n": 7709,
-              "p50_ms": 6321.0,
-              "p90_ms": 21877.2,
-              "p95_ms": 31645.99999999998,
-              "turns_total": 7709,
+              "n": 8140,
+              "p50_ms": 6367.0,
+              "p90_ms": 21765.600000000002,
+              "p95_ms": 31509.949999999986,
+              "turns_total": 8140,
               "coverage_pct": 100.0
             },
             "google/gemini-2.0-flash-001": {
@@ -118215,12 +118499,12 @@
           "coverage_pct": 3.3
         },
         "glm": {
-          "n": 37194,
-          "p50_ms": 7422.0,
-          "p90_ms": 27174.700000000004,
-          "p95_ms": 40326.299999999974,
-          "turns_total": 197813,
-          "coverage_pct": 18.8
+          "n": 37625,
+          "p50_ms": 7415.0,
+          "p90_ms": 27099.799999999996,
+          "p95_ms": 40226.0,
+          "turns_total": 198244,
+          "coverage_pct": 19.0
         },
         "kimi": {
           "n": 1581,
@@ -118277,7 +118561,7 @@
       "coverage": [
         {
           "source": "pi",
-          "coverage_pct": 19.1,
+          "coverage_pct": 19.2,
           "reason": null
         },
         {
@@ -118294,63 +118578,293 @@
           "beads_accepted": 2,
           "cost": 0.9437755,
           "cost_per_bead": 0.47188775,
-          "dominant_method": "git"
+          "dominant_method": "git",
+          "lane_model": {
+            "beads": 2,
+            "lanes": {
+              "codex": {
+                "route": "verified",
+                "models": {
+                  "gpt-5.4": {
+                    "beads": 1,
+                    "cost": 0.9437755,
+                    "cost_per_bead": 0.9437755
+                  }
+                }
+              }
+            }
+          }
         },
         {
           "month": "2026-05",
           "beads_accepted": 9,
           "cost": 78.23789595,
           "cost_per_bead": 8.69309955,
-          "dominant_method": "git"
+          "dominant_method": "git",
+          "lane_model": {
+            "beads": 9,
+            "lanes": {
+              "codex": {
+                "route": "verified",
+                "models": {
+                  "gpt-5.3-codex": {
+                    "beads": 2,
+                    "cost": 0.94679795,
+                    "cost_per_bead": 0.47339898
+                  },
+                  "gpt-5.4": {
+                    "beads": 4,
+                    "cost": 10.924624,
+                    "cost_per_bead": 2.731156
+                  },
+                  "gpt-5.5": {
+                    "beads": 3,
+                    "cost": 27.830989,
+                    "cost_per_bead": 9.27699633
+                  }
+                }
+              },
+              "sin-lane-verificada": {
+                "route": "inferred",
+                "models": {
+                  "mixed": {
+                    "beads": 3,
+                    "cost": 38.535485,
+                    "cost_per_bead": 12.84516167
+                  }
+                }
+              }
+            }
+          }
         },
         {
           "month": "2026-06",
           "beads_accepted": 18,
           "cost": 31.30558621,
           "cost_per_bead": 1.73919923,
-          "dominant_method": "git"
+          "dominant_method": "git",
+          "lane_model": {
+            "beads": 18,
+            "lanes": {
+              "claude-cli": {
+                "route": "verified",
+                "models": {
+                  "claude-sonnet-4-6": {
+                    "beads": 18,
+                    "cost": 31.30558622,
+                    "cost_per_bead": 1.73919923
+                  }
+                }
+              }
+            }
+          }
         },
         {
           "month": "2026-07",
           "beads_accepted": 51,
           "cost": 47.40510834,
           "cost_per_bead": 0.92951193,
-          "dominant_method": "git"
+          "dominant_method": "git",
+          "lane_model": {
+            "beads": 51,
+            "lanes": {
+              "sin-lane-verificada": {
+                "route": "inferred",
+                "models": {
+                  "deepseek/deepseek-v4-flash": {
+                    "beads": 46,
+                    "cost": 36.15625069,
+                    "cost_per_bead": 0.78600545
+                  },
+                  "mixed": {
+                    "beads": 5,
+                    "cost": 11.24885767,
+                    "cost_per_bead": 2.24977153
+                  }
+                }
+              }
+            }
+          }
         },
         {
           "month": "2026-08",
           "beads_accepted": 9,
           "cost": 4.38796048,
           "cost_per_bead": 0.48755116,
-          "dominant_method": "git"
+          "dominant_method": "git",
+          "lane_model": {
+            "beads": 9,
+            "lanes": {
+              "sin-lane-verificada": {
+                "route": "inferred",
+                "models": {
+                  "deepseek/deepseek-v4-flash": {
+                    "beads": 7,
+                    "cost": 3.18591814,
+                    "cost_per_bead": 0.45513116
+                  },
+                  "mixed": {
+                    "beads": 3,
+                    "cost": 0.66602298,
+                    "cost_per_bead": 0.22200766
+                  },
+                  "z-ai/glm-5.3-flash": {
+                    "beads": 2,
+                    "cost": 0.53601935,
+                    "cost_per_bead": 0.26800968
+                  }
+                }
+              }
+            }
+          }
         },
         {
           "month": "2026-09",
           "beads_accepted": 89,
           "cost": 28.2703303,
           "cost_per_bead": 0.31764416,
-          "dominant_method": "git"
+          "dominant_method": "git",
+          "lane_model": {
+            "beads": 89,
+            "lanes": {
+              "sin-lane-verificada": {
+                "route": "inferred",
+                "models": {
+                  "z-ai/glm-5.3-flash": {
+                    "beads": 76,
+                    "cost": 28.27033032,
+                    "cost_per_bead": 0.37197803
+                  }
+                }
+              }
+            }
+          }
         },
         {
           "month": "2026-10",
           "beads_accepted": 306,
           "cost": 110.93304416,
           "cost_per_bead": 0.36252629,
-          "dominant_method": "git"
+          "dominant_method": "git",
+          "lane_model": {
+            "beads": 306,
+            "lanes": {
+              "sin-lane-verificada": {
+                "route": "inferred",
+                "models": {
+                  "deepseek/deepseek-v4.1-flash": {
+                    "beads": 1,
+                    "cost": 0.07829085,
+                    "cost_per_bead": 0.07829085
+                  },
+                  "mixed": {
+                    "beads": 1,
+                    "cost": 0.19750045,
+                    "cost_per_bead": 0.19750045
+                  },
+                  "moonshotai/kimi-k2.5": {
+                    "beads": 1,
+                    "cost": 0.01407672,
+                    "cost_per_bead": 0.01407672
+                  },
+                  "z-ai/glm-5.3-flash": {
+                    "beads": 280,
+                    "cost": 110.49117102,
+                    "cost_per_bead": 0.39461133
+                  },
+                  "~openai/gpt-mini-latest": {
+                    "beads": 1,
+                    "cost": 0.1520052,
+                    "cost_per_bead": 0.1520052
+                  }
+                }
+              }
+            }
+          }
         },
         {
           "month": "2026-11",
           "beads_accepted": 54,
           "cost": 27.2125335,
           "cost_per_bead": 0.50393581,
-          "dominant_method": "git"
+          "dominant_method": "git",
+          "lane_model": {
+            "beads": 54,
+            "lanes": {
+              "glm-plan": {
+                "route": "verified",
+                "models": {
+                  "glm-5.3-flash": {
+                    "beads": 5,
+                    "cost": 1.16454336,
+                    "cost_per_bead": 0.23290867
+                  }
+                }
+              },
+              "kimi-coding": {
+                "route": "verified",
+                "models": {
+                  "kimi-for-coding": {
+                    "beads": 2,
+                    "cost": 0.56514453,
+                    "cost_per_bead": 0.28257226
+                  }
+                }
+              },
+              "minimax-token-plan": {
+                "route": "verified",
+                "models": {
+                  "MiniMax-M2.7": {
+                    "beads": 5,
+                    "cost": 11.35957912,
+                    "cost_per_bead": 2.27191582
+                  },
+                  "MiniMax-M3.1-Flash": {
+                    "beads": 3,
+                    "cost": 0.66653185,
+                    "cost_per_bead": 0.22217728
+                  }
+                }
+              },
+              "sin-lane-verificada": {
+                "route": "inferred",
+                "models": {
+                  "mixed": {
+                    "beads": 5,
+                    "cost": 1.79648986,
+                    "cost_per_bead": 0.35929797
+                  },
+                  "z-ai/glm-5.3-flash": {
+                    "beads": 34,
+                    "cost": 11.66024477,
+                    "cost_per_bead": 0.34294838
+                  }
+                }
+              }
+            }
+          }
         },
         {
           "month": "2026-12",
           "beads_accepted": 1,
           "cost": 0.82923309,
           "cost_per_bead": 0.82923309,
-          "dominant_method": "git"
+          "dominant_method": "git",
+          "lane_model": {
+            "beads": 1,
+            "lanes": {
+              "glm-plan": {
+                "route": "verified",
+                "models": {
+                  "glm-5.3-flash": {
+                    "beads": 1,
+                    "cost": 0.82923309,
+                    "cost_per_bead": 0.82923309
+                  }
+                }
+              }
+            }
+          }
         }
       ],
       "beads_accepted_total": 539,
@@ -118432,7 +118946,7 @@
         "2026-11-30": 2
       },
       "dominant_method": "git",
-      "temporal_rows_excluded_pct": 25.3,
+      "temporal_rows_excluded_pct": 25.2,
       "provenance": {
         "cost_per_bead": "derived"
       },
@@ -118449,13 +118963,13 @@
         "omp": {
           "method": "reported-resolvedModelIsFallback",
           "events": 24,
-          "denominator": 2092,
-          "rate": 0.0115
+          "denominator": 2134,
+          "rate": 0.0112
         },
         "pi": {
           "method": "proxy-mid-task-switch",
           "events": 260,
-          "denominator": 300183,
+          "denominator": 300616,
           "rate": 0.0009
         },
         "claude-cli": {
@@ -119145,9 +119659,23 @@
           "start": "2026-11-30",
           "end": "2026-12-30",
           "monthly_fee": 80,
-          "cost_imputed": 15.56,
-          "utilization": 0.1945,
-          "headroom_daily": 2.08
+          "cost_imputed": 18.97,
+          "utilization": 0.2371,
+          "headroom_daily": 1.97
+        },
+        {
+          "source": "qwen-token-plan-individual",
+          "label": "Token Plan Individual (notional, créditos)",
+          "start": "2026-11-01",
+          "end": "2026-11-30",
+          "monthly_fee": null,
+          "pricing": "credits_notional",
+          "promo": true,
+          "sessions_in_period": 0,
+          "cost_imputed": null,
+          "utilization": null,
+          "headroom_daily": null,
+          "reason": "no_per_token_credit_rates"
         }
       ],
       "models_without_period": [
@@ -119371,6 +119899,11 @@
           "source": "glm-plan GLM Coding Plan Pro $80/mes (12k credits/5h, 60k/week)",
           "coverage_pct": 0.0,
           "reason": null
+        },
+        {
+          "source": "qwen-token-plan-individual Token Plan Individual (notional, créditos)",
+          "coverage_pct": 0.0,
+          "reason": null
         }
       ]
     },
@@ -119525,10 +120058,15 @@
           "day": "2026-11-30",
           "agents_p95": 3.0,
           "requests_p95": 6.0
+        },
+        {
+          "day": "2026-12-01",
+          "agents_p95": 3.0,
+          "requests_p95": 4.0
         }
       ],
-      "agents_p95": 7.549999999999997,
-      "requests_p95": 12.549999999999997,
+      "agents_p95": 7.5,
+      "requests_p95": 12.5,
       "provenance": {
         "concurrency": "derived"
       },
@@ -119540,7 +120078,7 @@
         },
         {
           "source": "pi",
-          "coverage_pct": 19.1,
+          "coverage_pct": 19.2,
           "reason": null
         }
       ],
@@ -120440,13 +120978,18 @@
         },
         {
           "day": "2026-11-30",
-          "minutes_error_adjacent": 99.605,
-          "minutes_idle": 1693.666
+          "minutes_error_adjacent": 106.261,
+          "minutes_idle": 1878.66
+        },
+        {
+          "day": "2026-12-01",
+          "minutes_error_adjacent": 1.849,
+          "minutes_idle": 186.946
         }
       ],
       "totals": {
-        "minutes_error_adjacent": 11724.518,
-        "minutes_idle": 177527.308
+        "minutes_error_adjacent": 11733.022,
+        "minutes_idle": 177899.248
       },
       "provenance": {
         "stall": "derived"
@@ -120470,6 +121013,137 @@
       "provenance": {
         "queue_wait": "assumed"
       }
+    },
+    "runway": {
+      "channels": {
+        "glm-plan": {
+          "turns_total": 8182,
+          "turns_credits": 7714,
+          "turns_skipped": 0,
+          "reason": null,
+          "windows": {
+            "5h": {
+              "burn_credits_per_min": 8.658877642008768,
+              "credits_in_window": 764.716139,
+              "elapsed_active_minutes": 88.31585,
+              "headroom_remaining": 11826.0,
+              "runway_minutes": 1365.765921281282,
+              "provenance": {
+                "burn": "derived",
+                "headroom": "reported",
+                "runway": "derived"
+              },
+              "reason": null,
+              "snapshot_at": "2026-11-30T19:12:18Z"
+            },
+            "week": {
+              "burn_credits_per_min": 3.573949129872989,
+              "credits_in_window": 35999.748657,
+              "elapsed_active_minutes": 10072.820666666667,
+              "headroom_remaining": 59826.0,
+              "runway_minutes": 16739.46601532241,
+              "provenance": {
+                "burn": "derived",
+                "headroom": "reported",
+                "runway": "derived"
+              },
+              "reason": null,
+              "snapshot_at": "2026-11-30T19:12:18Z"
+            }
+          }
+        },
+        "openrouter": {
+          "turns_total": 258089,
+          "turns_credits": 189129,
+          "turns_skipped": 67285,
+          "reason": "no_provider_route_event",
+          "windows": {
+            "5h": {
+              "burn_credits_per_min": 0.0,
+              "credits_in_window": 0.0,
+              "elapsed_active_minutes": null,
+              "headroom_remaining": null,
+              "runway_minutes": null,
+              "provenance": {
+                "burn": "derived",
+                "headroom": null,
+                "runway": null
+              },
+              "reason": "no_consumption_in_window"
+            },
+            "week": {
+              "burn_credits_per_min": 0.0,
+              "credits_in_window": 0.0,
+              "elapsed_active_minutes": null,
+              "headroom_remaining": null,
+              "runway_minutes": null,
+              "provenance": {
+                "burn": "derived",
+                "headroom": null,
+                "runway": null
+              },
+              "reason": "no_consumption_in_window"
+            }
+          }
+        },
+        "other": {
+          "turns_total": 34538,
+          "turns_credits": 0,
+          "turns_skipped": 34091,
+          "reason": "channel_not_plan_eligible",
+          "windows": {
+            "5h": {
+              "burn_credits_per_min": 0.0,
+              "credits_in_window": 0.0,
+              "elapsed_active_minutes": null,
+              "headroom_remaining": null,
+              "runway_minutes": null,
+              "provenance": {
+                "burn": "derived",
+                "headroom": null,
+                "runway": null
+              },
+              "reason": "no_credit_multipliers_for_model"
+            },
+            "week": {
+              "burn_credits_per_min": 0.0,
+              "credits_in_window": 0.0,
+              "elapsed_active_minutes": null,
+              "headroom_remaining": null,
+              "runway_minutes": null,
+              "provenance": {
+                "burn": "derived",
+                "headroom": null,
+                "runway": null
+              },
+              "reason": "no_credit_multipliers_for_model"
+            }
+          }
+        }
+      },
+      "provenance": {
+        "burn_credits_per_min": "derived",
+        "headroom_remaining": "reported",
+        "runway_minutes": "derived"
+      },
+      "coverage": [
+        {
+          "source": "pi",
+          "coverage_pct": 65.4,
+          "reason": null
+        },
+        {
+          "source": "claude-cli",
+          "coverage_pct": 0.0,
+          "reason": "no_plan_signal_in_source"
+        },
+        {
+          "source": "omp",
+          "coverage_pct": 0.0,
+          "reason": "omp_turns_not_loadable_by_pipeline"
+        }
+      ],
+      "reason": null
     }
   }
 }

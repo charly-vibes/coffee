@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-01T01:22:42.338991+00:00",
+    "generated_at": "2026-12-01T14:27:38.992495+00:00",
     "repo_roots": [
       "~/para/areas/dev/gh"
     ],
@@ -38,12 +38,21 @@
           "reopened": null
         },
         "2026-11": {
-          "created": 40,
-          "started": 18,
-          "closed": 26,
+          "created": 51,
+          "started": 19,
+          "closed": 36,
           "lead_time_p50_min": 25.7,
-          "lead_time_n": 15,
-          "completeness": 0.5769,
+          "lead_time_n": 16,
+          "completeness": 0.4444,
+          "reopened": null
+        },
+        "2026-12": {
+          "created": 2,
+          "started": 0,
+          "closed": 1,
+          "lead_time_p50_min": null,
+          "lead_time_n": 0,
+          "completeness": 0.0,
           "reopened": null
         }
       }
@@ -186,6 +195,15 @@
           "lead_time_p50_min": 46.4,
           "lead_time_n": 1,
           "completeness": 1.0,
+          "reopened": null
+        },
+        "2026-12": {
+          "created": 1,
+          "started": 0,
+          "closed": 0,
+          "lead_time_p50_min": null,
+          "lead_time_n": 0,
+          "completeness": null,
           "reopened": null
         }
       }
@@ -333,6 +351,15 @@
         "2026-11": {
           "created": 4,
           "started": 1,
+          "closed": 1,
+          "lead_time_p50_min": 189.8,
+          "lead_time_n": 1,
+          "completeness": 1.0,
+          "reopened": null
+        },
+        "2026-12": {
+          "created": 2,
+          "started": 0,
           "closed": 0,
           "lead_time_p50_min": null,
           "lead_time_n": 0,
@@ -415,11 +442,20 @@
         },
         "2026-11": {
           "created": 81,
-          "started": 25,
-          "closed": 34,
-          "lead_time_p50_min": 14.7,
-          "lead_time_n": 24,
-          "completeness": 0.7059,
+          "started": 32,
+          "closed": 39,
+          "lead_time_p50_min": 23.8,
+          "lead_time_n": 29,
+          "completeness": 0.7436,
+          "reopened": null
+        },
+        "2026-12": {
+          "created": 1,
+          "started": 0,
+          "closed": 0,
+          "lead_time_p50_min": null,
+          "lead_time_n": 0,
+          "completeness": null,
           "reopened": null
         }
       }
@@ -579,6 +615,15 @@
           "lead_time_p50_min": 19.0,
           "lead_time_n": 19,
           "completeness": 0.3065,
+          "reopened": null
+        },
+        "2026-12": {
+          "created": 13,
+          "started": 0,
+          "closed": 0,
+          "lead_time_p50_min": null,
+          "lead_time_n": 0,
+          "completeness": null,
           "reopened": null
         }
       }
@@ -967,6 +1012,15 @@
           "lead_time_n": 12,
           "completeness": 0.9231,
           "reopened": null
+        },
+        "2026-12": {
+          "created": 1,
+          "started": 0,
+          "closed": 0,
+          "lead_time_p50_min": null,
+          "lead_time_n": 0,
+          "completeness": null,
+          "reopened": null
         }
       }
     },
@@ -1274,6 +1328,15 @@
           "lead_time_n": 42,
           "completeness": 0.84,
           "reopened": null
+        },
+        "2026-12": {
+          "created": 9,
+          "started": 5,
+          "closed": 9,
+          "lead_time_p50_min": 28.6,
+          "lead_time_n": 5,
+          "completeness": 0.5556,
+          "reopened": null
         }
       }
     },
@@ -1446,11 +1509,20 @@
         },
         "2026-11": {
           "created": 81,
-          "started": 37,
-          "closed": 53,
+          "started": 38,
+          "closed": 58,
           "lead_time_p50_min": 47.1,
-          "lead_time_n": 36,
-          "completeness": 0.6792,
+          "lead_time_n": 37,
+          "completeness": 0.6379,
+          "reopened": null
+        },
+        "2026-12": {
+          "created": 7,
+          "started": 1,
+          "closed": 1,
+          "lead_time_p50_min": 3.2,
+          "lead_time_n": 1,
+          "completeness": 1.0,
           "reopened": null
         }
       }
