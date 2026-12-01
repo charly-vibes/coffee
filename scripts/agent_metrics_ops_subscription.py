@@ -119,8 +119,11 @@ def subscription_periods(config):
     if not raw:
         return []
     if isinstance(raw, dict):
+        # coffe-bi07: claves $ (p.ej. $comment) son metadata, no tools.
         return [_normalize_entry(source, e)
-                for source, entries in raw.items() for e in (entries or [])]
+                for source, entries in raw.items()
+                if not source.startswith("$")
+                for e in (entries or [])]
     if isinstance(raw, list):
         return [_normalize_entry(e.get("source"), e) for e in raw]
     return []
@@ -271,6 +274,12 @@ def compute_subscription(spend, config, mapping):
             amount_usable = min(grant["amount"], cost)
             grant_out = dict(grant)
             net_cost = round(max(0.0, cost - amount_usable), 2)
+        else:
+            # coffe-bi07: razón explícita en vez de un '—' mudo — los grants
+            # son regla nov-2026, no retroactiva.
+            grant_reason = ("sin grant: reglas desde nov-2026"
+                            if (period["start"] or "") < "2026-11-01"
+                            else "sin grant configurado")
         period_out = {
             "source": period["source"],
             "label": period["label"],
@@ -285,6 +294,8 @@ def compute_subscription(spend, config, mapping):
             period_out["credit_grant"] = grant_out
             period_out["grant_provenance"] = "assumed (config)"
             period_out["net_cost"] = net_cost
+        else:
+            period_out["grant_reason"] = grant_reason
         reasons = []
         if isinstance(fee, (int, float)) and fee > 0:
             period_out["utilization"] = round(cost / fee, 4)

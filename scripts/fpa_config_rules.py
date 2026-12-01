@@ -108,6 +108,8 @@ def _validate_subscriptions(subscriptions):
         return ["subscriptions debe ser un objeto"]
     errors = []
     for tool, entries in subscriptions.items():
+        if tool.startswith("$"):
+            continue  # coffe-bi07: claves $ (p.ej. $comment) son metadata, no tools
         errors += _validate_subscription_entries(tool, entries)
     return errors
 

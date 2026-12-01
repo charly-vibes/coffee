@@ -276,6 +276,8 @@ def plan_economy_html(econ):
 id="plan-economy">
 <summary><h2>Economía de suscripción</h2></summary>
 <p class="small">{esc_html(econ["usage_limits_disclaimer"])}</p>
+<p class="small">Decisión: {esc_html(econ.get("decision_note", ""))}
+{prov_tag(econ.get("decision_note_provenance", "assumed"))}</p>
 <table class="btable">
 <thead><tr><th>Tool</th><th>Plan</th><th>Periodo</th><th>Cuota/mes</th>
 <th>Precio periodo</th><th>Efectivo</th><th>Utilización</th>

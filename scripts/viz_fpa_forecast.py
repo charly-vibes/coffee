@@ -97,6 +97,8 @@ def _primary_tool(cfg, end_date):
     """FPA-071: la suscripción primaria es la de mayor cuota activa al cierre."""
     primary, best_fee = None, -1.0
     for tool in cfg["subscriptions"]:
+        if tool.startswith("$"):
+            continue  # coffe-bi07: $comment es metadata, no tool
         e = _plan_for(cfg, tool, end_date)
         # coffe-9of8: lane notional (monthly_fee null) no es escenario de
         # cash-forecast; se descarta antes de comparar la cuota.
@@ -112,6 +114,8 @@ def _fallback_tool(cfg):
     # suscripción vigente (fin más tardío; a igual fin, la de mayor cuota).
     best_cand, best_tool = None, None
     for tool, entries_ in cfg["subscriptions"].items():
+        if tool.startswith("$"):
+            continue  # coffe-bi07: $comment es metadata, no tool
         for e in entries_:
             if not e.get("end"): continue
             # coffe-9of8: lane notional (monthly_fee null) no compite como
@@ -128,7 +132,8 @@ def _fallback_entries(cfg):
     (FPA-082); primary=None si el calendario no tiene fines."""
     best_tool = _fallback_tool(cfg)
     if best_tool is None:
-        primary = next(iter(cfg["subscriptions"]), None)
+        tools = [t for t in cfg["subscriptions"] if not t.startswith("$")]
+        primary = next(iter(tools), None)  # coffe-bi07: sin claves $
         return primary, list(cfg["subscriptions"].get(primary, [])), None
     return best_tool, list(cfg["subscriptions"][best_tool]), {
         "key": f"{best_tool}:none", "tool": best_tool,

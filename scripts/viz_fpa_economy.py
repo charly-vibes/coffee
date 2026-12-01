@@ -123,6 +123,8 @@ def _plan_panels(report, cfg):
     end_d = date.fromisoformat(end_s) if end_s else None
     plans = []
     for tool, entries in cfg.get("subscriptions", {}).items():
+        if tool.startswith("$"):
+            continue  # coffe-bi07: $comment es metadata, no tool
         plans.extend(p for e in entries
                      if (p := _plan_panel(report, end_d, tool, e)) is not None)
     plans.sort(key=lambda p: (p["tool"], p["start"]))
@@ -191,6 +193,14 @@ def build_plan_economy(report, cfg):
     four_cases, note = _four_cases(report, cfg)
     return {
         "provenance": "assumed",
+        # coffe-dxf1: decisión on-site — sin lane OpenAI por ahora.
+        "decision_note": (
+            "Decisión coffe-dxf1 (2026-11-30): sin lane OpenAI — el volumen "
+            "actual va por Plus trial (oct notional $325,14; nov $7,83); los "
+            "créditos son paridad 1:1 y no bajan el coste marginal. "
+            "Re-decidir si el notional mensual OpenAI sostenido supera $100 "
+            "(créditos Pro 100)."),
+        "decision_note_provenance": "assumed",
         "plans": _plan_panels(report, cfg),
         "four_cases": four_cases,
         "four_cases_provenance": "assumed",

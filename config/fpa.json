@@ -28,6 +28,7 @@
     "overrides": {}
   },
   "subscriptions": {
+    "$comment": "Catálogo de credit grants (coffe-suvp, nov-2026): ChatGPT Pro 100/200/500 → $100/$200/$500 de créditos API mensuales; Business $20/$100 por asiento con tope pooled de $500/workspace; Claude Max $100 → $100/mes, Ultra $200 → $200/mes, Team $20/$100 por asiento con tope pooled de $500. Paridad 1:1, expiran al cerrar el ciclo (sin rollover). Aplican SOLO a períodos desde nov-2026 — NO retroactivo: los períodos Max $100/mes de mar-may 2026 en claude-cli preceden la regla y van sin grant.",
     "claude-cli": [
       {
         "start": "2026-03-19",

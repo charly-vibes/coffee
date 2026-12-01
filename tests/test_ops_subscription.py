@@ -152,6 +152,24 @@ class TestCreditGrant(unittest.TestCase):
             self.assertNotIn("utilization_net", p)
             self.assertNotIn("credit_grant", p)
 
+    def test_sin_grant_razon_post_nov2026(self):
+        """coffe-bi07: período nov-2026 sin grant → 'sin grant configurado'
+        (la regla ya aplica)."""
+        spend = [row("codex", "2026-11-10", "gpt-6", 150.0)]
+        p = sub.compute_subscription(spend, self._cfg(None), MAPPING)["periods"][0]
+        self.assertEqual("sin grant configurado", p["grant_reason"])
+
+    def test_sin_grant_razon_pre_nov2026_no_retroactivo(self):
+        """coffe-bi07: período previo a nov-2026 → 'sin grant: reglas desde
+        nov-2026' (los Max $100 de mar-may 2026 NO son retroactivos)."""
+        cfg = {"subscriptions": {"claude-cli": [
+            {"start": "2026-03-19", "end": "2026-04-19",
+             "label": "Max $100/mes", "monthly_fee": 100.0}]}}
+        spend = [row("claude-cli", "2026-04-01", "claude-sonnet", 75.0)]
+        p = sub.compute_subscription(spend, cfg, MAPPING)["periods"][0]
+        self.assertEqual("sin grant: reglas desde nov-2026", p["grant_reason"])
+        self.assertNotIn("credit_grant", p)
+
     def test_con_grant_net_cost_y_utilization_net(self):
         spend = [row("codex", "2026-11-10", "gpt-6", 150.0)]
         p = sub.compute_subscription(spend, self._cfg(
