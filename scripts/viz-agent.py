@@ -141,21 +141,54 @@ def window_metrics(ctx, key, label, months_window):
             "by_model": _by_model(ctx.arr, t["idx"], ctx.models),
             "monthly": [ctx.monthly[m] for m in months_window if m in ctx.monthly]}
 def _by_model(tasks_arrays, idx, models, top=8):
-    """Tareas, P90 y tasas por modelo en la ventana (pushback por generación)."""
+    """Tareas, P90 y tasas por modelo en la ventana (pushback por generación).
+
+    coffe-o50/wdr/d7b: las columnas nuevas se derivan SOLO de los arrays
+    paralelos embebidos de la misma ventana (day/s/sp/src/model/f/att/log/
+    cls/tokens) — sin mezcla entre períodos. Semántica att/log (coffe-wdr,
+    agent_metrics_tasks.py): att = intentos (1 por tarea), log = peticiones
+    lógicas (una tarea que abre como reintento no es petición nueva → 0);
+    amplificación = intentos/peticiones lógicas. cls = clase heurística del
+    opening prompt (glue/judgment/repair-only, coffe-d7b). tokens P50 =
+    mediana de tokens totales (in+out+cache_read+cache_write) por tarea.
+    Arrays ausentes (fixtures viejos) → n/a, no 0."""
     buckets = {}
+    att_arr, log_arr = tasks_arrays.get("att"), tasks_arrays.get("log")
+    cls_arr, tok_arr = tasks_arrays.get("cls"), tasks_arrays.get("tokens")
     for i in idx:
         b = buckets.setdefault(tasks_arrays["model"][i],
-                               {"tasks": 0, "secs": [], "aborts": 0, "errors": 0, "retries": 0})
+                               {"tasks": 0, "secs": [], "aborts": 0, "errors": 0,
+                                "retries": 0, "tokens": [], "att": 0, "log": 0,
+                                "cls": {"glue": 0, "judgment": 0, "repair-only": 0}})
         b["tasks"] += 1; b["secs"].append(tasks_arrays["s"][i])
         for bit, name in _MODEL_BITS:
             b[name] += 1 if tasks_arrays["f"][i] & bit else 0
+        if tok_arr:
+            t = tok_arr[i] or {}
+            b["tokens"].append((t.get("in") or 0) + (t.get("out") or 0)
+                               + (t.get("cache_read") or 0) + (t.get("cache_write") or 0))
+        b["att"] += att_arr[i] if att_arr else 1
+        if log_arr:
+            b["log"] += log_arr[i]
+        elif not tasks_arrays["f"][i] & 8:  # bit retries: reintento ≠ petición nueva
+            b["log"] += 1
+        if cls_arr and cls_arr[i] in b["cls"]:
+            b["cls"][cls_arr[i]] += 1
     rows = []
     for mi, b in sorted(buckets.items(), key=lambda kv: -kv[1]["tasks"])[:top]:
+        n = b["tasks"]
+        cls = ({k: round(100 * v / n, 1) if n else None for k, v in b["cls"].items()}
+               if cls_arr else {"glue": None, "judgment": None, "repair-only": None})
         rows.append({"model": models[mi] if mi < len(models) else "?",
                      "tasks": b["tasks"], **_pctls(sorted(b["secs"]), _PCTLS[:2]),
                      "aborts_per_100": _per_100(b["aborts"], b["tasks"]),
                      "errors_per_100": _per_100(b["errors"], b["tasks"]),
-                     "retries_per_100": _per_100(b["retries"], b["tasks"])})
+                     "retries_per_100": _per_100(b["retries"], b["tasks"]),
+                     "tokens_p50": pctl(sorted(b["tokens"]), .5) if b["tokens"] else None,
+                     "cls_glue_pct": cls["glue"], "cls_judgment_pct": cls["judgment"],
+                     "cls_repair_pct": cls["repair-only"],
+                     "retries_tasks": b["retries"],
+                     "att_log": round(b["att"] / b["log"], 2) if b["log"] else None})
     return rows
 def build_model(metrics, report):
     meta = metrics["metadata"]
@@ -177,13 +210,15 @@ def build_model(metrics, report):
                      "repos_total": len(metrics["repos"]), "min_commit_days": repo_meta["min_commit_days"],
                      "min_returning_months": repo_meta["min_returning_months"],
                      "bulk_day_interactions": repo_meta.get("bulk_day_interactions"), "talk": TALK,
-                     "ops": metrics.get("ops")},
+                     "ops": metrics.get("ops"),
+                     "gate": {"acceptance": metrics.get("models_acceptance"),
+                              "attention": metrics.get("models_attention")}},
             "windows": [{"key": k, "label": lab}
                         for k, lab, _m in windows(sorted(report["monthly"].keys()))],
             "views": views}
 CSS = ":root { %(vars)s }\n%(base)s\n"
 _CSS_RULES = "body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-stack); font-size: 13px; line-height: 1.45; } header.site { background: var(--navy); color: #fff; padding: 10px 14px; } header.site h1 { font-size: 20px; margin: 0 0 2px; letter-spacing: .5px; } header.site .meta { margin: 0; font-size: 11px; color: var(--bg); } header.site a { color: var(--yellow); } main { max-width: 960px; margin: 0 auto; padding: 12px 1rem 3rem; } nav.topbar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; background: var(--panel); border: 2px outset #fff; padding: .5rem .6rem; margin: 10px 0; position: sticky; top: 0; z-index: 5; } nav.topbar select { font: inherit; min-height: 36px; } section.block { background: var(--panel); border: 2px outset #fff; padding: .8rem .9rem; margin: 0 0 .9rem; } section.block h2 { font-size: 14px; margin: 0 0 .5rem; color: var(--navy); border-bottom: 1px solid var(--line); padding-bottom: .25rem; } .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .6rem; } .card { border: 1px solid var(--line); padding: .5rem .6rem; background: #fff; } .card h3 { font-size: 12px; margin: 0 0 .2rem; color: var(--muted); font-weight: normal; } .card .val { font-size: 22px; font-weight: bold; color: var(--navy); } .card .sub { font-size: 11px; color: var(--muted); } .card .ref { font-size: 11px; color: var(--accent); margin-top: .2rem; } .na { color: var(--accent); font-style: italic; } .reason { font-size: 11px; color: var(--muted); margin: .2rem 0 0; } [data-provenance]::after { font-size: 9px; vertical-align: super; margin-left: 2px; color: var(--muted); } [data-provenance=\"derived\"]::after { content: \"d\"; } [data-provenance=\"reported\"]::after { content: \"r\"; } [data-provenance=\"missing\"]::after { content: \"n/a\"; } [data-provenance=\"assumed\"]::after { content: \"a\"; } #monthly, #by-model, .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; margin: .4rem 0; font-size: 12px; } th, td { border: 1px solid var(--line); padding: .2rem .35rem; text-align: right; } th:first-child, td:first-child { text-align: left; } thead th { background: var(--bg); } tfoot td { font-weight: bold; } figure { margin: .4rem 0 0; } figcaption { font-size: 11px; color: var(--muted); } svg { max-width: 100%; height: auto; } footer.site { max-width: 960px; margin: 0 auto; padding: 0 1rem 2rem; font-size: 11px; color: var(--muted); } ul.notes { margin: .3rem 0 .3rem 1.1rem; padding: 0; font-size: 12px; } ul.notes li { margin: .15rem 0; }"
-JS = """(function () { "use strict"; var MODEL = JSON.parse(document.getElementById("agent-model").textContent); function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;"}[c] || "&quot;"; }); } function fmtMin(secs) { if (secs === null || secs === undefined) return "\\u2014"; var m = secs / 60; if (m < 1) return Math.round(secs) + " s"; if (m < 90) return m.toFixed(1).replace(".", ",") + " min"; return (m / 60).toFixed(1).replace(".", ",") + " h"; } function fmtNum(n) { if (n === null || n === undefined) return "\\u2014"; return n.toLocaleString("es-AR"); } function fmtDec(n, digits) { if (n === null || n === undefined) return "\\u2014"; return Number(n).toLocaleString("es-AR", {minimumFractionDigits: digits, maximumFractionDigits: digits}); } function joinDot(parts) { return parts.filter(function (x) { return x !== null && x !== undefined && x !== ""; }).join(" \\u00b7 "); } function card(cfg) { var val = cfg.value === null || cfg.value === undefined ? '<span class="val na">n/a</span>' : '<span class="val">' + esc(cfg.value) + "</span>"; var reason = (cfg.reason && (cfg.value === null || cfg.value === undefined)) ? '<p class="reason">' + esc(cfg.reason) + "</p>" : ""; var sub = cfg.sub ? '<div class="sub">' + esc(cfg.sub) + "</div>" : ""; var ref = cfg.ref ? '<div class="ref">talk: ' + esc(cfg.ref) + "</div>" : ""; return '<div class="card" data-provenance="' + esc(cfg.prov || "derived") + '">' + "<h3>" + esc(cfg.label) + "</h3>" + val + sub + reason + ref + "</div>"; } function renderKpis(v) { var m = MODEL.meta; var vacia = v.tasks === 0 ? "sin tareas en la ventana" : null; return [ card({label: "Prompts por día activo", value: v.prompts_per_active_day, sub: joinDot([fmtNum(v.prompts) + " prompts", v.active_days + " días con actividad"]), reason: vacia, ref: m.talk.prompts_day}), card({label: "Duración de tarea P90", value: v.p90_s === null ? null : fmtMin(v.p90_s), sub: joinDot(["P50 " + fmtMin(v.p50_s), "P99 " + fmtMin(v.p99_s), fmtNum(v.tasks) + " tareas"]), reason: vacia, ref: m.talk.p90_task}), card({label: "Tiempo activo del agente", value: fmtDec(v.agent_h, 1), sub: joinDot([ v.agent_h_per_active_day === null ? null : fmtDec(v.agent_h_per_active_day, 2) + " h por día activo", v.workdays_per_active_day === null ? null : fmtDec(v.workdays_per_active_day, 2) + " jornadas de 8 h", fmtDec(v.span_h, 1) + " h de reloj en tarea (incluye esperas)"]), reason: vacia, ref: m.talk.agent_time}), card({label: "Abortos por 100 tareas", value: v.aborts_per_100_tasks, sub: joinDot([v.aborted + " abortos", v.errors + " errores", v.tool_errors + " tool errors", v.aborts_per_100_tasks === null ? null : "solo pi registra abortos (claude-cli no)"]), reason: vacia, ref: m.talk.pushback, prov: "reported"}), card({label: "Reintentos tras fallo por 100", value: v.retries_per_100_prompts, sub: joinDot([fmtNum(v.retries) + " de " + fmtNum(v.prompts) + " prompts", "ventana " + m.retry_window_minutes + " min"]), reason: vacia, ref: m.talk.pushback, prov: "derived"}), card({label: "Repos creados en la ventana", value: fmtNum(v.repos_created), sub: fmtNum(v.repos_total) + " repos en las raíces configuradas", ref: m.talk.repos_created, prov: "reported"}), card({label: "Repos mantenidos", value: fmtNum(v.repos_maintained), sub: joinDot([ ">" + m.min_commit_days + " días con commit en la ventana", fmtNum(v.repos_returning) + " vuelven en \\u2265" + m.min_returning_months + " meses", "definición propia: no es la cadencia personal del talk"]), ref: m.talk.repos_maintained, prov: "reported"}), card({label: "Escala de automatización", value: fmtNum(v.peak_day_interactions), sub: joinDot(["peak del día " + (v.peak_day || "\\u2014"), v.bulk_days + " días \\u2265" + fmtNum(m.bulk_day_interactions) + " interacciones"]), ref: "miles de issues por noche", prov: "reported"}) ].join(""); } function renderMonthly(v) { var rows = v.monthly.map(function (r) { return "<tr><td>" + esc(r.label) + "</td><td>" + fmtNum(r.prompts) + "</td>" + "<td>" + fmtDec(r.prompts_per_day, 1) + "</td>" + "<td>" + fmtDec(r.p50_s === null ? null : r.p50_s / 60, 1) + "</td>" + "<td>" + fmtDec(r.p90_s === null ? null : r.p90_s / 60, 1) + "</td>" + "<td>" + fmtDec(r.agent_h, 1) + "</td><td>" + fmtDec(r.span_h, 1) + "</td>" + "<td>" + fmtNum(r.tasks) + "</td>" + "<td>" + fmtNum(r.interactions) + "</td></tr>"; }).join(""); var tot = "<tr><td>total</td><td>" + fmtNum(v.prompts) + "</td><td>" + fmtDec(v.prompts_per_active_day, 1) + "</td><td>" + fmtDec(v.p50_s === null ? null : v.p50_s / 60, 1) + "</td><td>" + fmtDec(v.p90_s === null ? null : v.p90_s / 60, 1) + "</td><td>" + fmtDec(v.agent_h, 1) + "</td><td>" + fmtDec(v.span_h, 1) + "</td><td>" + fmtNum(v.tasks) + "</td><td>" + fmtNum(v.interactions) + "</td></tr>"; return '<table><thead><tr><th>Mes</th><th>Prompts</th><th>Prompts/día</th>' + "<th>P50 (min)</th><th>P90 (min)</th><th>Horas agente</th><th>Horas reloj</th><th>Tareas</th>" + "<th>Interacciones API</th></tr></thead><tbody>" + rows + "</tbody><tfoot>" + tot + "</tfoot></table>"; } function renderModels(v) { if (!v.by_model.length) return '<p class="reason">sin tareas en la ventana</p>'; var rows = v.by_model.map(function (r) { return "<tr><td>" + esc(r.model) + "</td><td>" + fmtNum(r.tasks) + "</td><td>" + fmtDec(r.p90_s === null ? null : r.p90_s / 60, 1) + "</td><td>" + r.aborts_per_100 + "</td><td>" + r.errors_per_100 + "</td><td>" + r.retries_per_100 + "</td></tr>"; }).join(""); return '<table><thead><tr><th>Modelo</th><th>Tareas</th><th>P90 (min)</th>' + "<th>Abortos/100</th><th>Errores/100</th><th>Reintentos/100</th></tr></thead>" + "<tbody>" + rows + "</tbody></table>" + '<p class="reason">Solo tareas con turnos atribuibles a un modelo. ' + "Comparar generaciones: mismo harness, distintas columnas.</p>"; } function barChart(series, valueOf, color, unit, label) { var vals = series.map(valueOf).filter(function (x) { return x !== null; }); if (!vals.length) return '<p class="reason">sin datos en la ventana</p>'; var hi = Math.max.apply(null, vals) || 1; var w = 720, h = 160, pad = 26, bw = (w - pad * 2) / series.length; var bars = series.map(function (r, i) { var v = valueOf(r); if (v === null) return ""; var bh = (h - pad * 2) * (v / hi); var x = pad + i * bw + bw * 0.12, y = h - pad - bh, bwi = bw * 0.76; return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bwi.toFixed(1) + '" height="' + Math.max(bh, 1).toFixed(1) + '" fill="' + color + '"><title>' + esc(r.label) + ": " + esc(String(Math.round(v * 10) / 10)) + " " + unit + "</title></rect>" + '<text x="' + (x + bwi / 2).toFixed(1) + '" y="' + (h - pad + 12) + '" font-size="9" text-anchor="middle" fill="#404040">' + esc(r.label) + "</text>"; }).join(""); return '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(label + " · " + series[0].label + " a " + series[series.length - 1].label) + '">' + '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#c0c0c0"/>' + '<text x="' + pad + '" y="14" font-size="10" fill="#404040">máx ' + (Math.round(hi * 10) / 10) + " " + unit + "</text>" + bars + "</svg>"; } function renderAll(key) { var v = MODEL.views[key]; if (!v) return; document.getElementById("kpis").innerHTML = renderKpis(v); document.getElementById("monthly").innerHTML = renderMonthly(v); document.getElementById("by-model").innerHTML = renderModels(v); document.getElementById("chart-p90").innerHTML = barChart(v.monthly, function (r) { return r.p90_s === null ? null : r.p90_s / 60; }, "#800000", "min", "Duración de tarea P90 por mes"); document.getElementById("chart-prompts").innerHTML = barChart(v.monthly, function (r) { return r.prompts_per_day; }, "#000080", "prompts/día", "Prompts por día activo por mes"); document.getElementById("chart-hours").innerHTML = barChart(v.monthly, function (r) { return r.agent_h; }, "#008080", "h", "Horas de agente por mes"); var url = new URL(window.location.href); url.hash = key; history.replaceState(null, "", url.toString()); var r90 = document.getElementById("readout-p90"); if (r90) r90.textContent = "P90 " + (fmtMin(v.p90_s) || "n/a") + " · P50 " + (fmtMin(v.p50_s) || "n/a") + " · " + fmtNum(v.tasks) + " tareas"; document.getElementById("period-readout").textContent = v.label + " · " + v.months[0] + " → " + v.months[v.months.length - 1]; } var sel = document.getElementById("period-select"); function current() { var h = window.location.hash.slice(1); if (h && MODEL.views[h]) return h; if (sel && MODEL.views[sel.value]) return sel.value; return MODEL.windows[0].key; } if (sel) { sel.value = current(); sel.addEventListener("change", function () { renderAll(sel.value); }); } window.addEventListener("hashchange", function () { var k = current(); if (sel) sel.value = k; renderAll(k); }); renderAll(current()); })();
+JS = """(function () { "use strict"; var MODEL = JSON.parse(document.getElementById("agent-model").textContent); function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;"}[c] || "&quot;"; }); } function fmtMin(secs) { if (secs === null || secs === undefined) return "\\u2014"; var m = secs / 60; if (m < 1) return Math.round(secs) + " s"; if (m < 90) return m.toFixed(1).replace(".", ",") + " min"; return (m / 60).toFixed(1).replace(".", ",") + " h"; } function fmtNum(n) { if (n === null || n === undefined) return "\\u2014"; return n.toLocaleString("es-AR"); } function fmtDec(n, digits) { if (n === null || n === undefined) return "\\u2014"; return Number(n).toLocaleString("es-AR", {minimumFractionDigits: digits, maximumFractionDigits: digits}); } function joinDot(parts) { return parts.filter(function (x) { return x !== null && x !== undefined && x !== ""; }).join(" \\u00b7 "); } function card(cfg) { var val = cfg.value === null || cfg.value === undefined ? '<span class="val na">n/a</span>' : '<span class="val">' + esc(cfg.value) + "</span>"; var reason = (cfg.reason && (cfg.value === null || cfg.value === undefined)) ? '<p class="reason">' + esc(cfg.reason) + "</p>" : ""; var sub = cfg.sub ? '<div class="sub">' + esc(cfg.sub) + "</div>" : ""; var ref = cfg.ref ? '<div class="ref">talk: ' + esc(cfg.ref) + "</div>" : ""; return '<div class="card" data-provenance="' + esc(cfg.prov || "derived") + '">' + "<h3>" + esc(cfg.label) + "</h3>" + val + sub + reason + ref + "</div>"; } function renderKpis(v) { var m = MODEL.meta; var vacia = v.tasks === 0 ? "sin tareas en la ventana" : null; return [ card({label: "Prompts por día activo", value: v.prompts_per_active_day, sub: joinDot([fmtNum(v.prompts) + " prompts", v.active_days + " días con actividad"]), reason: vacia, ref: m.talk.prompts_day}), card({label: "Duración de tarea P90", value: v.p90_s === null ? null : fmtMin(v.p90_s), sub: joinDot(["P50 " + fmtMin(v.p50_s), "P99 " + fmtMin(v.p99_s), fmtNum(v.tasks) + " tareas"]), reason: vacia, ref: m.talk.p90_task}), card({label: "Tiempo activo del agente", value: fmtDec(v.agent_h, 1), sub: joinDot([ v.agent_h_per_active_day === null ? null : fmtDec(v.agent_h_per_active_day, 2) + " h por día activo", v.workdays_per_active_day === null ? null : fmtDec(v.workdays_per_active_day, 2) + " jornadas de 8 h", fmtDec(v.span_h, 1) + " h de reloj en tarea (incluye esperas)"]), reason: vacia, ref: m.talk.agent_time}), card({label: "Abortos por 100 tareas", value: v.aborts_per_100_tasks, sub: joinDot([v.aborted + " abortos", v.errors + " errores", v.tool_errors + " tool errors", v.aborts_per_100_tasks === null ? null : "solo pi registra abortos (claude-cli no)"]), reason: vacia, ref: m.talk.pushback, prov: "reported"}), card({label: "Reintentos tras fallo por 100", value: v.retries_per_100_prompts, sub: joinDot([fmtNum(v.retries) + " de " + fmtNum(v.prompts) + " prompts", "ventana " + m.retry_window_minutes + " min"]), reason: vacia, ref: m.talk.pushback, prov: "derived"}), card({label: "Repos creados en la ventana", value: fmtNum(v.repos_created), sub: fmtNum(v.repos_total) + " repos en las raíces configuradas", ref: m.talk.repos_created, prov: "reported"}), card({label: "Repos mantenidos", value: fmtNum(v.repos_maintained), sub: joinDot([ ">" + m.min_commit_days + " días con commit en la ventana", fmtNum(v.repos_returning) + " vuelven en \\u2265" + m.min_returning_months + " meses", "definición propia: no es la cadencia personal del talk"]), ref: m.talk.repos_maintained, prov: "reported"}), card({label: "Escala de automatización", value: fmtNum(v.peak_day_interactions), sub: joinDot(["peak del día " + (v.peak_day || "\\u2014"), v.bulk_days + " días \\u2265" + fmtNum(m.bulk_day_interactions) + " interacciones"]), ref: "miles de issues por noche", prov: "reported"}) ].join(""); } function renderMonthly(v) { var rows = v.monthly.map(function (r) { return "<tr><td>" + esc(r.label) + "</td><td>" + fmtNum(r.prompts) + "</td>" + "<td>" + fmtDec(r.prompts_per_day, 1) + "</td>" + "<td>" + fmtDec(r.p50_s === null ? null : r.p50_s / 60, 1) + "</td>" + "<td>" + fmtDec(r.p90_s === null ? null : r.p90_s / 60, 1) + "</td>" + "<td>" + fmtDec(r.agent_h, 1) + "</td><td>" + fmtDec(r.span_h, 1) + "</td>" + "<td>" + fmtNum(r.tasks) + "</td>" + "<td>" + fmtNum(r.interactions) + "</td></tr>"; }).join(""); var tot = "<tr><td>total</td><td>" + fmtNum(v.prompts) + "</td><td>" + fmtDec(v.prompts_per_active_day, 1) + "</td><td>" + fmtDec(v.p50_s === null ? null : v.p50_s / 60, 1) + "</td><td>" + fmtDec(v.p90_s === null ? null : v.p90_s / 60, 1) + "</td><td>" + fmtDec(v.agent_h, 1) + "</td><td>" + fmtDec(v.span_h, 1) + "</td><td>" + fmtNum(v.tasks) + "</td><td>" + fmtNum(v.interactions) + "</td></tr>"; return '<table><thead><tr><th>Mes</th><th>Prompts</th><th>Prompts/día</th>' + "<th>P50 (min)</th><th>P90 (min)</th><th>Horas agente</th><th>Horas reloj</th><th>Tareas</th>" + "<th>Interacciones API</th></tr></thead><tbody>" + rows + "</tbody><tfoot>" + tot + "</tfoot></table>"; } function renderModels(v) { if (!v.by_model.length) return '<p class="reason">sin tareas en la ventana</p>'; var rows = v.by_model.map(function (r) { var cls = (r.cls_glue_pct === null && r.cls_judgment_pct === null && r.cls_repair_pct === null) ? "\\u2014" : joinDot([r.cls_glue_pct === null ? null : fmtDec(r.cls_glue_pct, 1) + "% glue", r.cls_judgment_pct === null ? null : fmtDec(r.cls_judgment_pct, 1) + "% judg", r.cls_repair_pct === null ? null : fmtDec(r.cls_repair_pct, 1) + "% rep"]); return "<tr><td>" + esc(r.model) + "</td><td>" + fmtNum(r.tasks) + "</td><td>" + fmtDec(r.p90_s === null ? null : r.p90_s / 60, 1) + "</td><td>" + fmtNum(r.tokens_p50) + "</td><td>" + cls + "</td><td>" + fmtNum(r.retries_tasks) + "</td><td>" + fmtDec(r.att_log, 2) + "</td><td>" + r.aborts_per_100 + "</td><td>" + r.errors_per_100 + "</td><td>" + r.retries_per_100 + "</td></tr>"; }).join(""); return '<table><thead><tr><th>Modelo</th><th>Tareas</th><th>P90 (min)</th><th>Tokens P50</th><th>Clase (glue/judg/rep)</th><th>Reintentos</th><th>Att/log</th>' + "<th>Abortos/100</th><th>Errores/100</th><th>Reintentos/100</th></tr></thead>" + "<tbody>" + rows + "</tbody></table>" + '<p class="reason">Solo tareas con turnos atribuibles a un modelo. ' + "Comparar generaciones: mismo harness, distintas columnas. " + "Tokens P50, cuota de clase del opening prompt (glue/judgment/repair-only), " + "tareas con reintento y amplificación att/log (intentos/peticiones lógicas, coffe-wdr) " + "se derivan de las MISMAS tareas de la ventana — sin mezcla entre períodos; " + "\\u2014 = ausente con razón, nunca 0.</p>"; } function barChart(series, valueOf, color, unit, label) { var vals = series.map(valueOf).filter(function (x) { return x !== null; }); if (!vals.length) return '<p class="reason">sin datos en la ventana</p>'; var hi = Math.max.apply(null, vals) || 1; var w = 720, h = 160, pad = 26, bw = (w - pad * 2) / series.length; var bars = series.map(function (r, i) { var v = valueOf(r); if (v === null) return ""; var bh = (h - pad * 2) * (v / hi); var x = pad + i * bw + bw * 0.12, y = h - pad - bh, bwi = bw * 0.76; return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bwi.toFixed(1) + '" height="' + Math.max(bh, 1).toFixed(1) + '" fill="' + color + '"><title>' + esc(r.label) + ": " + esc(String(Math.round(v * 10) / 10)) + " " + unit + "</title></rect>" + '<text x="' + (x + bwi / 2).toFixed(1) + '" y="' + (h - pad + 12) + '" font-size="9" text-anchor="middle" fill="#404040">' + esc(r.label) + "</text>"; }).join(""); return '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(label + " · " + series[0].label + " a " + series[series.length - 1].label) + '">' + '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#c0c0c0"/>' + '<text x="' + pad + '" y="14" font-size="10" fill="#404040">máx ' + (Math.round(hi * 10) / 10) + " " + unit + "</text>" + bars + "</svg>"; } function renderAll(key) { var v = MODEL.views[key]; if (!v) return; document.getElementById("kpis").innerHTML = renderKpis(v); document.getElementById("monthly").innerHTML = renderMonthly(v); document.getElementById("by-model").innerHTML = renderModels(v); document.getElementById("chart-p90").innerHTML = barChart(v.monthly, function (r) { return r.p90_s === null ? null : r.p90_s / 60; }, "#800000", "min", "Duración de tarea P90 por mes"); document.getElementById("chart-prompts").innerHTML = barChart(v.monthly, function (r) { return r.prompts_per_day; }, "#000080", "prompts/día", "Prompts por día activo por mes"); document.getElementById("chart-hours").innerHTML = barChart(v.monthly, function (r) { return r.agent_h; }, "#008080", "h", "Horas de agente por mes"); var url = new URL(window.location.href); url.hash = key; history.replaceState(null, "", url.toString()); var r90 = document.getElementById("readout-p90"); if (r90) r90.textContent = "P90 " + (fmtMin(v.p90_s) || "n/a") + " · P50 " + (fmtMin(v.p50_s) || "n/a") + " · " + fmtNum(v.tasks) + " tareas"; document.getElementById("period-readout").textContent = v.label + " · " + v.months[0] + " → " + v.months[v.months.length - 1]; } var sel = document.getElementById("period-select"); function current() { var h = window.location.hash.slice(1); if (h && MODEL.views[h]) return h; if (sel && MODEL.views[sel.value]) return sel.value; return MODEL.windows[0].key; } if (sel) { sel.value = current(); sel.addEventListener("change", function () { renderAll(sel.value); }); } window.addEventListener("hashchange", function () { var k = current(); if (sel) sel.value = k; renderAll(k); }); renderAll(current()); })();
 """
 def _period_options(wins):
     return "\n".join(f'    <option value="{w["key"]}">{w["label"]}</option>' for w in wins)
@@ -229,15 +264,84 @@ OPS_SLICES = [
     ("agent_metrics_ops_subscription", "subscription"),
     ("agent_metrics_ops_concurrency", "concurrency/stall/queue_wait"),
     ("agent_metrics_ops_runway", "runway"),
+    ("agent_metrics_ops_nightlane", "nightlane"),
+    ("agent_metrics_ops_costbead", "cost_per_bead"),
+    ("agent_metrics_ops_offpeak", "offpeak"),
+    ("agent_metrics_ops_costshape", "costshape"),
 ]
-def _ops_sections(ops):
+def _esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+def _ops_gate_section(metrics):
+    """Gate de promoción (coffe-x4k + coffe-93vb): join acceptance ×
+    attention por modelo, período completo (como latency, fuera del
+    selector). Nulls → n/a + razón de la fila, nunca 0."""
+    h2 = ("Gate de promoción: aceptación × atención por modelo "
+          "(ops, población completa, coffe-x4k/coffe-93vb)")
+    acc = (metrics or {}).get("models_acceptance") or {}
+    att = (metrics or {}).get("models_attention") or {}
+    am, tm = acc.get("by_model") or {}, att.get("by_model") or {}
+    if not am and not tm:
+        return (f'<section class="block"><h2>{h2}</h2><p class="reason">'
+                'n/a: bloques models_acceptance/models_attention ausentes '
+                '(correr scripts/agent_metrics_report.py).</p></section>')
+    best = att.get("best_model_per_human_minute") or {}
+    head = (f'<p>Presupuesto diario de atención: '
+            f'{att.get("daily_budget_minutes") if att.get("daily_budget_minutes") is not None else "n/a"} min '
+            f'· cohorte: {_esc(att.get("cohort") or "n/a")} · mejor aceptadas/min humano: '
+            f'{_esc(best.get("key") or "n/a")}'
+            + (f' ({best.get("accepted_per_human_minute")})'
+               if best.get("accepted_per_human_minute") is not None else "")
+            + '.</p>')
+
+    def _cell(v, digits=2, suffix="", reason=None):
+        if v is None:
+            return f'n/a<span class="reason">{_esc(reason or "sin_razón")}</span>'
+        return f"{v:.{digits}f}".replace(".", ",") + suffix
+
+    rows = []
+    for model in sorted(set(am) | set(tm),
+                        key=lambda m: -((am.get(m) or {}).get("tasks_with_bead") or 0)):
+        a, t = am.get(model) or {}, tm.get(model) or {}
+        rows.append(
+            f"<tr><td>{_esc(model)}</td>"
+            f"<td>{_cell(a.get('tasks_with_bead'), 0)}</td>"
+            f"<td>{_cell(a.get('beads'), 0)}</td>"
+            f"<td>{_cell(a.get('acceptance_rate'), 2, '', a.get('reason')) if a.get('acceptance_rate') is not None else _cell(None, reason=a.get('reason'))}</td>"
+            f"<td>{_cell(a.get('rework_multiplier'), 2, '×', a.get('reason')) if a.get('rework_multiplier') is not None else _cell(None, reason=a.get('reason'))}</td>"
+            f"<td>{_cell(t.get('interventions_per_100_accepted'), 1, '', t.get('reason')) if t.get('interventions_per_100_accepted') is not None else _cell(None, reason=t.get('reason'))}</td>"
+            f"<td>{_cell(t.get('attention_minutes_per_day'), 1, '', t.get('reason')) if t.get('attention_minutes_per_day') is not None else _cell(None, reason=t.get('reason'))}</td>")
+        status = t.get("budget_status")
+        if status is None:
+            budget = _cell(None, reason=t.get("reason"))
+        else:
+            label = "dentro" if status == "within" else status
+            ratio = t.get("budget_ratio")
+            budget = label if ratio is None else f"{label} ({ratio:.2f}".replace(".", ",") + "×)"
+        apm = t.get("accepted_per_human_minute")
+        apm_reason = apm is None and (t.get("accepted_reason") or t.get("reason"))
+        rows[-1] += (f"<td>{budget}</td>"
+                     f"<td>{_cell(apm, 1, '', apm_reason) if apm is not None else _cell(None, reason=apm_reason)}</td></tr>")
+    return (f'<section class="block"><h2>{h2}</h2>{head}'
+            '<table><thead><tr><th>Modelo</th><th>Tareas</th><th>Beads</th>'
+            '<th>Aceptación 1a</th><th>Rework</th>'
+            '<th>Interv./100 aceptadas</th><th>Min humanos/día</th>'
+            '<th>Presupuesto</th><th>Aceptadas/min humano</th></tr></thead><tbody>'
+            + "\n".join(rows) + "</tbody></table>"
+            '<p class="reason">Período completo (población completa), como la '
+            'tabla de latencia: no participa del selector de período. n/a = '
+            'ausente con razón de la fila.</p></section>')
+def _ops_sections(metrics):
+    metrics = metrics or {}
     parts = ['<section class="block"><h2>Latencia p95 por modelo (ops, población completa)</h2>'
-             + _ops_latency_section({"ops": ops or {}}) + "</section>"]
+             + _ops_latency_section(metrics) + "</section>",
+             _ops_gate_section(metrics)]
+    ops = metrics.get("ops") or {}
     for mod_name, label in OPS_SLICES:
         try:
             import importlib
             mod = importlib.import_module(mod_name)
-            parts.append(mod.render_section(ops or {}))
+            parts.append(mod.render_section(ops))
         except ImportError:
             parts.append(f'<section class="block"><h2>ops: {label}</h2>'
                          f'<p class="reason">n/a: módulo {mod_name} no disponible (epic coffe-a5v).</p></section>')
@@ -283,7 +387,7 @@ def render(model):
         retry_window_minutes=m["retry_window_minutes"], opts=_period_options(model["windows"]),
         coverage_rows=_coverage_rows(m["coverage"]), task_definition=m["task_definition"],
         reasons=_reason_items(m["reasons"]), orphan_turns=m["orphan_turns"],
-        ops_sections=_ops_sections(m.get("ops")),
+        ops_sections=_ops_sections({"ops": m.get("ops"), **(m.get("gate") or {})}),
         preamble_prompts_skipped=m["preamble_prompts_skipped"],
         repo_roots_missing=", ".join(m["repo_roots_missing"]) or "ninguna", model_json=json.dumps(model, ensure_ascii=False, separators=(",", ":")), js=JS)
 def _num_es(value, digits=1): return "n/a" if value is None else f"{value:.{digits}f}".replace(".", ",")
@@ -343,8 +447,8 @@ def main(argv=None):
         print("AGENT-DOCS actualizado en README.md")
     if "--check-docs" in argv and _docs_exit(model):
         return 1
-    print(f"escrito: {out.relative_to(ROOT) if out.is_absolute() else out} "
-          f"· ventanas: {len(model['views'])}")
+    rel = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+    print(f"escrito: {rel} · ventanas: {len(model['views'])}")
     return 0
 if __name__ == "__main__":
     sys.exit(main())

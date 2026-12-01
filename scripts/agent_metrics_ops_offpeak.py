@@ -202,5 +202,48 @@ def _load_hourly():
         encoding="utf-8")).get("hourly") or {}
 
 
+def _esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def _pct_es(v):
+    return "n/a" if v is None else f"{100 * v:.1f}".replace(".", ",") + "%"
+
+
+def render_section(ops):
+    """Sección HTML server-side de ops.offpeak (coffe-9gw, sin JS)."""
+    block = (ops or {}).get("offpeak")
+    h2 = f"Captura off-peak por proveedor (ops, {UNIT}, coffe-9gw)"
+    if not block:
+        return (f'<section class="block"><h2>{h2}</h2>'
+                '<p class="reason">n/a: bloque ops.offpeak ausente '
+                '(slice no corrido, coffe-9gw).</p></section>')
+    rows = []
+    for provider, e in sorted((block.get("by_provider") or {}).items()):
+        capture = e.get("capture")
+        if capture is None:
+            capture_cell = (f'n/a<span class="reason">'
+                            f'{_esc(e.get("reason") or "sin_razón")}</span>')
+        else:
+            capture_cell = _pct_es(capture)
+        window = e.get("window")
+        rows.append(
+            f"<tr><td>{_esc(provider)}</td>"
+            f"<td>{_esc(window) if window else '<span class=\"na\">n/a</span>'}</td>"
+            f"<td>{capture_cell}</td>"
+            f"<td>{e.get('interactions_offpeak')}/{e.get('interactions_total')}</td></tr>")
+    excluded = block.get("excluded") or {}
+    excluded_s = ", ".join(f"{p}={n}" for p, n in sorted(excluded.items())) or "ninguno"
+    reason = block.get("excluded_reason")
+    footer = (f'<p class="reason">Excluidos: {excluded_s}'
+              + (f' — {_esc(reason)}' if reason else "") + ".</p>")
+    return (f'<section class="block"><h2>{h2}</h2>'
+            '<table><thead><tr><th>Proveedor</th><th>Ventana</th>'
+            '<th>Captura off-peak %</th><th>Interacciones off-peak/total</th>'
+            '</tr></thead><tbody>' + "\n".join(rows) + "</tbody></table>"
+            + footer + "</section>")
+
+
 if __name__ == "__main__":
     sys.exit(main())

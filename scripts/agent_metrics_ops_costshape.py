@@ -223,5 +223,75 @@ def main(argv=None):
     return 0
 
 
+def _esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def _pct_es(v):
+    return "n/a" if v is None else f"{100 * v:.2f}".replace(".", ",") + "%"
+
+
+def render_section(ops):
+    """Sección HTML server-side de ops.costshape (coffe-2h7, sin JS):
+    tabla del ÚLTIMO mes con datos + tier cliffs con su razón."""
+    h2 = "Forma del coste por salida (ops, coffe-2h7)"
+    block = (ops or {}).get("costshape")
+    if not block:
+        return (f'<section class="block"><h2>{h2}</h2>'
+                '<p class="reason">n/a: bloque ops.costshape ausente '
+                '(slice no corrido, coffe-2h7).</p></section>')
+    shares = block.get("output_share_by_model") or {}
+    months = sorted(k for k in shares if k != "provenance")
+    if not months:
+        return (f'<section class="block"><h2>{h2}</h2>'
+                '<p class="reason">n/a: sin meses en output_share_by_model '
+                '(coffe-2h7).</p></section>')
+    latest = months[-1]
+    prov = (block.get("provenance") or {})
+    rows = []
+    for model, e in sorted((shares.get(latest) or {}).items(),
+                           key=lambda kv: (kv[1].get("share_out") is None,
+                                           -(kv[1].get("share_out") or 0))):
+        est = e.get("est_share_cost_out")
+        if est is None:
+            est_cell = (f'n/a<span class="reason">'
+                        f'{_esc(e.get("est_reason") or "sin_razón")}</span>')
+        else:
+            est_cell = _pct_es(est)
+        pricing = " · ".join(
+            x for x in (e.get("pricing_family"), e.get("pricing_version")) if x)
+        rows.append(
+            f"<tr><td>{_esc(model)}</td><td data-provenance=\"{_esc(prov.get('share_out', 'reported'))}\">"
+            f"{_pct_es(e.get('share_out'))}</td>"
+            f"<td data-provenance=\"{_esc(prov.get('est_share_cost_out', 'assumed'))}\">{est_cell}</td>"
+            f"<td>{_esc(pricing) if pricing else '<span class=\"na\">n/a</span>'}</td></tr>")
+    cliffs = block.get("tier_cliffs") or {}
+    if not cliffs.get("available"):
+        cliff_html = ('<p class="reason">Tier cliffs n/a: '
+                      f'{_esc(cliffs.get("reason") or "no_available")}.</p>')
+    else:
+        items = []
+        for model, c in sorted((cliffs.get("per_cliff") or {}).items()):
+            items.append(
+                f"<li><strong>{_esc(model)}</strong>: ≥{_esc(c.get('threshold_prompt_tokens'))} "
+                f"tokens de prompt → ×{_esc(c.get('multiplier'))} — "
+                f"{c.get('sessions_exposed')}/{c.get('sessions_total')} sesiones expuestas.</li>")
+        totals = cliffs.get("totals") or {}
+        cliff_html = ("<p>Exposición a tier cliffs: "
+                      f"{totals.get('sessions_exposed')}/{totals.get('sessions_total')} sesiones "
+                      f"(sin cliff: {totals.get('sessions_no_cliff')}, sin modelo: "
+                      f"{totals.get('sessions_no_model')}).</p><ul class=\"notes\">"
+                      + "\n".join(items) + "</ul>")
+        if cliffs.get("reason"):
+            cliff_html += f'<p class="reason">{_esc(cliffs["reason"])}</p>'
+    return (f'<section class="block"><h2>{h2}</h2>'
+            f'<p>Output-token share por modelo, mes {latest} (share de coste '
+            'estimado SOLO con tarifa vigente — assumed, nunca inventado).</p>'
+            '<table><thead><tr><th>Modelo</th><th>Share out %</th>'
+            '<th>Share coste out est. %</th><th>Pricing</th></tr></thead><tbody>'
+            + "\n".join(rows) + "</tbody></table>" + cliff_html + "</section>")
+
+
 if __name__ == "__main__":
     sys.exit(main())

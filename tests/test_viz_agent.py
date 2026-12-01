@@ -61,7 +61,14 @@ def metrics_fixture():
         },
         "tasks": {"day": [0, 1, 2, 2, 3], "s": [60, 120, 100, 200, 30],
                   "sp": [70, 150, 120, 400, 40], "src": [0, 0, 0, 0, 0],
-                  "model": [0, 1, 0, 1, 0], "f": [0, 1, 0, 8, 0]},
+                  "model": [0, 1, 0, 1, 0], "f": [0, 1, 0, 8, 0],
+                  "att": [1, 1, 1, 1, 1], "log": [1, 1, 1, 0, 1],
+                  "cls": ["glue", "judgment", "unknown", "repair-only", "unknown"],
+                  "tokens": [{"in": 100, "out": 10, "cache_read": 0, "cache_write": 0},
+                             {"in": 200, "out": 20, "cache_read": 0, "cache_write": 0},
+                             {"in": 300, "out": 30, "cache_read": 0, "cache_write": 0},
+                             {"in": 400, "out": 40, "cache_read": 0, "cache_write": 0},
+                             {"in": 500, "out": 50, "cache_read": 0, "cache_write": 0}]},
         "repos": [
             {"name": "viejo", "first_commit": "2025-01-01",
              "days_by_month": {"2025-01": 1, "2026-05": 6},
@@ -323,6 +330,223 @@ process.stdout.write(JSON.stringify({
         # EXCL-004: nombre accesible en el gráfico (emitido por el JS)
         self.assertIn('aria-label="Duración de tarea P90 por mes', out["charts"])
         self.assertIn('role="img"', out["charts"])
+
+    @unittest.skipUnless(shutil.which("node"), "node no instalado")
+    def test_columnas_nuevas_por_modelo_en_el_js(self):
+        # coffe-o50/wdr/d7b: el JS real (node + DOM stub) pinta las columnas
+        # derivadas de la ventana embebida, con formato es-AR y n/a (—).
+        out = self._run_node("#all")
+        self.assertIn("Tokens P50", out["model"])
+        self.assertIn("Clase (glue/judg/rep)", out["model"])
+        self.assertIn("Att/log", out["model"])
+        self.assertIn("sin mezcla entre períodos", out["model"])
+        # m2: att_log 2,0 → 2 intentos / 1 petición lógica
+        self.assertIn("2,00", out["model"])
+        self.assertIn("33,3% glue", out["model"])
+
+
+class ByModelColumnsTest(unittest.TestCase):
+    """coffe-o50/wdr/d7b: columnas nuevas derivadas de los arrays paralelos
+    de la MISMA ventana (att/log: coffe-wdr; cls: coffe-d7b; tokens)."""
+
+    def setUp(self):
+        self.rows = va._by_model(metrics_fixture()["tasks"], [0, 1, 2, 3, 4],
+                                 ["m1", "m2"])
+
+    def test_tokens_p50_por_modelo(self):
+        rows = {r["model"]: r for r in self.rows}
+        # m1: tokens 110, 330, 550 → P50 330; m2: 220, 440 → P50 220
+        self.assertEqual(rows["m1"]["tokens_p50"], 330)
+        self.assertEqual(rows["m2"]["tokens_p50"], 220)
+
+    def test_class_shares_desde_cls(self):
+        rows = {r["model"]: r for r in self.rows}
+        self.assertEqual(rows["m1"]["cls_glue_pct"], 33.3)
+        self.assertEqual(rows["m1"]["cls_judgment_pct"], 0.0)
+        self.assertEqual(rows["m2"]["cls_judgment_pct"], 50.0)
+        self.assertEqual(rows["m2"]["cls_repair_pct"], 50.0)
+
+    def test_att_log_amplificacion_y_reintentos(self):
+        # coffe-wdr: la tarea que abre como reintento (f & 8) no es petición
+        # lógica nueva → m2: 2 intentos / 1 lógica = 2.0
+        rows = {r["model"]: r for r in self.rows}
+        self.assertEqual(rows["m1"]["att_log"], 1.0)
+        self.assertEqual(rows["m2"]["att_log"], 2.0)
+        self.assertEqual(rows["m2"]["retries_tasks"], 1)
+
+    def test_arrays_ausentes_son_na_no_cero(self):
+        tasks = {k: list(v) for k, v in metrics_fixture()["tasks"].items()
+                 if k in ("day", "s", "sp", "src", "model", "f")}
+        rows = va._by_model(tasks, [0], ["m1"])
+        self.assertIsNone(rows[0]["tokens_p50"])
+        self.assertIsNone(rows[0]["cls_glue_pct"])
+        # sin arrays att/log el fallback deriva de f (tarea no-reintento =
+        # 1 petición lógica): 1 intento / 1 lógica = 1.0, no un 0 falso
+        self.assertEqual(rows[0]["att_log"], 1.0)
+
+
+class OpsSectionsTest(unittest.TestCase):
+    """Secciones server-side de los slices + gate de promoción."""
+
+    def _mod(self, name):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            name, REPO / "scripts" / f"{name}.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_slices_registrados_en_ops_slices(self):
+        names = [n for n, _l in va.OPS_SLICES]
+        for expected in ("agent_metrics_ops_nightlane",
+                         "agent_metrics_ops_costbead",
+                         "agent_metrics_ops_offpeak",
+                         "agent_metrics_ops_costshape"):
+            self.assertIn(expected, names)
+
+    def test_nightlane_presente_y_ausente(self):
+        mod = self._mod("agent_metrics_ops_nightlane")
+        html = mod.render_section({"nightlane": {
+            "headroom_by_lane": {"pro": {"credits_nominal": 10,
+                                         "credits_effective": 8.0}},
+            "stall": {"events_night": 2, "stall_minutes_estimated": 12.0,
+                      "reason": None}}})
+        self.assertIn("coffe-pv1k", html)
+        self.assertIn("8.0 cr efectivos", html)
+        na = mod.render_section({})
+        self.assertIn("n/a", na)
+        self.assertIn("bloque ops.nightlane ausente", na)
+
+    def test_costbead_presente(self):
+        mod = self._mod("agent_metrics_ops_costbead")
+        block = {
+            "beads_accepted_total": 10, "dominant_method": "git",
+            "temporal_rows_excluded_pct": 2.5,
+            "coverage": [{"source": "task_beads", "coverage_pct": 100.0,
+                          "reason": None}],
+            "provenance": {"cost_per_bead": "derived"},
+            "months": [{"month": "2026-04", "beads_accepted": 2, "cost": 0.94,
+                        "cost_per_bead": 0.47, "dominant_method": "git",
+                        "lane_model": {"beads": 2, "lanes": {
+                            "codex": {"route": "verified", "models": {
+                                "gpt-x": {"beads": 2, "cost": 0.94,
+                                          "cost_per_bead": 0.47}}}}}}]}
+        html = mod.render_section({"cost_per_bead": block})
+        self.assertIn("Coste por bead aceptada", html)
+        self.assertIn("coffe-v7wn.5", html)
+        self.assertIn('data-provenance="derived"', html)
+        self.assertIn("codex", html)
+        self.assertIn("task_beads", html)
+
+    def test_costbead_ausente_y_campos_faltantes(self):
+        mod = self._mod("agent_metrics_ops_costbead")
+        na = mod.render_section({})
+        self.assertIn("n/a", na)
+        self.assertIn("coffe-v7wn.5", na)
+        html = mod.render_section({"cost_per_bead": {
+            "beads_accepted_total": None, "coverage": [], "months": [
+                {"month": "2026-04", "lane_model": {"beads": 0, "lanes": {}}}]}})
+        self.assertIn("n/a", html)
+        self.assertIn("sin lanes", html)
+
+    def test_offpeak_presente_ausente_y_capture_null(self):
+        mod = self._mod("agent_metrics_ops_offpeak")
+        block = {"by_provider": {
+            "deepseek": {"capture": 0.95, "interactions_offpeak": 95,
+                         "interactions_total": 100,
+                         "window": "off-peak", "reason": None},
+            "openai": {"capture": None, "interactions_offpeak": 0,
+                       "interactions_total": 10,
+                       "window": None, "reason": NO_WINDOW_TIME}},
+            "excluded": {"unknown": 5}, "excluded_reason": "unknown_provider"}
+        html = mod.render_section({"offpeak": block})
+        self.assertIn("coffe-9gw", html)
+        self.assertIn("95,0%", html)
+        self.assertIn(NO_WINDOW_TIME, html)
+        self.assertIn("unknown=5", html)
+        self.assertIn("n/a", mod.render_section({}))
+
+    def test_costshape_presente_y_ultimo_mes(self):
+        mod = self._mod("agent_metrics_ops_costshape")
+        block = {"output_share_by_model": {
+            "2026-04": {"a": {"share_out": 0.5, "est_share_cost_out": None,
+                              "est_reason": NO_PRICING_R, "pricing_family": "glm",
+                              "pricing_version": "glm-9"}},
+            "2026-05": {"a": {"share_out": 0.25, "est_share_cost_out": 0.4,
+                              "est_reason": None, "pricing_family": "glm",
+                              "pricing_version": "glm-9"},
+                        "b": {"share_out": None, "est_share_cost_out": None,
+                              "est_reason": NO_PRICING_R, "pricing_family": None,
+                              "pricing_version": None}}},
+            "tier_cliffs": {"available": True, "reason": None,
+                            "per_cliff": {"qwen": {"threshold_prompt_tokens": 32000,
+                                                   "multiplier": 2,
+                                                   "sessions_total": 6,
+                                                   "sessions_exposed": 0,
+                                                   "exposed_tokens_reported": 0}},
+                            "totals": {"sessions_total": 10, "sessions_exposed": 0,
+                                       "sessions_no_cliff": 10,
+                                       "sessions_no_model": 0}},
+            "coverage": [], "provenance": {"share_out": "reported",
+                                           "est_share_cost_out": "assumed"}}
+        html = mod.render_section({"costshape": block})
+        self.assertIn("coffe-2h7", html)
+        self.assertIn("mes 2026-05", html)
+        self.assertNotIn("mes 2026-04", html)
+        self.assertIn(NO_PRICING_R, html)
+        self.assertIn('data-provenance="assumed"', html)
+        self.assertIn("qwen", html)
+        self.assertIn("n/a", mod.render_section({}))
+
+    def test_gate_join_y_na_con_razon(self):
+        metrics = {
+            "models_acceptance": {"by_model": {
+                "m-chico": {"tasks_with_bead": 3, "beads": 4,
+                            "acceptance_rate": None, "rework_multiplier": 1.5,
+                            "reason": "sin_beads_aceptadas"},
+                "m-grande": {"tasks_with_bead": 50, "beads": 60,
+                             "acceptance_rate": 0.9, "rework_multiplier": 1.2,
+                             "reason": None}}},
+            "models_attention": {"daily_budget_minutes": 150,
+                                 "cohort": "pro",
+                                 "best_model_per_human_minute": {
+                                     "key": "m-grande",
+                                     "accepted_per_human_minute": 4.5},
+                                 "by_model": {
+                                     "m-grande": {
+                                         "interventions_per_100_accepted": 12.5,
+                                         "attention_minutes_per_day": 10.0,
+                                         "budget_status": "within",
+                                         "budget_ratio": 0.07,
+                                         "accepted_per_human_minute": None,
+                                         "accepted_reason": "sin_intervenciones"}}}}
+        html = va._ops_gate_section(metrics)
+        self.assertIn("Gate de promoción", html)
+        self.assertIn("coffe-x4k/coffe-93vb", html)
+        self.assertIn("150 min", html)
+        self.assertIn("m-grande", html)
+        # orden por tareas_with_bead desc: m-grande antes de m-chico
+        self.assertLess(html.index("m-grande"), html.index("m-chico"))
+        self.assertIn("sin_beads_aceptadas", html)
+        self.assertIn("sin_intervenciones", html)
+        self.assertIn("dentro (0,07×)", html)
+        # solo los bloques ausentes → n/a con razón
+        na = va._ops_gate_section({})
+        self.assertIn("n/a", na)
+        self.assertIn("Gate de promoción", na)
+
+    def test_import_guard_renders_na(self):
+        va.OPS_SLICES.append(("modulo_inexistente_xyz", "fantasma"))
+        try:
+            html = va._ops_sections({})
+            self.assertIn("modulo_inexistente_xyz no disponible", html)
+            self.assertIn("n/a", html)
+        finally:
+            va.OPS_SLICES.pop()
+
+
+NO_WINDOW_TIME = "no_discount_window_time_independent"
+NO_PRICING_R = "no_pricing_for_model_version"
 
 
 if __name__ == "__main__":
