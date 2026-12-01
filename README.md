@@ -152,12 +152,12 @@ El deploy es vía **GitHub Actions** (no hay branch `gh-pages`): `.github/workfl
 ## Estado de los datos
 
 <!-- CHECK-DOCS:BEGIN -->
-- Interacciones: 379,060
+- Interacciones: 379,647
 - Proyectos: 125
-- Costo efectivo: $2,487.07
-- Costo real: $1,528.75
+- Costo efectivo: $2,489.28
+- Costo real: $1,530.76
 - Cash real (ledger): $1,516.72
-- Sesiones: 4,393
+- Sesiones: 4,407
 - Periodo: 2025-12-23 → 2026-11-30
 <!-- CHECK-DOCS:END -->
 

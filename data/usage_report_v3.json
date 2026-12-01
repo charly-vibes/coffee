@@ -49839,22 +49839,22 @@
       "projects_active": 8
     },
     "2026-11-30 20:00": {
-      "interactions": 732,
-      "input_tokens": 2811170,
-      "output_tokens": 273185,
-      "cache_read_tokens": 80064332,
+      "interactions": 806,
+      "input_tokens": 3286507,
+      "output_tokens": 298893,
+      "cache_read_tokens": 87741260,
       "cache_write_tokens": 0,
-      "cost_effective": 2.96,
-      "cost_real": 2.75,
+      "cost_effective": 3.27,
+      "cost_real": 3.06,
       "tools": {
         "omp": {
-          "req": 632,
-          "in": 2703392,
-          "out": 243458,
-          "cache_read": 73957772,
+          "req": 706,
+          "in": 3178729,
+          "out": 269166,
+          "cache_read": 81634700,
           "cache_write": 0,
-          "cost_eff": 2.74591053,
-          "cost_real": 2.74591053
+          "cost_eff": 3.06037292,
+          "cost_real": 3.06037292
         },
         "pi": {
           "req": 100,
@@ -49867,7 +49867,7 @@
         }
       },
       "providers": {
-        "opencode-zen": 631,
+        "opencode-zen": 705,
         "z.ai": 100,
         "typesafe": 1
       },
@@ -49875,10 +49875,80 @@
         "glm-plan": 100
       },
       "models": {
-        "glm-5.3-flash": 731,
+        "glm-5.3-flash": 805,
         "jev-1.14.0": 1
       },
       "projects_active": 8
+    },
+    "2026-11-30 21:00": {
+      "interactions": 403,
+      "input_tokens": 2347384,
+      "output_tokens": 200746,
+      "cache_read_tokens": 37621256,
+      "cache_write_tokens": 0,
+      "cost_effective": 1.58,
+      "cost_real": 1.38,
+      "tools": {
+        "omp": {
+          "req": 358,
+          "in": 2293036,
+          "out": 163904,
+          "cache_read": 31842440,
+          "cache_write": 0,
+          "cost_eff": 1.38082408,
+          "cost_real": 1.38082408
+        },
+        "pi": {
+          "req": 45,
+          "in": 54348,
+          "out": 36842,
+          "cache_read": 5778816,
+          "cache_write": 0,
+          "cost_eff": 0.19993768,
+          "cost_real": 0.0
+        }
+      },
+      "providers": {
+        "opencode-zen": 352,
+        "z.ai": 45,
+        "typesafe": 6
+      },
+      "plans": {
+        "glm-plan": 45
+      },
+      "models": {
+        "glm-5.3-flash": 397,
+        "jev-1.14.0": 6
+      },
+      "projects_active": 6
+    },
+    "2026-11-30 22:00": {
+      "interactions": 110,
+      "input_tokens": 155645,
+      "output_tokens": 35253,
+      "cache_read_tokens": 9156608,
+      "cache_write_tokens": 0,
+      "cost_effective": 0.32,
+      "cost_real": 0.32,
+      "tools": {
+        "omp": {
+          "req": 110,
+          "in": 155645,
+          "out": 35253,
+          "cache_read": 9156608,
+          "cache_write": 0,
+          "cost_eff": 0.31567149,
+          "cost_real": 0.31567149
+        }
+      },
+      "providers": {
+        "opencode-zen": 110
+      },
+      "plans": {},
+      "models": {
+        "glm-5.3-flash": 110
+      },
+      "projects_active": 1
     }
   },
   "daily": {
@@ -55217,31 +55287,31 @@
       }
     },
     "2026-11-30": {
-      "interactions": 6498,
-      "input_tokens": 18344397,
-      "output_tokens": 2783129,
-      "cache_read_tokens": 743736659,
+      "interactions": 7085,
+      "input_tokens": 21322763,
+      "output_tokens": 3044836,
+      "cache_read_tokens": 798191451,
       "cache_write_tokens": 0,
-      "cost_effective": 24.22,
-      "cost_real": 21.55,
+      "cost_effective": 26.44,
+      "cost_real": 23.56,
       "tools": {
-        "omp": 5015,
-        "pi": 1483
+        "omp": 5557,
+        "pi": 1528
       },
       "providers": {
-        "opencode-zen": 4939,
-        "z.ai": 789,
+        "opencode-zen": 5475,
+        "z.ai": 834,
         "minimax": 688,
-        "typesafe": 82
+        "typesafe": 88
       },
       "plans": {
-        "glm-plan": 789,
+        "glm-plan": 834,
         "minimax-token-plan": 688
       },
       "models": {
-        "glm-5.3-flash": 5728,
+        "glm-5.3-flash": 6309,
         "MiniMax-M3.1-Flash": 688,
-        "jev-1.14.0": 82
+        "jev-1.14.0": 88
       }
     }
   },
@@ -57381,13 +57451,13 @@
       }
     },
     "2026-11": {
-      "interactions": 127033,
-      "input_tokens": 274830177,
-      "output_tokens": 77068867,
-      "cache_read_tokens": 12566168378,
+      "interactions": 127620,
+      "input_tokens": 277808543,
+      "output_tokens": 77330574,
+      "cache_read_tokens": 12620623170,
       "cache_write_tokens": 247050,
-      "cost_effective": 313.39,
-      "cost_real": 310.72,
+      "cost_effective": 315.6,
+      "cost_real": 312.73,
       "tools": {
         "codex": {
           "interactions": 127,
@@ -57405,9 +57475,9 @@
           }
         },
         "omp": {
-          "interactions": 92683,
-          "cost_effective": 171.7347429,
-          "cost_real": 171.7347429,
+          "interactions": 93225,
+          "cost_effective": 173.74570086,
+          "cost_real": 173.74570086,
           "models": {
             "MiniMax-M3.1-Flash": {
               "interactions": 1266,
@@ -57446,8 +57516,8 @@
               "cost_effective": 0.0
             },
             "glm-5.3-flash": {
-              "interactions": 51549,
-              "cost_effective": 158.25574621
+              "interactions": 52085,
+              "cost_effective": 160.26660169
             },
             "google/gemini-2.0-flash-lite-001": {
               "interactions": 1,
@@ -57482,8 +57552,8 @@
               "cost_effective": 0.0
             },
             "jev-1.14.0": {
-              "interactions": 922,
-              "cost_effective": 0.09582888
+              "interactions": 928,
+              "cost_effective": 0.09593136
             },
             "meta/muse-spark-1.1": {
               "interactions": 8,
@@ -57512,8 +57582,8 @@
           }
         },
         "pi": {
-          "interactions": 34223,
-          "cost_effective": 134.5147842,
+          "interactions": 34268,
+          "cost_effective": 134.71472188,
           "cost_real": 131.84237341,
           "models": {
             "MiniMax-M2.7": {
@@ -57549,8 +57619,8 @@
               "cost_effective": 0.0
             },
             "glm-5.3-flash": {
-              "interactions": 3108,
-              "cost_effective": 8.70899898
+              "interactions": 3153,
+              "cost_effective": 8.90893666
             },
             "gpt-6-luna": {
               "interactions": 25,
@@ -57644,9 +57714,9 @@
           "cost_real": 7.83189994
         },
         "opencode-zen": {
-          "interactions": 26154,
-          "cost_effective": 74.69992002,
-          "cost_real": 74.69992002
+          "interactions": 26690,
+          "cost_effective": 76.7107755,
+          "cost_real": 76.7107755
         },
         "openrouter": {
           "interactions": 22522,
@@ -57659,13 +57729,13 @@
           "cost_real": 0.0
         },
         "typesafe": {
-          "interactions": 922,
-          "cost_effective": 0.09582888,
-          "cost_real": 0.09582888
+          "interactions": 928,
+          "cost_effective": 0.09593136,
+          "cost_real": 0.09593136
         },
         "z.ai": {
-          "interactions": 28553,
-          "cost_effective": 92.26482517,
+          "interactions": 28598,
+          "cost_effective": 92.46476285,
           "cost_real": 89.59241438
         }
       },
@@ -57676,8 +57746,8 @@
           "cost_real": 7.1440224
         },
         "glm-plan": {
-          "interactions": 28553,
-          "cost_effective": 92.26482517,
+          "interactions": 28598,
+          "cost_effective": 92.46476285,
           "cost_real": 89.59241438
         },
         "kimi-coding": {
@@ -57754,8 +57824,8 @@
           "cost_effective": 0.0
         },
         "glm-5.3-flash": {
-          "interactions": 54657,
-          "cost_effective": 166.96474519
+          "interactions": 55238,
+          "cost_effective": 169.17553835
         },
         "google/gemini-2.0-flash-lite-001": {
           "interactions": 1,
@@ -57798,8 +57868,8 @@
           "cost_effective": 5.553718
         },
         "jev-1.14.0": {
-          "interactions": 922,
-          "cost_effective": 0.09582888
+          "interactions": 928,
+          "cost_effective": 0.09593136
         },
         "kimi-for-coding": {
           "interactions": 1425,
@@ -57869,15 +57939,15 @@
       "subscription_fees": 0.0,
       "cost_provenance": {
         "assumed": 7.14,
-        "reported": 306.25
+        "reported": 308.46
       },
       "cost_effective_provenance": "assumed",
-      "cost_real_tracker": 310.72,
+      "cost_real_tracker": 312.73,
       "pay_per_token_provenance": "assumed",
       "routing_ledger": {
         "omp": {
-          "total": 92683,
-          "verified": 92683,
+          "total": 93225,
+          "verified": 93225,
           "inferred": 0,
           "pct_verified": 100.0
         }
@@ -57968,9 +58038,9 @@
           "cache_write": 0
         },
         "glm-5.3-flash": {
-          "in": 119875195,
-          "out": 28146473,
-          "cache_read": 4497007648,
+          "in": 122851121,
+          "out": 28407994,
+          "cache_read": 4551462440,
           "cache_write": 0
         },
         "google/gemini-2.0-flash-lite-001": {
@@ -58034,8 +58104,8 @@
           "cache_write": 0
         },
         "jev-1.14.0": {
-          "in": 2281640,
-          "out": 151554,
+          "in": 2284080,
+          "out": 151740,
           "cache_read": 0,
           "cache_write": 0
         },
@@ -58136,12 +58206,12 @@
           "cache_write": 0
         }
       },
-      "pay_per_token_charges": 310.72,
+      "pay_per_token_charges": 312.73,
       "interaction_kinds": {
         "assistant_turn": 2111,
         "tool_call": 32113,
-        "aux_model_call": 6869,
-        "user_prompt": 3570
+        "aux_model_call": 6882,
+        "user_prompt": 3573
       },
       "outcomes_by_project": {},
       "energy_kwh_by_model": {
@@ -58202,7 +58272,7 @@
           "tier": "mid"
         },
         "glm-5.3-flash": {
-          "kwh": 16.603,
+          "kwh": 16.845,
           "tier": "mid"
         },
         "google/gemini-2.0-flash-lite-001": {
@@ -58314,10 +58384,10 @@
           "reason": "sin telemetr\u00eda de tokens"
         }
       },
-      "energy_kwh": 39.344,
+      "energy_kwh": 39.586,
       "energy_kwh_band": {
-        "low": 8.741,
-        "high": 314.737
+        "low": 8.831,
+        "high": 316.339
       }
     }
   },
@@ -58366,20 +58436,20 @@
     "/permissions": 2
   },
   "sessions": {
-    "total_sessions": 4393,
+    "total_sessions": 4407,
     "length_distribution": {
-      "101-300": 1113,
-      "51-100": 974,
-      "1-10": 733,
-      "11-50": 1420,
+      "101-300": 1114,
+      "51-100": 972,
+      "1-10": 739,
+      "11-50": 1428,
       "500+": 31,
-      "301-500": 122
+      "301-500": 123
     },
-    "with_agent": 1453,
+    "with_agent": 1467,
     "total_api_errors": 252,
     "total_compactions": 397,
-    "avg_turns": 84.79899840655588,
-    "avg_tools": 3.1818802640564536,
+    "avg_turns": 84.65146358066713,
+    "avg_tools": 3.181075561606535,
     "avg_skills": 0.5274725274725275,
     "agent_semantics": "claude-cli: sesi\u00f3n con herramienta Agent (subagentes); amp: aut\u00f3nomo por definici\u00f3n (has_agent=True); pi: sin se\u00f1al de subagentes (has_agent=False); omp: 1 archivo JSONL = 1 sesi\u00f3n; los archivos de subagente anidados (<sess>/<Subagente>.jsonl) cuentan como sesiones has_agent=True y marcan a su padre",
     "by_tool": {
@@ -58416,11 +58486,11 @@
         }
       },
       "omp": {
-        "total": 1264,
-        "with_agent": 1188,
+        "total": 1278,
+        "with_agent": 1202,
         "resets": {
           "signal": "archivos de sesi\u00f3n omp (1 archivo = 1 sesi\u00f3n)",
-          "count": 1264
+          "count": 1278
         }
       }
     },
@@ -59735,25 +59805,25 @@
         "month": "2026-11",
         "model": "glm-5.3-flash",
         "sessions": 27,
-        "peak_p50": 75491.0,
+        "peak_p50": 76508.0,
         "peak_p90": 176075.00000000003,
-        "pct_big_session": 29.63,
+        "pct_big_session": 33.33,
         "tokens_per_turn_by_source": {
-          "asst_args": 146.64,
-          "asst_text": 52.68,
-          "asst_thinking": 311.03,
-          "tool:ah_check": 11.82,
+          "asst_args": 149.67,
+          "asst_text": 53.62,
+          "asst_thinking": 311.57,
+          "tool:ah_check": 11.64,
           "tool:ah_explain": 0.31,
-          "tool:bash": 275.87,
-          "tool:edit": 1.65,
-          "tool:read": 75.65,
-          "tool:write": 0.78,
+          "tool:bash": 273.61,
+          "tool:edit": 1.76,
+          "tool:read": 77.57,
+          "tool:write": 0.79,
           "user_text": 1.63
         },
         "partial": true,
         "spend_in": 0.59,
-        "spend_out": 0.75,
-        "spend_cr": 6.12,
+        "spend_out": 0.77,
+        "spend_cr": 6.29,
         "spend_cw": 0.0
       },
       {
@@ -85234,41 +85304,41 @@
         "project": "--var-home-sasha-para-areas-dev-gh-charly-bajan--"
       },
       {
-        "turns": 100,
+        "turns": 145,
         "turns_no_usage": 0,
         "chars_by_source": {
-          "user_text": 661,
-          "asst_thinking": 43691,
-          "asst_args": 59910,
-          "tool:bash": 184563,
-          "asst_text": 7794,
-          "tool:read": 1864,
-          "tool:edit": 819,
-          "tool:write": 835,
+          "user_text": 940,
+          "asst_thinking": 105827,
+          "asst_args": 120715,
+          "tool:bash": 208589,
+          "asst_text": 27989,
+          "tool:read": 37196,
+          "tool:edit": 2409,
+          "tool:write": 1112,
           "tool:ah_check": 324
         },
         "big_results": 0,
         "big_results_by_tool": {},
         "compactions": 0,
         "segment_count": 1,
-        "peak_ctx_chars": 300461,
-        "final_ctx_chars": 300461,
-        "peak_ctx_est": 75115,
-        "final_ctx_est": 75115,
-        "max_assistant_block_chars": 10918,
+        "peak_ctx_chars": 505101,
+        "final_ctx_chars": 505101,
+        "peak_ctx_est": 126275,
+        "final_ctx_est": 126275,
+        "max_assistant_block_chars": 26643,
         "chars_per_token": 4,
         "model": "glm-5.3-flash",
         "models_turns": {
-          "glm-5.3-flash": 100
+          "glm-5.3-flash": 145
         },
         "provider": "zai",
-        "tokens_reported": 6244065,
-        "final_turn_tokens": 95776,
+        "tokens_reported": 12114071,
+        "final_turn_tokens": 148418,
         "pathological": false,
         "month": "2026-11",
-        "cost_in": 0.016167,
-        "cost_out": 0.014863,
-        "cost_cr": 0.183197,
+        "cost_in": 0.024319,
+        "cost_out": 0.033284,
+        "cost_cr": 0.356561,
         "cost_cw": 0.0,
         "context_source": "pi",
         "project": "--var-home-sasha-para-areas-dev-gh-charly-campanas--"
@@ -162246,13 +162316,13 @@
   "multitasking": {
     "description": "Proyectos distintos con actividad en la misma ventana. 'context_switches' cuenta cambios de proyecto entre requests consecutivos (puede inflarse por agentes paralelos en el mismo minuto).",
     "hourly": {
-      "total_active_hours": 1631,
-      "hours_with_multiple_projects": 1021,
+      "total_active_hours": 1633,
+      "hours_with_multiple_projects": 1022,
       "pct_hours_multitasking": 62.6,
       "avg_projects_per_active_hour": 2.88,
       "distribution": {
-        "1": 610,
-        "4+": 494,
+        "1": 611,
+        "4+": 495,
         "2": 294,
         "3": 233
       },
@@ -162717,8 +162787,8 @@
       ]
     },
     "context_switches": {
-      "total": 196443,
-      "avg_per_active_day": 805.1,
+      "total": 196621,
+      "avg_per_active_day": 805.8,
       "max_in_one_day": 12123,
       "top_10_days": {
         "2026-11-27": 12123,
@@ -163424,7 +163494,7 @@
         817,
         0,
         0,
-        1421
+        1437
       ],
       "ak-catitas": [
         0,
@@ -163769,7 +163839,7 @@
         3244,
         0,
         1,
-        1461
+        1495
       ],
       "charly-tambor": [
         0,
@@ -166184,7 +166254,7 @@
         0,
         0,
         0,
-        515
+        603
       ],
       "charly-coffee": [
         0,
@@ -166529,7 +166599,7 @@
         3352,
         0,
         0,
-        840
+        1142
       ],
       "charly-wai": [
         0,
@@ -181711,6 +181781,351 @@
         0,
         0
       ],
+      "ak-alfa": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        485
+      ],
       "sk-smithy": [
         0,
         0,
@@ -183435,351 +183850,6 @@
         0,
         0,
         0
-      ],
-      "ak-alfa": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        383
       ],
       "charly-fck": [
         0,
@@ -188266,6 +188336,351 @@
         0,
         0
       ],
+      "charly-campanas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        145
+      ],
       "charly-tambor-.worktrees-epi": [
         0,
         0,
@@ -192405,351 +192820,6 @@
         0,
         0,
         0
-      ],
-      "charly-campanas": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        100
       ],
       "charly-tambor-.worktrees-k3": [
         0,
@@ -386652,24 +386722,24 @@
       "project": "ak-alfa",
       "day": "2026-11-30",
       "start": "2026-11-30T22:49:18.736000+00:00",
-      "end": "2026-11-30T23:38:45.014000+00:00",
+      "end": "2026-11-30T23:55:07.745000+00:00",
       "crosses_midnight": false,
       "source": "omp",
       "providers": {
-        "opencode-zen": 87
+        "opencode-zen": 93
       },
       "plan": null,
       "model": "glm-5.3-flash",
-      "n_interactions": 87,
+      "n_interactions": 93,
       "tokens": {
-        "in": 295818,
-        "out": 35288,
-        "cache_read": 4096320,
+        "in": 397128,
+        "out": 37390,
+        "cache_read": 4583744,
         "cache_write": 0
       },
-      "cache_share": 0.9252,
-      "cost_effective": 0.1849063,
-      "cost_real": 0.1849063,
+      "cache_share": 0.9134,
+      "cost_effective": 0.21577652,
+      "cost_real": 0.21577652,
       "cost_reason": null,
       "cost_provenance": "estimated",
       "duration_ms": null,
@@ -386681,6 +386751,285 @@
         "p50_ms": null
       },
       "model_chain": [
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
+      "session_id": "2026-11-30T23-55-55-780Z_01a22ee2-f604-7223-9aa7-c6c5a4dfe96d",
+      "session_id_fallback": false,
+      "project": "ak-alfa",
+      "day": "2026-11-30",
+      "start": "2026-12-01T00:17:19.509000+00:00",
+      "end": "2026-12-01T00:38:13.444000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 42
+      },
+      "plan": null,
+      "model": "glm-5.3-flash",
+      "n_interactions": 42,
+      "tokens": {
+        "in": 187616,
+        "out": 25731,
+        "cache_read": 1680960,
+        "cache_write": 0
+      },
+      "cache_share": 0.8874,
+      "cost_effective": 0.0914367,
+      "cost_real": 0.0914367,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
+      "session_id": "BrokenDog",
+      "session_id_fallback": false,
+      "project": "ak-alfa",
+      "day": "2026-11-30",
+      "start": "2026-12-01T00:18:38.023000+00:00",
+      "end": "2026-12-01T00:19:00.419000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 3,
+        "typesafe": 1
+      },
+      "plan": null,
+      "model": "mixed",
+      "n_interactions": 4,
+      "tokens": {
+        "in": 23014,
+        "out": 2928,
+        "cache_read": 21056,
+        "cache_write": 0
+      },
+      "cache_share": 0.448,
+      "cost_effective": 0.00548908,
+      "cost_real": 0.00548908,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "jev-1.14.0",
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
+      "session_id": "ComparativePanda",
+      "session_id_fallback": false,
+      "project": "ak-alfa",
+      "day": "2026-11-30",
+      "start": "2026-12-01T00:19:10.163000+00:00",
+      "end": "2026-12-01T00:19:29.269000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 4
+      },
+      "plan": null,
+      "model": "glm-5.3-flash",
+      "n_interactions": 4,
+      "tokens": {
+        "in": 14220,
+        "out": 2325,
+        "cache_read": 51456,
+        "cache_write": 0
+      },
+      "cache_share": 0.7567,
+      "cost_effective": 0.00483918,
+      "cost_real": 0.00483918,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
+      "session_id": "DeafAlligator",
+      "session_id_fallback": false,
+      "project": "ak-alfa",
+      "day": "2026-11-30",
+      "start": "2026-12-01T00:19:11.144000+00:00",
+      "end": "2026-12-01T00:19:57.942000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 11
+      },
+      "plan": null,
+      "model": "glm-5.3-flash",
+      "n_interactions": 11,
+      "tokens": {
+        "in": 19156,
+        "out": 3894,
+        "cache_read": 145784,
+        "cache_write": 0
+      },
+      "cache_share": 0.8635,
+      "cost_effective": 0.00919392,
+      "cost_real": 0.00919392,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
+      "session_id": "EerieHedgehog",
+      "session_id_fallback": false,
+      "project": "ak-alfa",
+      "day": "2026-11-30",
+      "start": "2026-12-01T00:28:36.278000+00:00",
+      "end": "2026-12-01T00:29:28.262000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 10,
+        "typesafe": 1
+      },
+      "plan": null,
+      "model": "mixed",
+      "n_interactions": 11,
+      "tokens": {
+        "in": 14698,
+        "out": 4089,
+        "cache_read": 160668,
+        "cache_write": 0
+      },
+      "cache_share": 0.8953,
+      "cost_effective": 0.00900957,
+      "cost_real": 0.00900957,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "jev-1.14.0",
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
+      "session_id": "ExtensiveHyena",
+      "session_id_fallback": false,
+      "project": "ak-alfa",
+      "day": "2026-11-30",
+      "start": "2026-12-01T00:19:11.629000+00:00",
+      "end": "2026-12-01T00:19:33.691000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 4
+      },
+      "plan": null,
+      "model": "glm-5.3-flash",
+      "n_interactions": 4,
+      "tokens": {
+        "in": 16319,
+        "out": 1976,
+        "cache_read": 40692,
+        "cache_write": 0
+      },
+      "cache_share": 0.6898,
+      "cost_effective": 0.00465661,
+      "cost_real": 0.00465661,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
+      "session_id": "InstantMonkey",
+      "session_id_fallback": false,
+      "project": "ak-alfa",
+      "day": "2026-11-30",
+      "start": "2026-12-01T00:28:36.301000+00:00",
+      "end": "2026-12-01T00:29:03.721000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 8,
+        "typesafe": 1
+      },
+      "plan": null,
+      "model": "mixed",
+      "n_interactions": 9,
+      "tokens": {
+        "in": 7401,
+        "out": 2291,
+        "cache_read": 99008,
+        "cache_write": 0
+      },
+      "cache_share": 0.9108,
+      "cost_effective": 0.00516676,
+      "cost_real": 0.00516676,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "jev-1.14.0",
         "glm-5.3-flash"
       ],
       "model_switches": 0
@@ -386764,6 +387113,47 @@
       "model_switches": 0
     },
     {
+      "session_id": "ThoroughHare",
+      "session_id_fallback": false,
+      "project": "ak-alfa",
+      "day": "2026-11-30",
+      "start": "2026-12-01T00:28:36.284000+00:00",
+      "end": "2026-12-01T00:28:57.449000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 10,
+        "typesafe": 1
+      },
+      "plan": null,
+      "model": "mixed",
+      "n_interactions": 11,
+      "tokens": {
+        "in": 7926,
+        "out": 1232,
+        "cache_read": 131148,
+        "cache_write": 0
+      },
+      "cache_share": 0.9347,
+      "cost_effective": 0.00568075,
+      "cost_real": 0.00568075,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "jev-1.14.0",
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
       "session_id": "2026-11-30T19-46-22-545Z_01a22dfe-7cd1-7609-b9bf-82e96bc3b821",
       "session_id_fallback": false,
       "project": "ak-catitas",
@@ -386808,24 +387198,24 @@
       "project": "ak-catitas",
       "day": "2026-11-30",
       "start": "2026-11-30T21:47:22.856000+00:00",
-      "end": "2026-11-30T23:40:23.119000+00:00",
+      "end": "2026-12-01T00:18:34.558000+00:00",
       "crosses_midnight": false,
       "source": "omp",
       "providers": {
-        "opencode-zen": 522
+        "opencode-zen": 556
       },
       "plan": null,
       "model": "glm-5.3-flash",
-      "n_interactions": 522,
+      "n_interactions": 556,
       "tokens": {
-        "in": 768364,
-        "out": 184725,
-        "cache_read": 76770368,
+        "in": 1095919,
+        "out": 197141,
+        "cache_read": 79324992,
         "cache_write": 0
       },
-      "cache_share": 0.9877,
-      "cost_effective": 2.51072814,
-      "cost_real": 2.51072814,
+      "cache_share": 0.984,
+      "cost_effective": 2.64270811,
+      "cost_real": 2.64270811,
       "cost_reason": null,
       "cost_provenance": "estimated",
       "duration_ms": null,
@@ -387283,40 +387673,40 @@
       "project": "charly-campanas",
       "day": "2026-11-30",
       "start": "2026-11-30T23:18:06.327000+00:00",
-      "end": "2026-11-30T23:37:10.895000+00:00",
+      "end": "2026-12-01T00:36:23.428000+00:00",
       "crosses_midnight": false,
       "source": "pi",
       "providers": {
-        "z.ai": 100
+        "z.ai": 145
       },
       "plan": "glm-plan",
       "model": "glm-5.3-flash",
-      "n_interactions": 100,
+      "n_interactions": 145,
       "tokens": {
-        "in": 107778,
-        "out": 29727,
-        "cache_read": 6106560,
+        "in": 162126,
+        "out": 66569,
+        "cache_read": 11885376,
         "cache_write": 0
       },
-      "cache_share": 0.978,
-      "cost_effective": 0.214227,
+      "cache_share": 0.9811,
+      "cost_effective": 0.41416468,
       "cost_real": 0.0,
       "cost_reason": null,
       "cost_provenance": "estimated",
       "duration_ms": {
-        "n": 100,
-        "p50": 4678.5,
-        "p90": 8370.500000000007
+        "n": 145,
+        "p50": 4982.0,
+        "p90": 11069.599999999999
       },
       "duration_reason": null,
       "stop_reasons": {
-        "toolUse": 99,
-        "stop": 1
+        "toolUse": 142,
+        "stop": 3
       },
       "tool_errors": {
-        "calls": 117,
-        "errors": 8,
-        "p50_ms": 67.0
+        "calls": 164,
+        "errors": 11,
+        "p50_ms": 27.5
       },
       "model_chain": [
         "glm-5.3-flash"
@@ -387407,24 +387797,24 @@
       "project": "charly-coffee",
       "day": "2026-11-30",
       "start": "2026-11-30T23:21:43.538000+00:00",
-      "end": "2026-11-30T23:46:29.544000+00:00",
+      "end": "2026-12-01T01:20:39.435000+00:00",
       "crosses_midnight": false,
       "source": "omp",
       "providers": {
-        "opencode-zen": 104
+        "opencode-zen": 231
       },
       "plan": null,
       "model": "glm-5.3-flash",
-      "n_interactions": 104,
+      "n_interactions": 231,
       "tokens": {
-        "in": 161526,
-        "out": 34829,
-        "cache_read": 5352960,
+        "in": 413343,
+        "out": 70846,
+        "cache_read": 18252288,
         "cache_write": 0
       },
-      "cache_share": 0.9646,
-      "cost_effective": 0.2022322,
-      "cost_real": 0.2022322,
+      "cache_share": 0.9742,
+      "cost_effective": 0.64499309,
+      "cost_real": 0.64499309,
       "cost_reason": null,
       "cost_provenance": "estimated",
       "duration_ms": null,
@@ -387436,6 +387826,47 @@
         "p50_ms": null
       },
       "model_chain": [
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
+      "session_id": "BeadCost",
+      "session_id_fallback": false,
+      "project": "charly-coffee",
+      "day": "2026-11-30",
+      "start": "2026-12-01T00:31:19.749000+00:00",
+      "end": "2026-12-01T00:51:02.175000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 50,
+        "typesafe": 1
+      },
+      "plan": null,
+      "model": "mixed",
+      "n_interactions": 51,
+      "tokens": {
+        "in": 172818,
+        "out": 46646,
+        "cache_read": 3320576,
+        "cache_write": 0
+      },
+      "cache_share": 0.938,
+      "cost_effective": 0.14880288,
+      "cost_real": 0.14880288,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "jev-1.14.0",
         "glm-5.3-flash"
       ],
       "model_switches": 0
@@ -387482,6 +387913,125 @@
       "model_switches": 0
     },
     {
+      "session_id": "QuotaFix",
+      "session_id_fallback": false,
+      "project": "charly-coffee",
+      "day": "2026-11-30",
+      "start": "2026-12-01T01:06:51.067000+00:00",
+      "end": "2026-12-01T01:08:38.095000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 16
+      },
+      "plan": null,
+      "model": "glm-5.3-flash",
+      "n_interactions": 16,
+      "tokens": {
+        "in": 32657,
+        "out": 7881,
+        "cache_read": 274176,
+        "cache_write": 0
+      },
+      "cache_share": 0.8712,
+      "cost_effective": 0.01706433,
+      "cost_real": 0.01706433,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
+      "session_id": "QuotaSig",
+      "session_id_fallback": false,
+      "project": "charly-coffee",
+      "day": "2026-11-30",
+      "start": "2026-12-01T00:31:20.041000+00:00",
+      "end": "2026-12-01T00:36:23.893000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 24,
+        "typesafe": 1
+      },
+      "plan": null,
+      "model": "mixed",
+      "n_interactions": 25,
+      "tokens": {
+        "in": 65822,
+        "out": 10708,
+        "cache_read": 889984,
+        "cache_write": 0
+      },
+      "cache_share": 0.9208,
+      "cost_effective": 0.0418665,
+      "cost_real": 0.0418665,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "jev-1.14.0",
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
+      "session_id": "Ro5Dual",
+      "session_id_fallback": false,
+      "project": "charly-coffee",
+      "day": "2026-11-30",
+      "start": "2026-12-01T00:52:11.695000+00:00",
+      "end": "2026-12-01T00:55:14.891000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 35
+      },
+      "plan": null,
+      "model": "glm-5.3-flash",
+      "n_interactions": 35,
+      "tokens": {
+        "in": 65825,
+        "out": 20776,
+        "cache_read": 1307704,
+        "cache_write": 0
+      },
+      "cache_share": 0.9379,
+      "cost_effective": 0.05949287,
+      "cost_real": 0.05949287,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
       "session_id": "Ro5Fix",
       "session_id_fallback": false,
       "project": "charly-coffee",
@@ -387521,6 +388071,45 @@
       "model_switches": 0
     },
     {
+      "session_id": "Ro5Fix2",
+      "session_id_fallback": false,
+      "project": "charly-coffee",
+      "day": "2026-11-30",
+      "start": "2026-12-01T00:55:29.889000+00:00",
+      "end": "2026-12-01T01:00:32.941000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 33
+      },
+      "plan": null,
+      "model": "glm-5.3-flash",
+      "n_interactions": 33,
+      "tokens": {
+        "in": 54631,
+        "out": 10322,
+        "cache_read": 881280,
+        "cache_write": 0
+      },
+      "cache_share": 0.9314,
+      "cost_effective": 0.03979405,
+      "cost_real": 0.03979405,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
       "session_id": "Ro5Ledger",
       "session_id_fallback": false,
       "project": "charly-coffee",
@@ -387544,6 +388133,45 @@
       "cache_share": 0.8995,
       "cost_effective": 0.03619722,
       "cost_real": 0.03619722,
+      "cost_reason": null,
+      "cost_provenance": "estimated",
+      "duration_ms": null,
+      "duration_reason": "fuente sin telemetr\u00eda de latencia (durationMs solo existe en logs de Pi)",
+      "stop_reasons": {},
+      "tool_errors": {
+        "calls": 0,
+        "errors": 0,
+        "p50_ms": null
+      },
+      "model_chain": [
+        "glm-5.3-flash"
+      ],
+      "model_switches": 0
+    },
+    {
+      "session_id": "TsFix",
+      "session_id_fallback": false,
+      "project": "charly-coffee",
+      "day": "2026-11-30",
+      "start": "2026-12-01T01:09:49.877000+00:00",
+      "end": "2026-12-01T01:11:40.192000+00:00",
+      "crosses_midnight": false,
+      "source": "omp",
+      "providers": {
+        "opencode-zen": 15
+      },
+      "plan": null,
+      "model": "glm-5.3-flash",
+      "n_interactions": 15,
+      "tokens": {
+        "in": 29515,
+        "out": 3174,
+        "cache_read": 241536,
+        "cache_write": 0
+      },
+      "cache_share": 0.8808,
+      "cost_effective": 0.01326033,
+      "cost_real": 0.01326033,
       "cost_reason": null,
       "cost_provenance": "estimated",
       "duration_ms": null,
@@ -387691,24 +388319,24 @@
       "project": "charly-espectacular",
       "day": "2026-11-30",
       "start": "2026-11-30T22:06:56.106000+00:00",
-      "end": "2026-11-30T23:38:57.272000+00:00",
+      "end": "2026-12-01T00:27:39.449000+00:00",
       "crosses_midnight": false,
       "source": "omp",
       "providers": {
-        "opencode-zen": 286
+        "opencode-zen": 374
       },
       "plan": null,
       "model": "glm-5.3-flash",
-      "n_interactions": 286,
+      "n_interactions": 374,
       "tokens": {
-        "in": 842455,
-        "out": 115308,
-        "cache_read": 35615680,
+        "in": 1980388,
+        "out": 139911,
+        "cache_read": 56394304,
         "cache_write": 0
       },
-      "cache_share": 0.9738,
-      "cost_effective": 1.25249265,
-      "cost_real": 1.25249265,
+      "cache_share": 0.9638,
+      "cost_effective": 2.05884282,
+      "cost_real": 2.05884282,
       "cost_reason": null,
       "cost_provenance": "estimated",
       "duration_ms": null,
@@ -388335,24 +388963,24 @@
       "project": "charly-specodelic",
       "day": "2026-11-30",
       "start": "2026-11-30T22:07:14.417000+00:00",
-      "end": "2026-11-30T23:16:08.911000+00:00",
+      "end": "2026-12-01T00:37:25.685000+00:00",
       "crosses_midnight": false,
       "source": "omp",
       "providers": {
-        "opencode-zen": 276
+        "opencode-zen": 292
       },
       "plan": null,
       "model": "glm-5.3-flash",
-      "n_interactions": 276,
+      "n_interactions": 292,
       "tokens": {
-        "in": 382758,
-        "out": 88168,
-        "cache_read": 27207616,
+        "in": 776543,
+        "out": 93922,
+        "cache_read": 29917564,
         "cache_write": 0
       },
-      "cache_share": 0.983,
-      "cost_effective": 0.91772618,
-      "cost_real": 0.91772618,
+      "cache_share": 0.9717,
+      "cost_effective": 1.06096937,
+      "cost_real": 1.06096937,
       "cost_reason": null,
       "cost_provenance": "estimated",
       "duration_ms": null,
@@ -388502,32 +389130,32 @@
       "version": "glm-5.3-flash",
       "window": "todo",
       "data": {
-        "interactions": 229912,
-        "cost_effective": 702.64402421,
-        "cost_weighted_per_1m": 0.2378,
+        "interactions": 230493,
+        "cost_effective": 704.85481737,
+        "cost_weighted_per_1m": 0.2379,
         "cost_per_1m_total_tokens": 0.0349,
         "cache_factor": 0.1,
         "cache_share": 0.9479,
         "tokens": {
-          "in": 946204138,
-          "out": 101495540,
-          "cache_read": 19068157789,
+          "in": 949180064,
+          "out": 101757061,
+          "cache_read": 19122612581,
           "cache_write": 0
         },
         "latency": {
-          "p50_ms": 7271.5,
-          "p90_ms": 25766.6,
-          "coverage_pct": 10.26
+          "p50_ms": 7268.0,
+          "p90_ms": 25767.6,
+          "coverage_pct": 10.25
         },
         "stop_reasons": {
-          "toolUse": 168975,
-          "stop": 6767,
+          "toolUse": 169018,
+          "stop": 6769,
           "error": 856,
           "aborted": 204,
           "length": 1
         },
-        "aborts_per_100_turns": 0.0887,
-        "tool_errors_per_100_turns": 3.3139,
+        "aborts_per_100_turns": 0.0885,
+        "tool_errors_per_100_turns": 3.3068,
         "provenance": {
           "interactions": "reported",
           "cost_effective": "estimated",
@@ -388546,12 +389174,12 @@
           "subscription_vs_api": "estimated"
         },
         "nulls": [],
-        "cost_per_task": 0.01324406,
-        "cost_per_accepted_task": 0.01273,
+        "cost_per_task": 0.01347407,
+        "cost_per_accepted_task": 0.01297263,
         "model_switches": 120,
         "subscription_vs_api": {
           "subscription": 0.0,
-          "api": 725.64486231,
+          "api": 727.85575796,
           "provenance": "estimated"
         }
       },
@@ -388564,32 +389192,32 @@
       "version": "glm-5.3-flash",
       "window": "ytd",
       "data": {
-        "interactions": 229912,
-        "cost_effective": 702.64402421,
-        "cost_weighted_per_1m": 0.2378,
+        "interactions": 230493,
+        "cost_effective": 704.85481737,
+        "cost_weighted_per_1m": 0.2379,
         "cost_per_1m_total_tokens": 0.0349,
         "cache_factor": 0.1,
         "cache_share": 0.9479,
         "tokens": {
-          "in": 946204138,
-          "out": 101495540,
-          "cache_read": 19068157789,
+          "in": 949180064,
+          "out": 101757061,
+          "cache_read": 19122612581,
           "cache_write": 0
         },
         "latency": {
-          "p50_ms": 7271.5,
-          "p90_ms": 25766.6,
-          "coverage_pct": 10.26
+          "p50_ms": 7268.0,
+          "p90_ms": 25767.6,
+          "coverage_pct": 10.25
         },
         "stop_reasons": {
-          "toolUse": 168975,
-          "stop": 6767,
+          "toolUse": 169018,
+          "stop": 6769,
           "error": 856,
           "aborted": 204,
           "length": 1
         },
-        "aborts_per_100_turns": 0.0887,
-        "tool_errors_per_100_turns": 3.3139,
+        "aborts_per_100_turns": 0.0885,
+        "tool_errors_per_100_turns": 3.3068,
         "provenance": {
           "interactions": "reported",
           "cost_effective": "estimated",
@@ -388608,12 +389236,12 @@
           "subscription_vs_api": "estimated"
         },
         "nulls": [],
-        "cost_per_task": 0.01324406,
-        "cost_per_accepted_task": 0.01273,
+        "cost_per_task": 0.01347407,
+        "cost_per_accepted_task": 0.01297263,
         "model_switches": 120,
         "subscription_vs_api": {
           "subscription": 0.0,
-          "api": 725.64486231,
+          "api": 727.85575796,
           "provenance": "estimated"
         }
       },
@@ -388626,31 +389254,29 @@
       "version": "glm-5.3-flash",
       "window": "mes",
       "data": {
-        "interactions": 76687,
-        "cost_effective": 235.63329104,
-        "cost_weighted_per_1m": 0.27,
-        "cost_per_1m_total_tokens": 0.0341,
+        "interactions": 507,
+        "cost_effective": 1.89633077,
+        "cost_weighted_per_1m": 0.2558,
+        "cost_per_1m_total_tokens": 0.0383,
         "cache_factor": 0.1,
-        "cache_share": 0.9709,
+        "cache_share": 0.9447,
         "tokens": {
-          "in": 160768448,
-          "out": 40653944,
-          "cache_read": 6711911136,
+          "in": 2500589,
+          "out": 235813,
+          "cache_read": 46777864,
           "cache_write": 0
         },
         "latency": {
-          "p50_ms": 7271.5,
-          "p90_ms": 25766.6,
-          "coverage_pct": 30.75
+          "p50_ms": 6050.0,
+          "p90_ms": 22879.200000000015,
+          "coverage_pct": 8.88
         },
         "stop_reasons": {
-          "stop": 970,
-          "toolUse": 22130,
-          "error": 464,
-          "aborted": 14
+          "toolUse": 43,
+          "stop": 2
         },
-        "aborts_per_100_turns": 0.0183,
-        "tool_errors_per_100_turns": 1.3053,
+        "aborts_per_100_turns": 0.0,
+        "tool_errors_per_100_turns": 0.5917,
         "provenance": {
           "interactions": "reported",
           "cost_effective": "estimated",
@@ -388668,13 +389294,22 @@
           "model_switches": "estimated",
           "subscription_vs_api": "estimated"
         },
-        "nulls": [],
-        "cost_per_task": 0.01694741,
-        "cost_per_accepted_task": 0.01548338,
-        "model_switches": 76,
+        "nulls": [
+          {
+            "field": "cost_per_task",
+            "reason": "sin tareas de este modelo en agent_metrics.json para la ventana (cruce task\u00d7modelo vac\u00edo)"
+          },
+          {
+            "field": "cost_per_accepted_task",
+            "reason": "sin tareas de este modelo en la ventana"
+          }
+        ],
+        "cost_per_task": null,
+        "cost_per_accepted_task": null,
+        "model_switches": 0,
         "subscription_vs_api": {
-          "subscription": 0.0,
-          "api": 257.54562472,
+          "subscription": 0,
+          "api": 0,
           "provenance": "estimated"
         }
       },
@@ -388810,60 +389445,8 @@
       "family": "deepseek",
       "version": "v4-flash",
       "window": "mes",
-      "data": {
-        "interactions": 38182,
-        "cost_effective": 1.68443943,
-        "cost_weighted_per_1m": 0.003,
-        "cost_per_1m_total_tokens": 0.0004,
-        "cache_factor": 0.1,
-        "cache_share": 0.9766,
-        "tokens": {
-          "in": 79712162,
-          "out": 27992022,
-          "cache_read": 4485337216,
-          "cache_write": 0
-        },
-        "latency": {
-          "p50_ms": 4996.0,
-          "p90_ms": 15069.399999999998,
-          "coverage_pct": 2.56
-        },
-        "stop_reasons": {
-          "error": 1,
-          "toolUse": 926,
-          "stop": 48,
-          "aborted": 2
-        },
-        "aborts_per_100_turns": 0.0052,
-        "tool_errors_per_100_turns": 0.076,
-        "provenance": {
-          "interactions": "reported",
-          "cost_effective": "estimated",
-          "cost_weighted_per_1m": "estimated",
-          "cost_per_1m_total_tokens": "estimated",
-          "cache_factor": "reported",
-          "cache_share": "reported",
-          "tokens": "reported",
-          "latency": "reported",
-          "stop_reasons": "reported",
-          "aborts_per_100_turns": "reported",
-          "tool_errors_per_100_turns": "reported",
-          "cost_per_task": "estimated",
-          "cost_per_accepted_task": "estimated",
-          "model_switches": "estimated",
-          "subscription_vs_api": "estimated"
-        },
-        "nulls": [],
-        "cost_per_task": 0.01556031,
-        "cost_per_accepted_task": 0.01569817,
-        "model_switches": 7,
-        "subscription_vs_api": {
-          "subscription": 0.0,
-          "api": 12.0771362,
-          "provenance": "estimated"
-        }
-      },
-      "reason": null,
+      "data": null,
+      "reason": "sin interacciones de este modelo en la ventana (mapeo deepseek/v4-flash) \u2014 patr\u00f3n FPA-008: null con raz\u00f3n, nunca 0",
       "nulls": []
     },
     {
@@ -389001,64 +389584,8 @@
       "family": "qwen",
       "version": "qwen3.8-flash",
       "window": "mes",
-      "data": {
-        "interactions": 1391,
-        "cost_effective": 0,
-        "cost_weighted_per_1m": null,
-        "cost_per_1m_total_tokens": null,
-        "cache_factor": 0.1,
-        "cache_share": 0.9612,
-        "tokens": {
-          "in": 6090504,
-          "out": 821785,
-          "cache_read": 171394560,
-          "cache_write": 0
-        },
-        "latency": {
-          "p50_ms": 10263.0,
-          "p90_ms": 24699.0,
-          "coverage_pct": 100.0
-        },
-        "stop_reasons": {
-          "toolUse": 1076,
-          "stop": 311,
-          "aborted": 4
-        },
-        "aborts_per_100_turns": 0.2876,
-        "tool_errors_per_100_turns": 3.8102,
-        "provenance": {
-          "interactions": "reported",
-          "cost_effective": "estimated",
-          "cost_weighted_per_1m": "estimated",
-          "cost_per_1m_total_tokens": "estimated",
-          "cache_factor": "assumed",
-          "cache_share": "reported",
-          "tokens": "reported",
-          "latency": "reported",
-          "stop_reasons": "reported",
-          "aborts_per_100_turns": "reported",
-          "tool_errors_per_100_turns": "reported",
-          "cost_per_task": "estimated",
-          "cost_per_accepted_task": "estimated",
-          "model_switches": "estimated",
-          "subscription_vs_api": "estimated"
-        },
-        "nulls": [
-          {
-            "field": "cost_weighted_per_1m",
-            "reason": "sin coste en la ventana (turnos abortados o proveedor sin billing por token)"
-          }
-        ],
-        "cost_per_task": 0.0,
-        "cost_per_accepted_task": 0.0,
-        "model_switches": 15,
-        "subscription_vs_api": {
-          "subscription": 0.0,
-          "api": 9.02311073,
-          "provenance": "estimated"
-        }
-      },
-      "reason": null,
+      "data": null,
+      "reason": "sin interacciones de este modelo en la ventana (mapeo qwen/qwen3.8-flash) \u2014 patr\u00f3n FPA-008: null con raz\u00f3n, nunca 0",
       "nulls": []
     },
     {
@@ -389194,63 +389721,8 @@
       "family": "qwen",
       "version": "qwen3.8-max",
       "window": "mes",
-      "data": {
-        "interactions": 179,
-        "cost_effective": 0,
-        "cost_weighted_per_1m": null,
-        "cost_per_1m_total_tokens": null,
-        "cache_factor": 0.1,
-        "cache_share": 0.9518,
-        "tokens": {
-          "in": 564073,
-          "out": 122499,
-          "cache_read": 13548928,
-          "cache_write": 0
-        },
-        "latency": {
-          "p50_ms": 18360.0,
-          "p90_ms": 56085.000000000015,
-          "coverage_pct": 100.0
-        },
-        "stop_reasons": {
-          "toolUse": 169,
-          "stop": 10
-        },
-        "aborts_per_100_turns": 0.0,
-        "tool_errors_per_100_turns": 7.2626,
-        "provenance": {
-          "interactions": "reported",
-          "cost_effective": "estimated",
-          "cost_weighted_per_1m": "estimated",
-          "cost_per_1m_total_tokens": "estimated",
-          "cache_factor": "assumed",
-          "cache_share": "reported",
-          "tokens": "reported",
-          "latency": "reported",
-          "stop_reasons": "reported",
-          "aborts_per_100_turns": "reported",
-          "tool_errors_per_100_turns": "reported",
-          "cost_per_task": "estimated",
-          "cost_per_accepted_task": "estimated",
-          "model_switches": "estimated",
-          "subscription_vs_api": "estimated"
-        },
-        "nulls": [
-          {
-            "field": "cost_weighted_per_1m",
-            "reason": "sin coste en la ventana (turnos abortados o proveedor sin billing por token)"
-          }
-        ],
-        "cost_per_task": 0.0,
-        "cost_per_accepted_task": 0.0,
-        "model_switches": 2,
-        "subscription_vs_api": {
-          "subscription": 0.0,
-          "api": 0,
-          "provenance": "estimated"
-        }
-      },
-      "reason": null,
+      "data": null,
+      "reason": "sin interacciones de este modelo en la ventana (mapeo qwen/qwen3.8-max) \u2014 patr\u00f3n FPA-008: null con raz\u00f3n, nunca 0",
       "nulls": []
     },
     {
@@ -389294,11 +389766,11 @@
     },
     "project_switches_per_active_hour": {
       "measure": "human-context-switching",
-      "value": 120.44
+      "value": 120.4
     }
   },
   "filtered_out": {
-    "interactions": 88497,
+    "interactions": 88671,
     "cost_effective": 0.0,
     "by_tool": {
       "claude-cli": 16,
@@ -389353,8 +389825,12 @@
       "with_agent": 0
     },
     "2026-11": {
-      "total": 1601,
-      "with_agent": 1188
+      "total": 1602,
+      "with_agent": 1189
+    },
+    "2026-12": {
+      "total": 13,
+      "with_agent": 13
     }
   },
   "subscription_config": {
@@ -389425,6 +389901,10 @@
       "start": "2025-12-23",
       "end": "2026-11-30"
     },
+    "date_range_utc": {
+      "start": "2025-12-23",
+      "end": "2026-12-01"
+    },
     "filter": "in-scope",
     "pay_per_token_note": "pay_per_token_charges es *reported* cuando el ledger tiene cargas pay-per-token reales del mes (cr\u00e9ditos/reembolsos, FPA-013); *assumed* (estimado tokens \u00d7 pricing) si no",
     "outcomes": "unavailable: mapeo proyecto\u2192repo GitHub pendiente (ver README)",
@@ -389455,8 +389935,8 @@
           "rows": 1203
         },
         "glm": {
-          "tokens": 20115857467,
-          "rows": 229912
+          "tokens": 20173549706,
+          "rows": 230493
         },
         "kimi": {
           "tokens": 136485778,
@@ -389475,18 +389955,18 @@
           "rows": 1904
         },
         "other": {
-          "tokens": 444064160,
-          "rows": 6762
+          "tokens": 444066786,
+          "rows": 6768
         },
         "qwen": {
           "tokens": 192542349,
           "rows": 1570
         }
       },
-      "tokens_total": 38208059661,
-      "tokens_other": 444064160,
+      "tokens_total": 38265754526,
+      "tokens_other": 444066786,
       "tokens_other_pct": 1.16,
-      "default_rates_fallbacks": 250193,
+      "default_rates_fallbacks": 250774,
       "mapping_source": "config/fpa.json"
     },
     "latency_coverage": {
@@ -389561,22 +390041,22 @@
       },
       "task_costs_reason": null
     },
-    "total_interactions": 379060,
-    "total_input_tokens": 2442371374,
-    "total_output_tokens": 189505666,
-    "total_cache_read_tokens": 35502619653,
+    "total_interactions": 379647,
+    "total_input_tokens": 2445349740,
+    "total_output_tokens": 189767373,
+    "total_cache_read_tokens": 35557074445,
     "total_cache_write_tokens": 73562968,
-    "cost_total_effective": 2487.07,
+    "cost_total_effective": 2489.29,
     "cost_provenance": {
       "assumed": 573.56,
       "derived": 337.46,
-      "reported": 1576.06
+      "reported": 1578.27
     },
     "cost_effective_provenance": "assumed",
-    "cost_total_real": 1528.75,
-    "cost_real_total_tracker": 1488.75,
+    "cost_total_real": 1530.76,
+    "cost_real_total_tracker": 1490.76,
     "subscription_fees": 40.0,
-    "total_hours": 1631,
+    "total_hours": 1633,
     "total_days": 244,
     "total_months": 12,
     "total_projects": 125,
@@ -390366,7 +390846,7 @@
         "charges_real": 0.0,
         "charges_provenance": "reported",
         "subscription_fee_implicit": 0.0,
-        "cost_effective": 171.7347429,
+        "cost_effective": 173.74570086,
         "fee_month_total": 80.0
       },
       "openrouter": {
@@ -390380,7 +390860,7 @@
         "charges_real": 0.0,
         "charges_provenance": "reported",
         "subscription_fee_implicit": 0.0,
-        "cost_effective": 134.5147842,
+        "cost_effective": 134.71472188,
         "fee_month_total": 80.0
       }
     }
@@ -390528,23 +391008,23 @@
       }
     },
     "charly-specodelic": {
-      "interactions": 45511,
-      "input_tokens": 184569523,
-      "output_tokens": 21508674,
-      "cache_read_tokens": 4988354474,
+      "interactions": 45527,
+      "input_tokens": 184963308,
+      "output_tokens": 21514428,
+      "cache_read_tokens": 4991064422,
       "cache_write_tokens": 242548,
-      "cost_effective": 161.49,
-      "cost_real": 161.49,
+      "cost_effective": 161.63,
+      "cost_real": 161.63,
       "tools": {
         "pi": 33994,
-        "omp": 11411,
+        "omp": 11427,
         "codex": 106
       },
       "providers": {
         "openrouter": 29953,
         "alibaba-token-plan": 8710,
         "minimax": 3523,
-        "opencode-zen": 2185,
+        "opencode-zen": 2201,
         "z.ai": 544,
         "kimi": 386,
         "openai": 106,
@@ -390562,7 +391042,7 @@
         "z-ai/glm-5.3-flash": 29905,
         "deepseek-v4.1-flash-1017": 8710,
         "MiniMax-M2.7": 2826,
-        "glm-5.3-flash": 2729,
+        "glm-5.3-flash": 2745,
         "MiniMax-M3.1-Flash": 697,
         "kimi-for-coding": 386,
         "gpt-6-astra": 105,
@@ -390572,7 +391052,7 @@
         "gpt-6-luna": 1
       },
       "first_seen": "2026-09-28",
-      "last_seen": "2026-11-30",
+      "last_seen": "2026-12-01",
       "skills": {}
     },
     "charly-pretender": {
@@ -390642,17 +391122,17 @@
       }
     },
     "charly-espectacular": {
-      "interactions": 13139,
-      "input_tokens": 83775819,
-      "output_tokens": 6145864,
-      "cache_read_tokens": 1160095540,
+      "interactions": 13227,
+      "input_tokens": 84913752,
+      "output_tokens": 6170467,
+      "cache_read_tokens": 1180874164,
       "cache_write_tokens": 7469003,
-      "cost_effective": 140.24,
-      "cost_real": 41.16,
+      "cost_effective": 141.05,
+      "cost_real": 41.96,
       "tools": {
         "pi": 9513,
         "claude-cli": 2219,
-        "omp": 1407
+        "omp": 1495
       },
       "providers": {
         "openrouter": 8317,
@@ -390660,7 +391140,7 @@
         "alibaba-token-plan": 1074,
         "z.ai": 549,
         "openai": 518,
-        "opencode-zen": 330,
+        "opencode-zen": 418,
         "minimax": 74,
         "typesafe": 3
       },
@@ -390675,7 +391155,7 @@
         "claude-sonnet-4-6": 2240,
         "deepseek/deepseek-v4-flash": 2055,
         "deepseek-v4.1-flash-1017": 1074,
-        "glm-5.3-flash": 879,
+        "glm-5.3-flash": 967,
         "gpt-5.4": 366,
         "gpt-5.5": 152,
         "z-ai/glm-5.2": 139,
@@ -390685,7 +391165,7 @@
         "<synthetic>": 2
       },
       "first_seen": "2026-05-12",
-      "last_seen": "2026-11-30",
+      "last_seen": "2026-12-01",
       "skills": {
         "commit": 3,
         "tdd": 1,
@@ -390693,22 +391173,22 @@
       }
     },
     "ak-catitas": {
-      "interactions": 19765,
-      "input_tokens": 77074611,
-      "output_tokens": 9342014,
-      "cache_read_tokens": 1531624597,
+      "interactions": 19799,
+      "input_tokens": 77402166,
+      "output_tokens": 9354430,
+      "cache_read_tokens": 1534179221,
       "cache_write_tokens": 3372,
-      "cost_effective": 113.42,
-      "cost_real": 113.42,
+      "cost_effective": 113.55,
+      "cost_real": 113.55,
       "tools": {
         "pi": 13410,
-        "omp": 5482,
+        "omp": 5516,
         "codex": 872,
         "claude-cli": 1
       },
       "providers": {
         "openrouter": 13834,
-        "opencode-zen": 4582,
+        "opencode-zen": 4616,
         "openai": 872,
         "alibaba-token-plan": 292,
         "kimi": 136,
@@ -390724,7 +391204,7 @@
       },
       "models": {
         "z-ai/glm-5.3-flash": 12679,
-        "glm-5.3-flash": 4586,
+        "glm-5.3-flash": 4620,
         "poolside/laguna-s-2.1:free": 594,
         "gpt-6.1-sol": 475,
         "gpt-6-luna": 381,
@@ -390743,7 +391223,7 @@
         "qwen3.7-plus": 1
       },
       "first_seen": "2026-10-15",
-      "last_seen": "2026-11-30",
+      "last_seen": "2026-12-01",
       "skills": {}
     },
     "charly-incitaciones": {
@@ -391351,6 +391831,41 @@
         "close": 1
       }
     },
+    "charly-coffee": {
+      "interactions": 12970,
+      "input_tokens": 52569153,
+      "output_tokens": 6053492,
+      "cache_read_tokens": 971478195,
+      "cache_write_tokens": 0,
+      "cost_effective": 37.73,
+      "cost_real": 37.73,
+      "tools": {
+        "pi": 7627,
+        "omp": 5282,
+        "codex": 61
+      },
+      "providers": {
+        "openrouter": 7325,
+        "opencode-zen": 5140,
+        "deepseek": 379,
+        "typesafe": 65,
+        "openai": 61
+      },
+      "plans": {
+        "codex": 61
+      },
+      "models": {
+        "z-ai/glm-5.3-flash": 7298,
+        "glm-5.3-flash": 5140,
+        "deepseek-flash": 379,
+        "jev-1.14.0": 65,
+        "gpt-6.1-sol": 61,
+        "recursive/flint-v1.0:free": 27
+      },
+      "first_seen": "2026-09-19",
+      "last_seen": "2026-12-01",
+      "skills": {}
+    },
     "charly-nayra": {
       "interactions": 478,
       "input_tokens": 1046924,
@@ -391376,41 +391891,6 @@
       },
       "first_seen": "2026-01-19",
       "last_seen": "2026-04-11",
-      "skills": {}
-    },
-    "charly-coffee": {
-      "interactions": 12668,
-      "input_tokens": 51896068,
-      "output_tokens": 5917968,
-      "cache_read_tokens": 951663611,
-      "cache_write_tokens": 0,
-      "cost_effective": 36.97,
-      "cost_real": 36.97,
-      "tools": {
-        "pi": 7627,
-        "omp": 4980,
-        "codex": 61
-      },
-      "providers": {
-        "openrouter": 7325,
-        "opencode-zen": 4840,
-        "deepseek": 379,
-        "typesafe": 63,
-        "openai": 61
-      },
-      "plans": {
-        "codex": 61
-      },
-      "models": {
-        "z-ai/glm-5.3-flash": 7298,
-        "glm-5.3-flash": 4840,
-        "deepseek-flash": 379,
-        "jev-1.14.0": 63,
-        "gpt-6.1-sol": 61,
-        "recursive/flint-v1.0:free": 27
-      },
-      "first_seen": "2026-09-19",
-      "last_seen": "2026-11-30",
       "skills": {}
     },
     "charly-gently": {
@@ -392724,6 +393204,34 @@
       "last_seen": "2026-09-04",
       "skills": {}
     },
+    "ak-alfa": {
+      "interactions": 485,
+      "input_tokens": 1143914,
+      "output_tokens": 273516,
+      "cache_read_tokens": 28075156,
+      "cache_write_tokens": 0,
+      "cost_effective": 1.15,
+      "cost_real": 0.42,
+      "tools": {
+        "pi": 250,
+        "omp": 235
+      },
+      "providers": {
+        "z.ai": 250,
+        "opencode-zen": 231,
+        "typesafe": 4
+      },
+      "plans": {
+        "glm-plan": 250
+      },
+      "models": {
+        "glm-5.3-flash": 481,
+        "jev-1.14.0": 4
+      },
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-01",
+      "skills": {}
+    },
     "charly-tRAGar": {
       "interactions": 100,
       "input_tokens": 127258,
@@ -392748,32 +393256,6 @@
       },
       "first_seen": "2026-04-29",
       "last_seen": "2026-05-11",
-      "skills": {}
-    },
-    "ak-alfa": {
-      "interactions": 383,
-      "input_tokens": 752254,
-      "output_tokens": 226948,
-      "cache_read_tokens": 25256960,
-      "cache_write_tokens": 0,
-      "cost_effective": 0.98,
-      "cost_real": 0.25,
-      "tools": {
-        "pi": 250,
-        "omp": 133
-      },
-      "providers": {
-        "z.ai": 250,
-        "opencode-zen": 133
-      },
-      "plans": {
-        "glm-plan": 250
-      },
-      "models": {
-        "glm-5.3-flash": 383
-      },
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30",
       "skills": {}
     },
     "charly-tambor-.worktrees-x1": {
@@ -393106,6 +393588,30 @@
       "last_seen": "2026-10-08",
       "skills": {}
     },
+    "charly-campanas": {
+      "interactions": 145,
+      "input_tokens": 162126,
+      "output_tokens": 66569,
+      "cache_read_tokens": 11885376,
+      "cache_write_tokens": 0,
+      "cost_effective": 0.41,
+      "cost_real": 0.0,
+      "tools": {
+        "pi": 145
+      },
+      "providers": {
+        "z.ai": 145
+      },
+      "plans": {
+        "glm-plan": 145
+      },
+      "models": {
+        "glm-5.3-flash": 145
+      },
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-12-01",
+      "skills": {}
+    },
     "charly-tambor-.worktrees-k1": {
       "interactions": 106,
       "input_tokens": 617994,
@@ -393434,30 +393940,6 @@
       },
       "first_seen": "2026-10-16",
       "last_seen": "2026-10-16",
-      "skills": {}
-    },
-    "charly-campanas": {
-      "interactions": 100,
-      "input_tokens": 107778,
-      "output_tokens": 29727,
-      "cache_read_tokens": 6106560,
-      "cache_write_tokens": 0,
-      "cost_effective": 0.21,
-      "cost_real": 0.0,
-      "tools": {
-        "pi": 100
-      },
-      "providers": {
-        "z.ai": 100
-      },
-      "plans": {
-        "glm-plan": 100
-      },
-      "models": {
-        "glm-5.3-flash": 100
-      },
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-11-30",
       "skills": {}
     },
     "charly-wt-bz2": {
@@ -394231,13 +394713,13 @@
     },
     "ak-alfa": {
       "2026-11-30": {
-        "interactions": 383,
-        "cost_effective": 0.9840209,
-        "cost_real": 0.25086817,
+        "interactions": 485,
+        "cost_effective": 1.15036368,
+        "cost_real": 0.41721095,
         "tokens": {
-          "in": 752254,
-          "out": 226948,
-          "cache_read": 25256960,
+          "in": 1143914,
+          "out": 273516,
+          "cache_read": 28075156,
           "cache_write": 0
         }
       }
@@ -394615,13 +395097,13 @@
         }
       },
       "2026-11-30": {
-        "interactions": 1461,
-        "cost_effective": 5.26647482,
-        "cost_real": 5.26647482,
+        "interactions": 1495,
+        "cost_effective": 5.39845479,
+        "cost_real": 5.39845479,
         "tokens": {
-          "in": 3493977,
-          "out": 595456,
-          "cache_read": 148169440,
+          "in": 3821532,
+          "out": 607872,
+          "cache_read": 150724064,
           "cache_write": 0
         }
       }
@@ -397031,13 +397513,13 @@
     },
     "charly-campanas": {
       "2026-11-30": {
-        "interactions": 100,
-        "cost_effective": 0.214227,
+        "interactions": 145,
+        "cost_effective": 0.41416468,
         "cost_real": 0.0,
         "tokens": {
-          "in": 107778,
-          "out": 29727,
-          "cache_read": 6106560,
+          "in": 162126,
+          "out": 66569,
+          "cache_read": 11885376,
           "cache_write": 0
         }
       }
@@ -397420,13 +397902,13 @@
         }
       },
       "2026-11-30": {
-        "interactions": 840,
-        "cost_effective": 3.40412718,
-        "cost_real": 3.40412718,
+        "interactions": 1142,
+        "cost_effective": 4.16716903,
+        "cost_real": 4.16716903,
         "tokens": {
-          "in": 1861229,
-          "out": 270953,
-          "cache_read": 99650892,
+          "in": 2534314,
+          "out": 406477,
+          "cache_read": 119465476,
           "cache_write": 0
         }
       }
@@ -398642,13 +399124,13 @@
         }
       },
       "2026-11-30": {
-        "interactions": 515,
-        "cost_effective": 2.15210196,
-        "cost_real": 1.32286887,
+        "interactions": 603,
+        "cost_effective": 2.95845213,
+        "cost_real": 2.12921904,
         "tokens": {
-          "in": 1240873,
-          "out": 264367,
-          "cache_read": 61132160,
+          "in": 2378806,
+          "out": 288970,
+          "cache_read": 81910784,
           "cache_write": 0
         }
       }
@@ -402047,13 +402529,13 @@
         }
       },
       "2026-11-30": {
-        "interactions": 1421,
-        "cost_effective": 5.37862006,
-        "cost_real": 5.37862006,
+        "interactions": 1437,
+        "cost_effective": 5.52186325,
+        "cost_real": 5.52186325,
         "tokens": {
-          "in": 4890550,
-          "out": 450357,
-          "cache_read": 147663548,
+          "in": 5284335,
+          "out": 456111,
+          "cache_read": 150373496,
           "cache_write": 0
         }
       }
@@ -408042,13 +408524,13 @@
         }
       },
       "2026-11": {
-        "interactions": 2030,
-        "cost_effective": 3.4468102019999987,
-        "cost_real": 2.617577111999999,
+        "interactions": 2118,
+        "cost_effective": 4.253160371999996,
+        "cost_real": 3.423927281999997,
         "tokens": {
-          "in": 3941542,
-          "out": 1281547,
-          "cache_read": 210225280,
+          "in": 5079475,
+          "out": 1306150,
+          "cache_read": 231003904,
           "cache_write": 0
         }
       }
@@ -408843,13 +409325,13 @@
         }
       },
       "2026-11": {
-        "interactions": 5386,
-        "cost_effective": 14.616853016360004,
-        "cost_real": 14.616853016360004,
+        "interactions": 5688,
+        "cost_effective": 15.379894862360011,
+        "cost_real": 15.379894862360011,
         "tokens": {
-          "in": 12897582,
-          "out": 2970231,
-          "cache_read": 406679460,
+          "in": 13570667,
+          "out": 3105755,
+          "cache_read": 426494044,
           "cache_write": 0
         }
       }
@@ -408878,13 +409360,13 @@
         }
       },
       "2026-11": {
-        "interactions": 18058,
-        "cost_effective": 48.289174356299974,
-        "cost_real": 48.289174356299974,
+        "interactions": 18074,
+        "cost_effective": 48.43241754629997,
+        "cost_real": 48.43241754629997,
         "tokens": {
-          "in": 39269749,
-          "out": 11206985,
-          "cache_read": 2213759467,
+          "in": 39663534,
+          "out": 11212739,
+          "cache_read": 2216469415,
           "cache_write": 242548
         }
       }
@@ -409445,13 +409927,13 @@
         }
       },
       "2026-11": {
-        "interactions": 7956,
-        "cost_effective": 25.68069061559998,
-        "cost_real": 25.68069061559998,
+        "interactions": 7990,
+        "cost_effective": 25.812670585599975,
+        "cost_real": 25.812670585599975,
         "tokens": {
-          "in": 16665124,
-          "out": 4636904,
-          "cache_read": 682926748,
+          "in": 16992679,
+          "out": 4649320,
+          "cache_read": 685481372,
           "cache_write": 3372
         }
       }
@@ -409905,26 +410387,26 @@
     },
     "ak-alfa": {
       "2026-11": {
-        "interactions": 383,
-        "cost_effective": 0.9840209000000002,
-        "cost_real": 0.25086817,
+        "interactions": 485,
+        "cost_effective": 1.1503636839999998,
+        "cost_real": 0.4172109539999998,
         "tokens": {
-          "in": 752254,
-          "out": 226948,
-          "cache_read": 25256960,
+          "in": 1143914,
+          "out": 273516,
+          "cache_read": 28075156,
           "cache_write": 0
         }
       }
     },
     "charly-campanas": {
       "2026-11": {
-        "interactions": 100,
-        "cost_effective": 0.21422699999999995,
+        "interactions": 145,
+        "cost_effective": 0.41416467999999984,
         "cost_real": 0.0,
         "tokens": {
-          "in": 107778,
-          "out": 29727,
-          "cache_read": 6106560,
+          "in": 162126,
+          "out": 66569,
+          "cache_read": 11885376,
           "cache_write": 0
         }
       }
@@ -410807,8 +411289,8 @@
         "cost_effective": 9.83092066
       },
       "glm-5.3-flash": {
-        "interactions": 879,
-        "cost_effective": 3.17650989
+        "interactions": 967,
+        "cost_effective": 3.98286006
       },
       "gpt-5.4": {
         "interactions": 366,
@@ -411297,16 +411779,16 @@
         "cost_effective": 0.7716247
       },
       "glm-5.3-flash": {
-        "interactions": 4840,
-        "cost_effective": 13.5605005
+        "interactions": 5140,
+        "cost_effective": 14.32350757
       },
       "gpt-6.1-sol": {
         "interactions": 61,
         "cost_effective": 3.053298
       },
       "jev-1.14.0": {
-        "interactions": 63,
-        "cost_effective": 0.00580272
+        "interactions": 65,
+        "cost_effective": 0.0058375
       },
       "recursive/flint-v1.0:free": {
         "interactions": 27,
@@ -411339,8 +411821,8 @@
         "cost_effective": 0.0
       },
       "glm-5.3-flash": {
-        "interactions": 2729,
-        "cost_effective": 9.55882134
+        "interactions": 2745,
+        "cost_effective": 9.70206453
       },
       "gpt-6-astra": {
         "interactions": 105,
@@ -411879,8 +412361,8 @@
         "cost_effective": 0.0
       },
       "glm-5.3-flash": {
-        "interactions": 4586,
-        "cost_effective": 14.10935505
+        "interactions": 4620,
+        "cost_effective": 14.24133502
       },
       "google/gemini-2.5-flash": {
         "interactions": 28,
@@ -412307,14 +412789,18 @@
     },
     "ak-alfa": {
       "glm-5.3-flash": {
-        "interactions": 383,
-        "cost_effective": 0.9840209
+        "interactions": 481,
+        "cost_effective": 1.15029598
+      },
+      "jev-1.14.0": {
+        "interactions": 4,
+        "cost_effective": 6.77e-05
       }
     },
     "charly-campanas": {
       "glm-5.3-flash": {
-        "interactions": 100,
-        "cost_effective": 0.214227
+        "interactions": 145,
+        "cost_effective": 0.41416468
       }
     }
   }

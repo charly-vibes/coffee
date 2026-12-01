@@ -69,7 +69,7 @@
     "min_commit_days": 5,
     "min_returning_months": 2,
     "bulk_day_interactions": 5000,
-    "orphan_turns": 550063,
+    "orphan_turns": 550181,
     "preamble_prompts_skipped": 61
   },
   "days": [
@@ -2022,13 +2022,13 @@
       "retry": 1
     },
     "2026-11-30": {
-      "prompts": 90,
-      "tasks": 90,
-      "turns": 1061,
-      "agent_s": 9949.9,
+      "prompts": 95,
+      "tasks": 95,
+      "turns": 1135,
+      "agent_s": 11332.5,
       "aborted": 1,
       "errors": 2,
-      "tool_errors": 43,
+      "tool_errors": 48,
       "retry": 1
     },
     "2026-06-08": {
@@ -9153,6 +9153,11 @@
       175,
       175,
       175,
+      176,
+      176,
+      176,
+      176,
+      176,
       176,
       176,
       176,
@@ -16550,6 +16555,11 @@
       51,
       107,
       251,
+      122,
+      159,
+      447,
+      73,
+      583,
       160,
       79,
       3,
@@ -23857,6 +23867,11 @@
       51,
       107,
       251,
+      122,
+      159,
+      447,
+      73,
+      583,
       160,
       79,
       3,
@@ -24025,6 +24040,11 @@
       3
     ],
     "src": [
+      1,
+      1,
+      1,
+      1,
+      1,
       1,
       1,
       1,
@@ -38471,6 +38491,11 @@
       23,
       23,
       23,
+      23,
+      23,
+      23,
+      23,
+      23,
       9,
       9,
       9,
@@ -45780,6 +45805,11 @@
       4,
       0,
       0,
+      4,
+      0,
+      4,
+      0,
+      0,
       0,
       0,
       0,
@@ -53081,6 +53111,11 @@
       2216,
       2216,
       2217,
+      2218,
+      2218,
+      2218,
+      2218,
+      2218,
       2218,
       2218,
       2218,
@@ -60392,6 +60427,11 @@
       0.01314598,
       0.02689121,
       0.10764315,
+      0.05873028,
+      0.06386676,
+      0.15537783,
+      0.05922836,
+      0.40746262,
       0.0,
       0.0,
       0.0,
@@ -103395,6 +103435,36 @@
         "cache_write": 0
       },
       {
+        "in": 16086,
+        "out": 6885,
+        "cache_read": 1762496,
+        "cache_write": 0
+      },
+      {
+        "in": 15440,
+        "out": 12690,
+        "cache_read": 1840192,
+        "cache_write": 0
+      },
+      {
+        "in": 19647,
+        "out": 12507,
+        "cache_read": 4872576,
+        "cache_write": 0
+      },
+      {
+        "in": 6994,
+        "out": 5083,
+        "cache_read": 1854592,
+        "cache_write": 0
+      },
+      {
+        "in": 43596,
+        "out": 30521,
+        "cache_read": 12855424,
+        "cache_write": 0
+      },
+      {
         "in": 44,
         "out": 10069,
         "cache_read": 2405663,
@@ -117328,14 +117398,15 @@
     "2026-08",
     "2026-09",
     "2026-10",
-    "2026-11"
+    "2026-11",
+    "2026-12"
   ],
   "ops": {
     "latency": {
       "sources": {
         "pi": {
-          "turns_total": 300231,
-          "turns_with_duration": 57265,
+          "turns_total": 300366,
+          "turns_with_duration": 57400,
           "coverage_pct": 19.1,
           "models": {
             "MiniMax-M2.7": {
@@ -117588,11 +117659,11 @@
               "coverage_pct": 100.0
             },
             "glm-5.3-flash": {
-              "n": 7574,
-              "p50_ms": 6304.0,
-              "p90_ms": 21739.899999999998,
-              "p95_ms": 31550.499999999993,
-              "turns_total": 7574,
+              "n": 7709,
+              "p50_ms": 6321.0,
+              "p90_ms": 21877.2,
+              "p95_ms": 31645.99999999998,
+              "turns_total": 7709,
               "coverage_pct": 100.0
             },
             "google/gemini-2.0-flash-001": {
@@ -118144,12 +118215,12 @@
           "coverage_pct": 3.3
         },
         "glm": {
-          "n": 37059,
-          "p50_ms": 7421.0,
-          "p90_ms": 27171.600000000013,
-          "p95_ms": 40321.799999999974,
-          "turns_total": 197678,
-          "coverage_pct": 18.7
+          "n": 37194,
+          "p50_ms": 7422.0,
+          "p90_ms": 27174.700000000004,
+          "p95_ms": 40326.299999999974,
+          "turns_total": 197813,
+          "coverage_pct": 18.8
         },
         "kimi": {
           "n": 1581,
@@ -118216,18 +118287,175 @@
         }
       ]
     },
+    "cost_per_bead": {
+      "months": [
+        {
+          "month": "2026-04",
+          "beads_accepted": 2,
+          "cost": 0.9437755,
+          "cost_per_bead": 0.47188775,
+          "dominant_method": "git"
+        },
+        {
+          "month": "2026-05",
+          "beads_accepted": 9,
+          "cost": 78.23789595,
+          "cost_per_bead": 8.69309955,
+          "dominant_method": "git"
+        },
+        {
+          "month": "2026-06",
+          "beads_accepted": 18,
+          "cost": 31.30558621,
+          "cost_per_bead": 1.73919923,
+          "dominant_method": "git"
+        },
+        {
+          "month": "2026-07",
+          "beads_accepted": 51,
+          "cost": 47.40510834,
+          "cost_per_bead": 0.92951193,
+          "dominant_method": "git"
+        },
+        {
+          "month": "2026-08",
+          "beads_accepted": 9,
+          "cost": 4.38796048,
+          "cost_per_bead": 0.48755116,
+          "dominant_method": "git"
+        },
+        {
+          "month": "2026-09",
+          "beads_accepted": 89,
+          "cost": 28.2703303,
+          "cost_per_bead": 0.31764416,
+          "dominant_method": "git"
+        },
+        {
+          "month": "2026-10",
+          "beads_accepted": 306,
+          "cost": 110.93304416,
+          "cost_per_bead": 0.36252629,
+          "dominant_method": "git"
+        },
+        {
+          "month": "2026-11",
+          "beads_accepted": 54,
+          "cost": 27.2125335,
+          "cost_per_bead": 0.50393581,
+          "dominant_method": "git"
+        },
+        {
+          "month": "2026-12",
+          "beads_accepted": 1,
+          "cost": 0.82923309,
+          "cost_per_bead": 0.82923309,
+          "dominant_method": "git"
+        }
+      ],
+      "beads_accepted_total": 539,
+      "beads_accepted_by_day": {
+        "2026-04-30": 2,
+        "2026-05-05": 1,
+        "2026-05-06": 4,
+        "2026-05-08": 1,
+        "2026-05-12": 1,
+        "2026-05-19": 2,
+        "2026-06-09": 1,
+        "2026-06-10": 7,
+        "2026-06-11": 1,
+        "2026-06-19": 9,
+        "2026-07-07": 1,
+        "2026-07-14": 2,
+        "2026-07-15": 9,
+        "2026-07-17": 12,
+        "2026-07-21": 1,
+        "2026-07-22": 5,
+        "2026-07-23": 1,
+        "2026-07-24": 1,
+        "2026-07-27": 5,
+        "2026-07-28": 6,
+        "2026-07-29": 4,
+        "2026-07-30": 2,
+        "2026-07-31": 2,
+        "2026-08-05": 6,
+        "2026-08-06": 1,
+        "2026-08-27": 2,
+        "2026-09-09": 1,
+        "2026-09-15": 3,
+        "2026-09-17": 2,
+        "2026-09-19": 7,
+        "2026-09-20": 20,
+        "2026-09-21": 16,
+        "2026-09-24": 1,
+        "2026-09-25": 2,
+        "2026-09-28": 4,
+        "2026-09-29": 19,
+        "2026-09-30": 14,
+        "2026-10-01": 13,
+        "2026-10-02": 2,
+        "2026-10-03": 7,
+        "2026-10-04": 4,
+        "2026-10-05": 3,
+        "2026-10-06": 3,
+        "2026-10-07": 16,
+        "2026-10-08": 43,
+        "2026-10-09": 30,
+        "2026-10-10": 28,
+        "2026-10-13": 36,
+        "2026-10-14": 25,
+        "2026-10-15": 8,
+        "2026-10-16": 12,
+        "2026-10-17": 10,
+        "2026-10-18": 5,
+        "2026-10-19": 25,
+        "2026-10-20": 12,
+        "2026-10-21": 5,
+        "2026-10-24": 3,
+        "2026-10-26": 12,
+        "2026-10-27": 2,
+        "2026-10-28": 1,
+        "2026-10-29": 1,
+        "2026-11-02": 12,
+        "2026-11-03": 4,
+        "2026-11-04": 4,
+        "2026-11-05": 3,
+        "2026-11-11": 6,
+        "2026-11-12": 3,
+        "2026-11-13": 5,
+        "2026-11-18": 7,
+        "2026-11-19": 3,
+        "2026-11-21": 2,
+        "2026-11-24": 2,
+        "2026-11-25": 1,
+        "2026-11-27": 1,
+        "2026-11-30": 2
+      },
+      "dominant_method": "git",
+      "temporal_rows_excluded_pct": 25.3,
+      "provenance": {
+        "cost_per_bead": "derived"
+      },
+      "coverage": [
+        {
+          "source": "task_beads",
+          "coverage_pct": 100.0,
+          "reason": null
+        }
+      ]
+    },
     "fallback": {
       "by_source": {
         "omp": {
           "method": "reported-resolvedModelIsFallback",
           "events": 24,
-          "denominator": 2079,
+          "denominator": 2092,
           "rate": 0.0115
         },
         "pi": {
           "method": "proxy-mid-task-switch",
           "events": 260,
-          "denominator": 300048,
+          "denominator": 300183,
           "rate": 0.0009
         },
         "claude-cli": {
@@ -118262,16 +118490,521 @@
       ]
     },
     "quota_events": {
-      "events": [],
-      "counts": {},
+      "events": [
+        {
+          "ts": "2026-11-05T21:49:45.572000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:49:48.859000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:49:53.986000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:50:03.234000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T23:56:48.949000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T23:56:52.596000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T23:56:58.799000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T23:57:08.405000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T23:57:58.428000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T23:58:01.698000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-07T23:26:27.187000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T22:44:10.279000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T23:31:37.167000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T23:31:40.178000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T23:31:44.920000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T23:31:53.824000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T23:31:55.998000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T23:31:59.033000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T23:32:03.745000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T23:32:12.388000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T23:32:15.379000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T23:32:20.016000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T23:32:29.319000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:51:17.427000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:51:21.742000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:51:26.644000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:51:35.460000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:52:23.791000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:52:26.643000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:52:31.655000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:52:41.270000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:05:33.045000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:05:35.627000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:05:41.047000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:05:49.714000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:49:46.382000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:49:49.357000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:49:54.352000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:50:07.939000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:55:37.955000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:55:41.475000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:55:46.853000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:55:55.546000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:06:39.042000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:06:41.716000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:06:46.335000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:06:55.409000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:17:38.409000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:17:41.168000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:17:46.626000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:17:55.415000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:18:21.867000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:18:24.455000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:18:29.473000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T22:18:38.898000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:50:19.205000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:50:23.623000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:50:29.373000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-05T21:50:38.946000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-06T19:38:56.701000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-06T19:38:59.723000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-08T22:45:47.100000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-21T18:26:04.005000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-21T18:26:07.376000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-21T18:26:13.388000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        },
+        {
+          "ts": "2026-11-21T18:26:24.021000+00:00",
+          "provider": "glm-plan",
+          "lane": "glm-plan",
+          "signature": "Weekly/Monthly Limit Exhausted",
+          "source": "pi"
+        }
+      ],
+      "counts": {
+        "glm-plan": 66
+      },
+      "headroom": {
+        "glm-plan": {
+          "5h": {
+            "limit": 12000,
+            "used": 173,
+            "remaining": 11826,
+            "provenance": "reported",
+            "snapshot_at": "2026-11-30T19:12:18Z",
+            "source": "zai_glm_coding_plan_console_2026-11-30.json account.quota.limits[CREDIT_LIMIT unit=5h]"
+          },
+          "week": {
+            "limit": 60000,
+            "used": 173,
+            "remaining": 59826,
+            "provenance": "reported",
+            "snapshot_at": "2026-11-30T19:12:18Z",
+            "source": "zai_glm_coding_plan_console_2026-11-30.json account.quota.limits[CREDIT_LIMIT unit=week]"
+          },
+          "subscription": {
+            "expires": "2026-12-02 21:02:04",
+            "provenance": "reported",
+            "snapshot_at": "2026-11-30T19:12:18Z",
+            "source": "zai_glm_coding_plan_console_2026-11-30.json account.subscription[0].valid"
+          }
+        },
+        "qwen-token-plan-individual": {
+          "month": {
+            "per1MonthPercentage": 1.0,
+            "observed_at": "2026-11-30",
+            "provenance": "reported",
+            "source": "QwenCloud RPC per1MonthPercentage (única señal expuesta)"
+          },
+          "5h": {
+            "value": null,
+            "reason": "QwenCloud RPC solo expone per1MonthPercentage; sin forma 5h/semana (FPA-008: ausente con razón)",
+            "provenance": null
+          },
+          "week": {
+            "value": null,
+            "reason": "QwenCloud RPC solo expone per1MonthPercentage; sin forma 5h/semana (FPA-008: ausente con razón)",
+            "provenance": null
+          }
+        }
+      },
       "sources_without_signature": [
         {
           "source": "claude-cli",
           "reason": "no_quota_signatures_in_source"
-        },
-        {
-          "source": "pi",
-          "reason": "no_quota_signatures_configured"
         }
       ],
       "provenance": {
@@ -118412,9 +119145,9 @@
           "start": "2026-11-30",
           "end": "2026-12-30",
           "monthly_fee": 80,
-          "cost_imputed": 13.56,
-          "utilization": 0.1695,
-          "headroom_daily": 2.14
+          "cost_imputed": 15.56,
+          "utilization": 0.1945,
+          "headroom_daily": 2.08
         }
       ],
       "models_without_period": [
@@ -119707,13 +120440,13 @@
         },
         {
           "day": "2026-11-30",
-          "minutes_error_adjacent": 95.455,
-          "minutes_idle": 1590.125
+          "minutes_error_adjacent": 99.605,
+          "minutes_idle": 1693.666
         }
       ],
       "totals": {
-        "minutes_error_adjacent": 11720.368,
-        "minutes_idle": 177423.767
+        "minutes_error_adjacent": 11724.518,
+        "minutes_idle": 177527.308
       },
       "provenance": {
         "stall": "derived"
