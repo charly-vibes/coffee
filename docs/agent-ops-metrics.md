@@ -38,20 +38,147 @@ quedan en manos del operador.
 
 | Métrica | Definición | Fuente / cómo | Ticket |
 |---|---|---|---|
-| **Taxonomía glue vs judgment** | clase de tarea: exploración/docs/scaffold (glue) vs repair cross-file/diseño (judgment) | tags de beads o clasificador barato (Haiku 5.5) sobre el prompt inicial; habilita la descomposición glue/judgment del sweep (30–60% de ahorro si ≥40% glue) | (nuevo) |
-| **First-pass acceptance + rework por modelo** | % aceptado sin revisión sustantiva; tickets reabiertos/aceptados, **por modelo** | cruza beads (reopen/rework) con agent_metrics.tasks vía sid; hoy no hay línea por modelo | (nuevo) |
+| **Taxonomía glue vs judgment** | clase de tarea: exploración/docs/scaffold (glue) vs repair cross-file/diseño (judgment) | tags de beads o clasificador barato (Haiku 5.5) sobre el prompt inicial; habilita la descomposición glue/judgment del sweep (30–60% de ahorro si ≥40% glue) | coffe-d7b |
+| **First-pass acceptance + rework por modelo** | acceptance: tareas con bead no-temporal cuyas beads quedan aceptadas (cerrada + cohort no ambigua); rework: tareas/bead (proxy — el ledger no guarda transiciones, CLRT-001) | `models_acceptance` (coffe-x4k, `acceptance_from_task_beads` en agent_metrics_aggregate.py): join task_beads↔tasks por índice de tarea (la fila trae task+session, sid incluido) | coffe-x4k |
 | **Retry amplification** | intentos totales / requests lógicos; agente re-stalleado quema tokens doble | contador de reintentos por tarea (ya existe `retry` diario; falta por tarea×modelo) | (nuevo) |
-| **Escalation rate (routing)** | % de tareas cheap-first que escalan a modelo fuerte por señal (test fallido, tool errors repetidos, planner loop) | requiere registrar la decisión de routing; kill rule del sweep: >40% ⇒ el router cuesta más que el modelo fuerte directo | (nuevo) |
+| **Escalation rate (routing)** | % de tareas cheap-first que escalan a modelo fuerte por señal (test fallido, tool errors repetidos, planner loop — nunca por task type) | plumbing listo (coffe-9j3): filas omp aceptan `route_decision` (`_omp_route_decision`), tareas la llevan (`unique_route_decision`, convención lane) y `escalation_rate` en agent_metrics_aggregate.py la computa; kill rule del sweep: >40% ⇒ `router_not_worth_it` (el router cuesta más que el modelo fuerte directo). **Vacío hoy**: el runner omp no escribe la señal → rate n/a con razón | coffe-9j3 |
 | **Tokens per accepted ticket** | eficiencia; detector de prompt bloat / retry storms | agent_metrics.tasks.tokens hoy en 0 — conectar la señal de tokens por turno a la tarea | (nuevo) |
+
+**coffe-d7b (implementado):** cada tarea lleva `class` ∈ {glue, judgment,
+repair-only, unknown} y `class_reason`, clasificada de forma determinista
+sobre el opening prompt (sin llamadas a modelos). Heurística
+(case-insensitive, `classify_task` en agent_metrics_tasks.py):
+
+- `glue` — exploración/lectura/docs/scaffold: `explor*`, `investig*`,
+  `lee`, `entiend*`, `document*`, `write docs`, `docs`, `test scaffold`,
+  `skeleton`, `spike`, `cómo funciona`.
+- `judgment` — diseño cross-file / reparación final: `refactor*`, `migra*`,
+  `redise*`, `cross-file`, `arquitectur*`, `fix final`,
+  `cierra el bug/issue`, `decide*`.
+- `repair-only` — `fix*`, `bug*`, `repara*`, `corrige*`, `arregla*` sin
+  señales de diseño cross-file.
+
+Precedencia: judgment > glue > repair-only (un prompt con diseño cross-file
+y fix cuenta judgment); sin match → `unknown` con razón (prompt
+conversacional tipo "continue"/"commit" cae ahí honestamente). El tag del
+bead atribuida gana sobre la heurística (`classify_task(prompt,
+bead_labels)`, map de labels docs/exploration/spike→glue,
+architecture/refactor/design→judgment, bug/fix/repair→repair-only); hoy el
+join no está cableado en el reporte porque `load_bead_records` no carga
+`labels` de issues.jsonl — pendiente si se quiere subir la cobertura.
+
+Series: array paralelo `cls` en `.tasks` (patrón day/s/model/cost);
+`models_from_tasks` agrega `class_n`/`class_share` por modelo (el input del
+routing glue→Haiku-5.5-class / judgment→modelo fuerte). Limitación vs LLM:
+la heurística solo captura prompts con keywords explícitas; sobre las
+~7.361 tareas reales clasifica 14.6% (glue 7.9%, repair-only 4.8%,
+judgment 1.8%) y deja 85.4% unknown — el gate del sweep (≥40% glue) NO se
+alcanza con la heurística sola; un clasificador barato (Haiku 5.5) sobre
+el prompt subiría la cobertura, a costa de dependencia de API en el
+tracker (decisión de coffe-d7b: no).
+
+**coffe-9j3 (plumbing implementado, señal vacía hoy):** escalation rate del
+routing cheap-first — función pura `escalation_rate(tasks)` en
+agent_metrics_aggregate.py (re-exportada por el tracker), kill rule
+`KILL_RULE_ESCALATION = 0.40`: >40% de tareas escaladas ⇒
+`router_not_worth_it: true` (el router cuesta más que correr el strong
+model directo → colapso a single strong model). Escalar SOLO por señal
+(suite fallida, tool errors repetidos, planner loop) — nunca por task type.
+
+- **Contrato de la señal que el runner omp debe escribir** (en el record
+  `"session"` del JSONL, donde ya lee `lane`): key `route_decision` (o
+  `routing`) con valor `cheap_first` | `escalated` | `direct_strong`
+  (case-insensitive; un string crudo no matcheado se preserva tal cual);
+  alternativa bool `escalated: true` (False NO infiere cheap_first). Sin
+  la key, filas y tareas no declaran nada (None — nunca inventado).
+  Parseo defensivo: `_omp_route_decision` en usage_omp.py; la decisión
+  viaja a las filas omp (`route_decision`) y a la tarea que abre el
+  prompt (`unique_route_decision`, convención `_unique_lane`: único valor
+  no-null gana, distintos → `mixed` + `route_reason`).
+- **Estado actual (esperado):** el runner no escribe la señal → ninguna
+  fila ni tarea la trae y `escalation_rate` devuelve
+  `escalation_rate: null` + `router_not_worth_it: null` con `reason`
+  ("sin decisiones de routing…"). Cohorte: solo tareas con decisión
+  (`escalated / decided`); `mixed` se cuenta aparte y no denomina.
+
+**coffe-x4k (implementado):** first-pass acceptance + rework multiplier por
+modelo — bloque hermano `models_acceptance` (función pura
+`acceptance_from_task_beads` en agent_metrics_aggregate.py, re-exportada
+por el tracker). Cruza las filas de atribución de `data/task_beads.json`
+(unión por índice de tarea, mismo orden de la lista `tasks` del tracker)
+con el modelo de cada tarea.
+
+- **Señal de rework (fijada con evidencia):** el JSONL de beads es una foto
+  de status SIN historial de transiciones (bead_index ya declara
+  `reopened: null` con razón, CLRT-001) — no existe evento de re-apertura
+  que medir. La proxy honesta es tareas por bead: varios intentos del
+  agente sobre el mismo bead = rework.
+- **acceptance_rate** = tareas con ≥1 fila de atribución no temporal
+  (explicit/git) cuyas beads son TODAS aceptadas en el sentido
+  coffe-v7wn.5 (`_accepted_bead_ids`: cerrada en el ledger Y cohort no
+  ambigua, n_sessions ≥ 1 / n_temporal = 0) / tareas con bead. Filas
+  solo-temporal (conf 0.5) quedan fuera del denominador con razón.
+- **rework_multiplier** = tasks_with_bead / beads distintas del modelo.
+- **Gate del promotion:** un modelo cheap se promueve solo si su
+  acceptance_rate queda dentro de 10 pts del baseline Y su
+  rework_multiplier < 2×. Modelos sin bead atribuida → n/a honesto
+  (`acceptance_rate`/`rework_multiplier` null, `reason:
+  sin_bead_atribuido`), nunca 0 inflado.
+- **Cohorte (2026-12-01, data/task_beads.json):** 7.354 tareas,
+  1.606 con bead (21.8%). Baseline GLM (z-ai/glm-5.3-flash, 954 tareas con
+  bead): acceptance 79.35%, rework 2.10×. Cheap bajo el gate (acceptance
+  ≥ 69.35% y rework < 2×): deepseek/deepseek-v4-flash (82.0%, 2.07×),
+  MiniMax-M2.7 (72.7%, 1.1×), claude-opus-4-7 y devstral (100%, 1.0×,
+  cohort mínima). Fuera del gate por rework pese a acceptance alta:
+  gpt-5.4 (100%, 21.8×), gemini-3-pro-preview (100%, 25.5×),
+  openrouter/free (93.3%, 6.7×) — acceptance sin rework bajo no promueve.
+  Fuera por acceptance: glm-5.3-flash secundario (53.3%), qwen3.8-flash
+  (0%, cohort 9).
+
+**coffe-93vb (implementado):** coste por accepted ticket en moneda de
+atención — bloque hermano `models_attention` (función pura
+`models_attention` + `best_lane_per_human_minute` en
+agent_metrics_aggregate.py, re-exportadas por el tracker; las constantes
+viven en config/fpa.json `attention` con $comment: 6 min/intervención y
+budget 150 min/día, ajustables por el dossier sin tocar código).
+
+- **Definición:** interventions_per_100_accepted = 100 × (aborts +
+  recovery prompts) / accepted_first_pass, misma señal de intervención que
+  ops.intervention (flags FLAG_ABORTED/FLAG_RETRY por tarea), denominador
+  de coffe-x4k (accepted first-pass) — NO el cohort unambiguous de
+  ops.intervention; los dos denominadores no se mezclan.
+- **attention_minutes_per_day** = intervenciones × 6 / window_days,
+  comparado contra el budget 150 (ratio + estado within/over). La
+  restricción binding es la atención humana: una lane cheap que duplica
+  tool errors puede ser MÁS cara por accepted ticket aunque su token cost
+  sea menor.
+- **best lane/model per human minute** = mayor accepted /
+  (intervenciones × 6 min). Celdas n/a (sin intervenciones o sin accepted
+  computable) quedan fuera del máximo y se reportan con su razón — nunca
+  ganan por defecto ni infinito inventado.
+- **Limitación lane:** los eventos de intervención NO traen lane ni model;
+  la asignación disponible es la tarea dueña del flag. El split por lane
+  se computa solo si las tareas traen `lane` (y rows/beads para la
+  acceptance con `key="lane"`); si no, `by_lane` queda n/a con razón
+  `sin_lane_en_tarea` — nunca una distribución inventada.
+- **Hook de emisión:** la función pura está lista y re-exportada; el
+  cableado en agent_metrics_report.py (hermano de `models_acceptance`) lo
+  hace otro cambio — gap declarado hasta que exista.
 
 ## D. Faltantes para aprovechar batch API + PAYG (prioridad 2)
 
 | Métrica | Definición | Fuente / cómo | Ticket |
 |---|---|---|---|
-| **Off-peak capture rate** | share de tokens ejecutados en ventana descontada, por proveedor | hourly del reporte × ventana peak de cada proveedor (DeepSeek peak 22:00–01:00 + 03:00–07:00 ART ⇒ captura actual ~100%) | (nuevo) |
+| **Off-peak capture rate** | share de tokens ejecutados en ventana descontada, por proveedor | `ops.offpeak` (coffe-9gw): hourly del reporte × tabla de ventanas por provider — deepseek peak 22:00–01:00 + 03:00–07:00 ART (capture real ~95% off-peak), qwen night 21:00–11:00 ART (~28%), gemini/openai time-independent n/a con razón. **Limitación declarada**: los buckets hourly no traen tokens por provider (solo interacciones, coffe-c15.5) — hoy es capture de INTERACCIONES (`metadata.unit=interactions`, `metadata.limitation`), no de tokens | coffe-9gw |
+| **Night-lane headroom + stall cost** | cuánto headroom de cuota del plan GLM alcanza en la ventana nocturna fija 23:00–07:00 ART por lane (lógica runway: credits_5h del tier × cobertura de ventana, `credits_effective` con off_peak_factor) y cuánto cuesta NO mover volumen nocturno: cada evento de `ops.quota_events` dentro de la ventana = agente bloqueado → ~6 min humanos estimados (convención del dossier, NO medidos) | `ops.nightlane` (coffe-pv1k, slice `scripts/agent_metrics_ops_nightlane.py`, wired en nightly-update): headroom `derived` desde `quota_signatures[*].credit_formula` (nada hardcode), stall `estimated` filtrando eventos a la ventana. **Fuera de alcance declarado**: (1) la regla de routing nocturno del runner vive en el orquestador de la flota omp, EXTERNO al repo (blocked-external para el orquestador); (4) la comparación before/after de accepted-per-human-minute exige night runs reales post-deploy — el comparador queda como función pura testeada (`accepted_per_human_minute`, fixtures only, sin claim sobre data) | coffe-pv1k |
 | **Batch-lane attribution** | tag por sesión: batch vs sync | señal en el runner (endpoint batch) o convención de slug; habilita medir el ahorro real de batch vs su latencia | (nuevo) |
 | **Output-token share del coste** | out es 4–6× input y dominó las facturas (68% en K2); mide el efecto de caps de output/reasoning | derivable de session_spend (in/out × rates) | (nuevo) |
 | **Coste por tier cliff** | penalización al pasar el umbral de contexto (Haiku 5.5 >100K = 5×, Grok 4.7 >200K = 2×, Qwen Coder >32K = 2×) | cruza context_metrics (pico por sesión) con rate card por tiers | (nuevo) |
+
+Ambas ya medidas en `ops.costshape` (coffe-2h7, slice `scripts/agent_metrics_ops_costshape.py`):
+
+- **Output-token share por mes × modelo**: `share_out` *reported* desde `tokens_by_model` del export (out/(in+out+cr+cw)); `est_share_cost_out` *assumed* SOLO para modelos con tarifa en la pricing table vigente del mes (`rates_for`, FPA-016) — el export no trae desglose in/out del coste por modelo, así que imputarlo sería inventarlo: sin tarifa → null con razón (`no_pricing_for_model_version`). Fórmula assumed: `(out*po)/((in+cw*f)*pi + cr*pcr + out*po)` con el `cache_write_factor` del config.
+- **Tier-cliff exposure**: sesiones de `context_metrics.sessions` cuyo pico de contexto YA estimado (`peak_ctx_est`, el slice NO re-estima chars/token) cruza el threshold de su modelo según la clave `tier_cliffs` de config/fpa.json (nada hardcode). Cuenta sesiones expuestas por cliff + `tokens_reported` asociado; modelos sin cliff quedan en `totals.sessions_no_cliff`, sesiones sin modelo en `sessions_no_model`. Limitación declarada: el pico es estimación chars/cpt (cpt *assumed*, ver ratio de validación en context_metrics.meta), y el coste asociado por sesión no está en el export — se cuenta tokens, no $.
 
 ## E. Correcciones de datos (bloquean honestidad de B)
 

@@ -883,6 +883,166 @@
           },
           "additionalProperties": false
         },
+        "costshape": {
+          "type": "object",
+          "description": "coffe-2h7: forma del coste — output-token share por mes×modelo (reported sobre tokens_by_model; est_share_cost_out assumed solo con tarifa en la pricing table vigente del mes) y exposición a tier cliffs (sesiones cuyo peak_ctx_est YA estimado por context_metrics cruza el threshold del modelo según config tier_cliffs).",
+          "required": ["output_share_by_model", "tier_cliffs", "provenance", "coverage"],
+          "properties": {
+            "output_share_by_model": {
+              "type": "object",
+              "description": "{mes: {modelo: entry}} + clave provenance.",
+              "properties": {
+                "provenance": {"$ref": "#/properties/ops/$defs/provenance"}
+              },
+              "additionalProperties": false,
+              "patternProperties": {
+                "^\\d{4}-\\d{2}$": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "share_out": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+                      "est_share_cost_out": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+                      "est_reason": {"type": ["string", "null"]},
+                      "pricing_family": {"type": ["string", "null"]},
+                      "pricing_version": {"type": ["string", "null"]}
+                    }
+                  }
+                }
+              }
+            },
+            "tier_cliffs": {
+              "type": "object",
+              "properties": {
+                "available": {"type": "boolean"},
+                "reason": {"type": ["string", "null"]},
+                "per_cliff": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "threshold_prompt_tokens": {"type": "integer"},
+                      "multiplier": {"type": "number"},
+                      "sessions_total": {"type": "integer", "minimum": 0},
+                      "sessions_exposed": {"type": "integer", "minimum": 0},
+                      "exposed_tokens_reported": {"type": "number"}
+                    }
+                  }
+                },
+                "totals": {
+                  "type": "object",
+                  "properties": {
+                    "sessions_total": {"type": "integer", "minimum": 0},
+                    "sessions_exposed": {"type": "integer", "minimum": 0},
+                    "sessions_no_cliff": {"type": "integer", "minimum": 0},
+                    "sessions_no_model": {"type": "integer", "minimum": 0}
+                  }
+                }
+              }
+            },
+            "provenance": {"$ref": "#/properties/ops/$defs/provenance"},
+            "coverage": {"$ref": "#/properties/ops/$defs/coverage"}
+          }
+        },
+        "offpeak": {
+          "type": "object",
+          "description": "coffe-9gw: capture rate off-peak por provider — share de INTERACCIONES ejecutadas dentro de la ventana con descuento, desde los buckets hourly de usage_report_v3.json × tabla de ventanas (tz ART UTC-3). Limitación declarada: los buckets hourly exponen providers como conteos de interacciones (coffe-c15.5) sin split de tokens por provider — NO es capture de tokens (metadata.limitation). Providers sin ventana en tiempo (batch time-independent) → capture null con razón; 'unknown' → excluido con razón (FPA-008).",
+          "required": ["by_provider", "metadata"],
+          "properties": {
+            "by_provider": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["capture", "interactions_offpeak", "interactions_total"],
+                "properties": {
+                  "capture": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+                  "interactions_offpeak": {"type": "integer", "minimum": 0},
+                  "interactions_total": {"type": "integer", "minimum": 0},
+                  "window": {"type": ["string", "null"]},
+                  "reason": {"type": ["string", "null"]}
+                },
+                "additionalProperties": false
+              }
+            },
+            "excluded": {
+              "type": "object",
+              "description": "Providers excluidos del capture (p.ej. 'unknown') con interacciones totales.",
+              "additionalProperties": {"type": "integer", "minimum": 0}
+            },
+            "excluded_reason": {
+              "type": ["object", "null"],
+              "description": "Razón de exclusión por provider excluido (p.ej. unknown_provider).",
+              "additionalProperties": {"type": "string"}
+            },
+            "metadata": {
+              "type": "object",
+              "required": ["unit", "tz", "limitation"],
+              "properties": {
+                "unit": {"type": "string"},
+                "tz": {"type": "string"},
+                "limitation": {"type": "string"},
+                "windows": {
+                  "type": "object",
+                  "additionalProperties": {"type": "string"}
+                },
+                "buckets_ignored": {"type": "integer", "minimum": 0}
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "nightlane": {
+          "type": "object",
+          "description": "coffe-pv1k: per-lane quota headroom para la ventana nocturna fija 23:00–07:00 ART (lógica runway — credits_5h del tier vigente × cobertura de ventana, off_peak_factor) + stall cost nocturno desde ops.quota_events (evento = agente bloqueado, ~6 min humanos estimados por convención del dossier, NO medidos). Fuera de alcance declarado: regla de routing nocturno en el runner (orquestador omp externo al repo) y comparación before/after de accepted-per-human-minute post-deploy (función pura en el slice, sin datos).",
+          "required": ["window", "headroom_by_lane", "stall", "provenance", "coverage"],
+          "properties": {
+            "window": {
+              "type": "object",
+              "required": ["start", "end", "tz", "minutes"],
+              "properties": {
+                "start": {"type": "string"},
+                "end": {"type": "string"},
+                "tz": {"type": "string"},
+                "minutes": {"type": "number", "minimum": 0}
+              },
+              "additionalProperties": false
+            },
+            "headroom_by_lane": {
+              "type": "object",
+              "description": "Headroom nocturno por lane de quota_signatures; lanes sin credit_formula → null con razón.",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "credits_nominal": {"type": ["number", "null"], "minimum": 0},
+                  "credits_effective": {"type": ["number", "null"], "minimum": 0},
+                  "windows_full": {"type": ["integer", "null"], "minimum": 0},
+                  "fractional": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+                  "off_peak_factor": {"type": ["number", "null"], "minimum": 0},
+                  "provenance": {"type": ["string", "null"]},
+                  "reason": {"type": ["string", "null"]}
+                }
+              }
+            },
+            "stall": {
+              "type": "object",
+              "required": ["events_night", "events_total", "by_lane", "stall_minutes_per_event", "stall_minutes_estimated", "reason"],
+              "properties": {
+                "events_night": {"type": "integer", "minimum": 0},
+                "events_total": {"type": "integer", "minimum": 0},
+                "by_lane": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+                "stall_minutes_per_event": {"type": "number", "minimum": 0},
+                "stall_minutes_estimated": {"type": "number", "minimum": 0},
+                "provenance": {"type": ["string", "null"]},
+                "reason": {"type": ["string", "null"]}
+              },
+              "additionalProperties": false
+            },
+            "provenance": {"$ref": "#/properties/ops/$defs/provenance"},
+            "coverage": {"$ref": "#/properties/ops/$defs/coverage"}
+          },
+          "additionalProperties": false
+        },
         "provenance": {
           "type": "object",
           "description": "Léxico compartido: reported/derived/measured/assumed por clave de ops.",
