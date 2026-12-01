@@ -196,11 +196,12 @@ def _session_spend_rows():
         return []
 
 
-def _write_task_beads(tasks, repo_paths, cfg):
+def _write_task_beads(tasks, repo_paths, cfg, tz=None):
     """coffe-dnx.5: atribución tarea↔bead + coste por bead. Schema drift no
-    aborta (mismo criterio que bead_index)."""
+    aborta (mismo criterio que bead_index). `tz` = TZ del reporte, para
+    bucketear los días de accepted_beads como el resto del reporte."""
     tb = build_task_beads_doc(tasks, repo_paths, prefixes=cfg["repo_roots"],
-                              session_spend=_session_spend_rows())
+                              session_spend=_session_spend_rows(), tz=tz)
     errors = _task_beads_schema_errors(tb)
     for e in errors[:10]:
         print(f"task_beads schema: {e}", file=sys.stderr)
@@ -262,7 +263,7 @@ def main(argv=None):
     _write_bead_index(build_bead_index(repo_paths, prefixes=cfg["repo_roots"]))
     merged = build_report(tasks, cfg, coverage=coverage, repos=repos,
                           report_meta=meta, tz=tz)
-    _write_task_beads(tasks, repo_paths, cfg)
+    _write_task_beads(tasks, repo_paths, cfg, tz)
     _finalize_metadata(merged, cfg, {"task": task_stats, "claude": cl_stats,
                                      "missing_roots": missing_roots}, tz)
 

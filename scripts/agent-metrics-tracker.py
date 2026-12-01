@@ -61,10 +61,12 @@ from agent_metrics_beads import (  # noqa: E402
     build_bead_index,
 )
 from agent_metrics_attr import (  # noqa: E402
-    BEAD_ID_RE, SESSION_UUID_RE, TASK_BEAD_CONFIDENCE, _dedupe_beads, _explicit_beads,
+    BEAD_ID_RE, SESSION_UUID_RE, TASK_BEAD_CONFIDENCE, _accepted_bead_ids,
+    _dedupe_beads, _dominant_method, _explicit_beads,
     _git_bead_ids, _git_beads, _git_mentioned_beads, _in_bead_window,
     _per_bead, _session_repo, _session_cost, _spend_index, _split_bead_costs,
-    _mark_splits, _temporal_beads, _task_beads_schema_errors, attribute_task_beads,
+    _mark_splits, _temporal_beads, _task_beads_schema_errors,
+    accepted_beads_block, attribute_task_beads,
     build_task_beads_doc, compute_bead_costs, load_bead_records,
 )
 from agent_metrics_report import (  # noqa: E402

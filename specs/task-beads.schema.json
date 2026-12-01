@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "task_beads — atribución tarea↔bead con método y confianza",
-  "description": "Dataset coffe-dnx.5 (scripts/agent-metrics-tracker.py): atribuye tareas del tracker a beads del ledger (.beads/issues.jsonl) con orden de resolución explicit > git > temporal y confianza declarada. El ledger es beads: no hay task ledger propio. Fórmula CLRT-005: S(b) = sesiones atribuidas a b con method ∈ {explicit, git}; las filas temporal NO suman coste (solo n_temporal). Sesión atribuida a k beads: c(s)/k con split: true.",
+  "description": "Dataset coffe-dnx.5 (scripts/agent-metrics-tracker.py): atribuye tareas del tracker a beads del ledger (.beads/issues.jsonl) con orden de resolución explicit > git > temporal y confianza declarada. El ledger es beads: no hay task ledger propio. Fórmula CLRT-005 (coffe-v7wn.5: reparto por peso de confianza): S(b) = sesiones atribuidas a b con method ∈ {explicit, git}; las filas temporal NO suman coste (solo n_temporal). Sesión atribuida a k beads: c(s)·w/Σw con split: true (w = confianza). accepted_beads (coffe-v7wn.5, métrica 11): bead aceptada = cerrada (closed_at) Y cohort no ambigua (n_sessions >= 1, n_temporal == 0).",
   "type": "object",
   "required": [
     "metadata",
@@ -91,6 +91,51 @@
       }
     },
     "cost_per_bead_p50": { "type": ["number", "null"], "minimum": 0 },
-    "n_beads_sin_coste": { "type": "integer", "minimum": 0 }
+    "n_beads_sin_coste": { "type": "integer", "minimum": 0 },
+    "accepted_beads": {
+      "type": "object",
+      "description": "coffe-v7wn.5: métrica 11 — coste por bead aceptada. Día/mes = closed_at del bead (evento de aceptación); FPA-008: mes sin beads aceptadas → null con razón, nunca 0. Opcional: artefactos anteriores a coffe-v7wn.5 no lo traen (el builder siempre lo emite).",
+      "required": [
+        "definition",
+        "provenance",
+        "beads_attributed",
+        "total",
+        "by_day",
+        "by_month"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "definition": { "type": "string" },
+        "provenance": { "type": "string", "const": "derived" },
+        "beads_attributed": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 },
+        "by_day": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "by_month": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["beads", "cost", "cost_per_bead"],
+            "additionalProperties": false,
+            "properties": {
+              "beads": { "type": "integer", "minimum": 0 },
+              "cost": { "type": ["number", "null"], "minimum": 0 },
+              "cost_per_bead": { "type": ["number", "null"], "minimum": 0 },
+              "dominant_method": { "enum": ["explicit", "git", null] },
+              "reason": { "type": "string" }
+            }
+          }
+        },
+        "dominant_method": { "enum": ["explicit", "git", null] },
+        "temporal_rows_excluded_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "reason": { "type": "string" }
+      }
+    }
   }
 }

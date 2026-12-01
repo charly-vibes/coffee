@@ -1,9 +1,26 @@
 """Módulo extraído de agent-metrics-tracker.py (decomposición, comportamiento idéntico).
 
-Atribución tarea↔bead (coffe-dnx.5): explicit (id en el prompt) > git (rama
-o commit menciona el id) > temporal (ventana [started_at, closed_at] del
-bead, mismo repo). Confianza: explicit 1.0, git 0.8, temporal 0.5 (techo).
-Las filas temporal NO suman coste.
+Purpose: atribución tarea↔bead (coffe-dnx.5) y coste por bead
+(coffe-v7wn.5, métrica 11 del epic ops-continuity: unit economics
+normalizadas a beads aceptadas — la única cifra de coste comparable entre
+modelos, Grok 2026-11-30).
+
+Responsibilities: atribuir cada tarea a beads con orden de resolución
+explicit (id en el prompt) > git (rama o commit menciona el id) > temporal
+(ventana [started_at, closed_at] del bead, mismo repo); confianza explicit
+1.0, git 0.8, temporal 0.5 (techo). Las filas temporal NO suman coste.
+Reparto del coste de una sesión entre sus beads por peso de confianza
+(share = c(s)·w/Σw) y agregación de las figuras de aceptación.
+
+Rationale: bead aceptada = cerrada (closed_at del ledger, convención
+`closed` de agent_metrics_beads) Y con aceptación de la atribución (cohort
+no ambigua de ops.completion: n_sessions >= 1, n_temporal == 0) — misma
+convención, no reinvención. Día de las cifras = día de closed_at en la TZ
+del reporte (task_day, igual que el resto del reporte); mes = mes UTC de
+closed_at (el evento de aceptación); meses sin beads aceptadas → null con razón
+(FPA-008: nunca 0). El join es muchos-a-muchos: una sesión puede tocar
+varias beads (reparto ponderado, split: true) y una bead varias sesiones
+(sumas completas).
 """
 from __future__ import annotations
 
@@ -15,7 +32,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from agent_metrics_beads import TASK_BEADS_SCHEMA, _bead_in_scope
-from agent_metrics_common import ROOT, _bead_rel_name, _git, _dt, _iter_jsonl, _pctl
+from agent_metrics_common import (
+    ROOT, _bead_rel_name, _git, _dt, _iter_jsonl, _pctl, task_day,
+)
 from agent_metrics_aggregate import _sessions_from_tasks
 
 TASK_BEAD_CONFIDENCE = {"explicit": 1.0, "git": 0.8, "temporal": 0.5}
@@ -196,22 +215,29 @@ def _session_cost(sid, sessions, spend_maps):
 
 
 def _split_bead_costs(rows, sessions, spend_maps):
-    """s_beads = sid → beads con coste (explicit/git); s_temporal = sid →
-    beads temporales (solo cuentan); bead_cost = coste repartido por bead."""
-    s_beads = defaultdict(set)
+    """s_beads = sid → {bead: peso} (peso = mayor confianza de las filas con
+    coste de esa sesión hacia el bead); s_temporal = sid → beads temporales
+    (solo cuentan, fuera del reparto); bead_cost = coste repartido por bead
+    con peso de confianza (coffe-v7wn.5): share = c(s)·w/Σw."""
+    s_beads = defaultdict(dict)
     s_temporal = defaultdict(set)
     for row in rows:
         if row["method"] in ("explicit", "git"):
-            s_beads[row["session"]].add(row["bead"])
+            cur = s_beads[row["session"]].get(row["bead"])
+            if cur is None or row["confidence"] > cur:
+                s_beads[row["session"]][row["bead"]] = row["confidence"]
         else:
             s_temporal[row["session"]].add(row["bead"])
     cost = {sid: _session_cost(sid, sessions, spend_maps)
             for sid in set(s_beads) | set(s_temporal)}
     bead_cost = defaultdict(float)
-    for sid, blist in s_beads.items():
-        share = cost[sid] / len(blist) if blist else 0.0
-        for b in blist:
-            bead_cost[b] += share
+    for sid, weights in s_beads.items():
+        total_w = sum(weights.values())
+        if not total_w:
+            continue
+        unit = cost[sid] / total_w
+        for b, w in weights.items():
+            bead_cost[b] += unit * w
     return s_beads, s_temporal, bead_cost
 
 
@@ -235,10 +261,12 @@ def _per_bead(rows, s_beads, s_temporal, bead_cost):
 
 
 def compute_bead_costs(rows, sessions, session_spend):
-    """Fórmula CLRT-005. S(b) = sesiones atribuidas a b con method ∈
-    {explicit, git} (temporal solo cuenta); c(s) = session_spend[s]
-    .cost_effective (0.0 si no hay fila o es null). Sesión en k beads:
-    c(s)/k con split: true en las filas afectadas. Devuelve
+    """Fórmula CLRT-005 (peso por confianza, coffe-v7wn.5). S(b) = sesiones
+    atribuidas a b con method ∈ {explicit, git} (temporal solo cuenta);
+    c(s) = session_spend[s].cost_effective (0.0 si no hay fila o es null).
+    Sesión en k beads: c(s) repartido por peso de confianza w (share =
+    c(s)·w/Σw, w = mayor confianza de sus filas hacia el bead) con split:
+    true en las filas afectadas. Devuelve
     {bead: {cost_per_bead, n_sessions, n_temporal}} y el mapa sesión→beads
     con coste."""
     spend_maps = _spend_index(session_spend)
@@ -247,19 +275,127 @@ def compute_bead_costs(rows, sessions, session_spend):
     return _per_bead(rows, s_beads, s_temporal, bead_cost), s_beads
 
 
-def build_task_beads_doc(tasks, repo_paths, **opts):
-    """Dataset data/task_beads.json: filas de atribución + coste por bead.
+NO_ACCEPTED_IN_MONTH_REASON = "no_accepted_beads_in_month"
+NO_ATTRIBUTION_ROWS_REASON = "no_attribution_rows"
 
-    Opciones por keyword: `prefixes`, `session_spend`, `run`, `now`."""
+
+def _accepted_bead_ids(per_bead, beads):
+    """Beads aceptadas (coffe-v7wn.5): cerrada (closed_at del ledger,
+    convención `closed` de agent_metrics_beads) Y con aceptación de la
+    atribución — cohort no ambigua de ops.completion reusada tal cual:
+    n_sessions >= 1 (alguna sesión con atribución de coste) y
+    n_temporal == 0. Beads sin
+    filas de atribución no son aceptadas (no hay evidencia; no se infla el
+    conteo)."""
+    accepted = set()
+    for b in beads:
+        v = per_bead.get(b["id"]) or {}
+        if b["closed_at"] and (v.get("n_sessions") or 0) >= 1 \
+                and not (v.get("n_temporal") or 0):
+            accepted.add(b["id"])
+    return accepted
+
+
+def _dominant_method(rows):
+    """Método dominante de una cifra: el que más filas con coste aporta;
+    empate → mayor confianza primero (explicit > git). Sin filas → None."""
+    if not rows:
+        return None
+    counts = {}
+    for r in rows:
+        counts[r["method"]] = counts.get(r["method"], 0) + 1
+    return max(counts, key=lambda m: (counts[m], TASK_BEAD_CONFIDENCE[m]))
+
+
+def accepted_beads_block(rows, beads, per_bead, months=None, tz=None):
+    """Figuras de aceptación (coffe-v7wn.5, métrica 11 del epic
+    ops-continuity). Día de cada cifra = día de closed_at del bead (el
+    evento de aceptación) en la TZ del reporte (`tz`, tzinfo del offset del
+    metadata — mismo bucketing que el resto del reporte vía task_day);
+    mes = mes UTC de closed_at (los meses de entrada vienen en UTC). El
+    coste por mes = Σ cost_per_bead de las
+    beads aceptadas cerradas en el mes (join muchos-a-muchos ya resuelto en
+    per_bead: sesión→k beads ponderado por confianza, bead←varias sesiones
+    sumadas). cost_per_bead del mes = coste / beads, null con razón
+    'no_accepted_beads_in_month' si el mes no tiene (FPA-008: nunca 0).
+    dominant_method = método con más filas con coste de las beads aceptadas
+    (por mes y para la población completa). Filas temporal excluidas del
+    coste siempre: % sobre todas las filas de atribución."""
+    by_id = {b["id"]: b for b in beads}
+    accepted = _accepted_bead_ids(per_bead, beads)
+    cost_rows = defaultdict(list)
+    temporal_rows = 0
+    for r in rows:
+        if r["method"] == "temporal":
+            temporal_rows += 1
+        else:
+            cost_rows[r["bead"]].append(r)
+    by_day, by_month = defaultdict(int), defaultdict(int)
+    for bid in accepted:
+        closed = by_id[bid]["closed_at"]
+        # by_day en la TZ del reporte (task_day, convención del repo —
+        # agent_metrics_ops_concurrency lo usa igual); by_month sigue en
+        # UTC, como los meses de entrada.
+        by_day[task_day({"_start": closed}, tz)] += 1
+        by_month[closed.strftime("%Y-%m")] += 1
+    month_cells = {}
+    for m in sorted(set(months or ()) | set(by_month)):
+        bids = [b for b in accepted
+                if by_id[b]["closed_at"].strftime("%Y-%m") == m]
+        if bids:
+            cost = round(sum(per_bead[b]["cost_per_bead"] for b in bids), 8)
+            month_cells[m] = {
+                "beads": len(bids), "cost": cost,
+                "cost_per_bead": round(cost / len(bids), 8),
+                "dominant_method": _dominant_method(
+                    [r for b in bids for r in cost_rows[b]]),
+            }
+        else:
+            month_cells[m] = {"beads": 0, "cost": None, "cost_per_bead": None,
+                              "reason": NO_ACCEPTED_IN_MONTH_REASON}
+    block = {
+        "definition": (
+            "bead aceptada = cerrada (closed_at del ledger) Y cohort no "
+            "ambigua de la atribución (n_sessions >= 1, n_temporal == 0); "
+            "día = closed_at en la TZ del reporte, mes = mes UTC de "
+            "closed_at (evento de aceptación); cost del mes = Σ "
+            "cost_per_bead de las beads aceptadas del mes (reparto por "
+            "confianza: explicit 1.0 / git 0.8, temporal excluido); "
+            "cost_per_bead = cost / beads; dominant_method = método con más "
+            "filas con coste (empate → mayor confianza)."),
+        "provenance": "derived",
+        "beads_attributed": len(per_bead),
+        "total": len(accepted),
+        "by_day": {d: by_day[d] for d in sorted(by_day)},
+        "by_month": month_cells,
+        "dominant_method": _dominant_method(
+            [r for b in accepted for r in cost_rows[b]]),
+    }
+    if rows:
+        block["temporal_rows_excluded_pct"] = round(
+            100.0 * temporal_rows / len(rows), 1)
+    else:
+        block["reason"] = NO_ATTRIBUTION_ROWS_REASON
+    return block
+
+
+def build_task_beads_doc(tasks, repo_paths, **opts):
+    """Dataset data/task_beads.json: filas de atribución, coste por bead y
+    figuras de aceptación (coffe-v7wn.5, métrica 11).
+
+    Opciones por keyword: `prefixes`, `session_spend`, `run`, `now`, `tz`
+    (tzinfo del offset del metadata.timezone; None = UTC)."""
     prefixes = opts.get("prefixes")
     session_spend = opts.get("session_spend")
     run = opts.get("run", _git)
     now = opts.get("now")
+    tz = opts.get("tz")
     beads = load_bead_records(repo_paths, prefixes)
     rows, sessions = attribute_task_beads(tasks, beads, run=run)
     per_bead, s_beads = compute_bead_costs(rows, sessions, session_spend)
     with_cost = sorted(v["cost_per_bead"] for v in per_bead.values()
                        if v["n_sessions"] >= 1)
+    months = sorted({t["_start"].strftime("%Y-%m") for t in tasks})
     return {
         "metadata": {
             "generated_at": (now or datetime.now(timezone.utc)).isoformat(),
@@ -279,9 +415,21 @@ def build_task_beads_doc(tasks, repo_paths, **opts):
                 "S(b) = sesiones atribuidas a b con method ∈ {explicit, "
                 "git}; cost_per_bead(b) = Σ c(s) con c(s) = "
                 "session_spend[s].cost_effective; las filas temporal NO "
-                "suman coste (solo n_temporal). Sesión en k beads: c(s)/k "
-                "con split: true. cost_per_bead_p50 = p50 sobre beads con "
-                "|S(b)| >= 1; n_beads_sin_coste = beads con S(b) = ∅."),
+                "suman coste (solo n_temporal). Sesión en k beads: c(s) "
+                "repartido por peso de confianza w (share = c(s)·w/Σw, w = "
+                "mayor confianza de sus filas hacia el bead; explicit 1.0, "
+                "git 0.8) con split: true. cost_per_bead_p50 = p50 sobre "
+                "beads con |S(b)| >= 1; n_beads_sin_coste = beads con "
+                "S(b) = ∅. accepted_beads (coffe-v7wn.5, métrica 11): bead "
+                "aceptada = cerrada (closed_at) Y cohort no ambigua "
+                "(n_sessions >= 1, n_temporal == 0); día de las cifras = "
+                "closed_at en la TZ del reporte (task_day), mes = mes UTC "
+                "de closed_at; cost del mes = Σ cost_per_bead de las beads "
+                "aceptadas del mes; cost_per_bead del mes = cost / beads, "
+                "null con razón 'no_accepted_beads_in_month' si el mes no "
+                "tiene (FPA-008: nunca 0); temporal_rows_excluded_pct = % "
+                "de filas de atribución que son temporal (nunca suman "
+                "coste)."),
             "task_index": (
                 "índice en la lista de tareas del tracker (mismo orden que "
                 "agent_metrics tasks); session = índice en sessions[]"),
@@ -290,6 +438,8 @@ def build_task_beads_doc(tasks, repo_paths, **opts):
         "beads": [{"bead": k, **v} for k, v in sorted(per_bead.items())],
         "cost_per_bead_p50": round(_pctl(with_cost, 0.5), 8) if with_cost else None,
         "n_beads_sin_coste": len(beads) - len(with_cost),
+        "accepted_beads": accepted_beads_block(rows, beads, per_bead,
+                                               months=months, tz=tz),
     }
 
 

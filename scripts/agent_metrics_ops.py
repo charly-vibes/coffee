@@ -5,12 +5,19 @@ Responsibilities: calcular p50/p90/p95 de latencia por fuente/proveedor/modelo
 sobre TODA la población de turnos con duración (sin sampling, reemplaza el
 muestreo CORR-005 para ops), derivar proveedor con el bloque `model_mapping`
 de config/fpa.json (misma convención que usage-report, no un segundo mapeo),
-y fusionar el bloque `ops` en el dataset del tracker validando contra el schema.
+exponer la métrica 11 del epic (ops.cost_per_bead, coffe-v7wn.5: coste por
+bead aceptada por mes, con método dominante y % de filas temporales
+excluidas del coste) y fusionar el bloque `ops` en el dataset del tracker
+validando contra el schema.
 
 Rationale: la decisión de compra necesita p95 real; el sampling existente cubre
 11.8%. Reusar los loaders de agent_metrics_turns evita un segundo parser; el
 bloque `ops` se mergea (no se pisa) para que los hijos siguientes del epic
-agreguen sus claves sin reescribir este módulo.
+agreguen sus claves sin reescribir este módulo. ops.cost_per_bead es
+visibilidad, no recálculo: las cifras las calcula agent_metrics_attr
+(accepted_beads en data/task_beads.json, bead aceptada = cerrada Y cohort no
+ambigua de la atribución) y acá se exponen con provenance derived y coverage
+por fuente; sin beads aceptadas → null con razón, nunca 0 (FPA-008).
 
 Corrida: después de agent-metrics-tracker.py (el tracker escribe el dataset sin
 `ops`; este script lo agrega). El wiring al nightly es del hijo coffe-izd.
@@ -26,8 +33,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from agent_metrics_common import OUT, ROOT, SCHEMA, load_config  # noqa: E402
 from agent_metrics_turns import load_claude_turns, load_pi_turns  # noqa: E402
+from agent_metrics_beads import TASK_BEADS_OUT  # noqa: E402
 
 NO_DURATION_REASON = "no_duration_signal"
+NO_ACCEPTED_REASON = "no_accepted_beads"
 LATENCY_PCTLS = (0.50, 0.90, 0.95)
 
 
@@ -192,6 +201,58 @@ def latency_block(pi_turns, claude_turns, mapping):
 
 
 # ----------------------------------------------------------------------
+# Bloque ops.cost_per_bead (métrica 11, coffe-v7wn.5)
+# ----------------------------------------------------------------------
+
+def _load_task_beads_doc():
+    """data/task_beads.json; {} si no se puede leer (block null-con-razón)."""
+    try:
+        return json.loads(TASK_BEADS_OUT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def bead_cost_block(tb):
+    """ops.cost_per_bead — métrica 11 del epic (coffe-v7wn.5): coste por
+    bead aceptada por mes de cierre, con método de atribución dominante y %
+    de filas temporales excluidas del coste. Las cifras vienen calculadas
+    por agent_metrics_attr (bloque accepted_beads de data/task_beads.json);
+    acá solo se exponen en el reporte con provenance derived y coverage por
+    fuente. Sin beads aceptadas (o sin dataset) → meses n/a y razón, nunca
+    0 fake (FPA-008)."""
+    acc = (tb or {}).get("accepted_beads") or {}
+    months_out = []
+    for m, v in sorted((acc.get("by_month") or {}).items()):
+        cell = {"month": m,
+                "beads_accepted": v.get("beads") or 0,
+                "cost": v.get("cost"),
+                "cost_per_bead": v.get("cost_per_bead"),
+                "dominant_method": v.get("dominant_method")}
+        if v.get("reason"):
+            cell["reason"] = v["reason"]
+        months_out.append(cell)
+    with_value = [c for c in months_out if c["cost_per_bead"] is not None]
+    block = {
+        "months": months_out,
+        "beads_accepted_total": acc.get("total") or 0,
+        "beads_accepted_by_day": acc.get("by_day") or {},
+        "dominant_method": acc.get("dominant_method"),
+        "temporal_rows_excluded_pct": acc.get("temporal_rows_excluded_pct"),
+        "provenance": {"cost_per_bead": "derived"},
+        "coverage": [{
+            "source": "task_beads",
+            "coverage_pct": (round(100.0 * len(with_value) / len(months_out), 1)
+                             if months_out else 0.0),
+            "reason": None if with_value else NO_ACCEPTED_REASON,
+        }],
+    }
+    reason = acc.get("reason") or (NO_ACCEPTED_REASON if not with_value else None)
+    if reason:
+        block["reason"] = reason
+    return block
+
+
+# ----------------------------------------------------------------------
 # CLI
 # ----------------------------------------------------------------------
 
@@ -204,7 +265,8 @@ def main(argv=None):
     claude_turns, _cl_meta = load_claude_turns()
 
     doc = json.loads(out.read_text(encoding="utf-8"))
-    merge_ops(doc, {"latency": latency_block(pi_turns, claude_turns, mapping)})
+    merge_ops(doc, {"latency": latency_block(pi_turns, claude_turns, mapping),
+                    "cost_per_bead": bead_cost_block(_load_task_beads_doc())})
 
     from schema_validate import validate_against_schema  # noqa: PLC0415
     errors = validate_against_schema(doc, json.loads(SCHEMA.read_text(encoding="utf-8")))
@@ -218,6 +280,12 @@ def main(argv=None):
     print(f"ops.latency: fuentes={len(lat['sources'])} proveedores={len(lat['providers'])} "
           f"· cobertura: " + ", ".join(f"{c['source']}={c['coverage_pct']}%"
                                        for c in lat["coverage"]))
+    bead = doc["ops"]["cost_per_bead"]
+    bead_per = bead["months"][-1]["cost_per_bead"] if bead["months"] else None
+    bead_per = f"{bead_per:.2f}" if isinstance(bead_per, (int, float)) else "n/a"
+    print(f"ops.cost_per_bead: beads_aceptadas={bead['beads_accepted_total']} "
+          f"meses={len(bead['months'])} coste/última={bead_per} "
+          f"temporal_excluido={bead['temporal_rows_excluded_pct']}%")
     return 0
 
 

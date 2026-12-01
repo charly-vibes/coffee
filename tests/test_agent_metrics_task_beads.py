@@ -145,5 +145,192 @@ class TaskBeadsTest(unittest.TestCase):
             capture_output=True, text=True, timeout=120).returncode, 0)
 
 
+class AcceptedBeadCostTest(unittest.TestCase):
+    """coffe-v7wn.5: coste por bead aceptada (métrica 11 del epic
+    ops-continuity). Bead aceptada = cerrada (closed_at del ledger,
+    convención `closed` de agent_metrics_beads) Y con aceptación de la
+    atribución (cohort no ambigua de ops.completion: n_sessions >= 1,
+    n_temporal == 0 — reuso, no reinvención). FPA-008: mes sin beads
+    aceptadas → null con razón, nunca 0. Filas temporal nunca suman coste.
+    """
+
+    SES = {"source": "pi", "project": "coffee", "session_id": "s1"}
+
+    def bead(self, bid, started=-3600, closed=3600):
+        return {"id": bid, "repo": "charly/coffee", "path": Path("/x/coffee"),
+                "started_at": T0 + timedelta(seconds=started),
+                "closed_at": (T0 + timedelta(seconds=closed)) if closed else None}
+
+    def tasks_with_prompt(self, *prompts, session_id="s1"):
+        turns, ts = [], 0
+        ses = dict(self.SES, session_id=session_id)
+        for p in prompts:
+            turns.append(at(ts, "user_prompt", text=p, ses=ses))
+            turns.append(at(ts + 10, ses=ses))
+            ts += 30
+        tasks = am.build_tasks(turns)
+        am._sessions_from_tasks(tasks)
+        return tasks
+
+    def test_sesion_en_dos_beads_reparte_por_confianza(self):
+        # (a) una sesión → dos beads: el coste aparece en ambas con los pesos
+        # de confianza (explicit 1.0 vs git 0.8): share = c(s)·w/Σw
+        tasks = self.tasks_with_prompt("toca coffe-abc", "esto va por git")
+        run = lambda args, cwd: "fix/coffe-def\n"
+        rows, sessions = am.attribute_task_beads(
+            tasks, [self.bead("coffe-abc"), self.bead("coffe-def")], run=run)
+        self.assertEqual({(r["bead"], r["method"]) for r in rows},
+                         {("coffe-abc", "explicit"), ("coffe-def", "git")})
+        per_bead, _ = am.compute_bead_costs(
+            rows, sessions, [{"session_id": "s1", "cost_effective": 9.0}])
+        self.assertAlmostEqual(per_bead["coffe-abc"]["cost_per_bead"], 5.0)
+        self.assertAlmostEqual(per_bead["coffe-def"]["cost_per_bead"], 4.0)
+
+    def test_bead_varias_sesiones_suman_completo(self):
+        # (b) una bead ← varias sesiones: cada sesión aporta su coste entero;
+        # el peso reparte el coste de UNA sesión entre SUS beads, no entre
+        # sesiones. Métodos distintos (explicit vs git) no cambian la suma.
+        tasks = (self.tasks_with_prompt("toca coffe-abc", session_id="s1")
+                 + self.tasks_with_prompt("esto va por git", session_id="s2"))
+        run = lambda args, cwd: "coffe-abc\n"
+        rows, sessions = am.attribute_task_beads(
+            tasks, [self.bead("coffe-abc")], run=run)
+        methods = {r["method"] for r in rows if r["bead"] == "coffe-abc"}
+        self.assertEqual(methods, {"explicit", "git"})
+        per_bead, _ = am.compute_bead_costs(rows, sessions, [
+            {"session_id": "s1", "cost_effective": 2.0},
+            {"session_id": "s2", "cost_effective": 3.5}])
+        self.assertEqual(per_bead["coffe-abc"]["n_sessions"], 2)
+        self.assertAlmostEqual(per_bead["coffe-abc"]["cost_per_bead"], 5.5)
+
+    def test_bead_solo_temporal_coste_0_contada_y_exclusion_visible(self):
+        # (c) bead solo con filas temporal: coste 0 (nunca suma), contada en
+        # beads_attributed, excluida de las aceptadas, y la exclusión queda
+        # visible en temporal_rows_excluded_pct.
+        tasks = self.tasks_with_prompt("sin ids acá")
+        beads = [self.bead("coffe-abc")]
+        rows, sessions = am.attribute_task_beads(tasks, beads)
+        per_bead, _ = am.compute_bead_costs(
+            rows, sessions, [{"session_id": "s1", "cost_effective": 7.0}])
+        self.assertEqual(per_bead["coffe-abc"]["cost_per_bead"], 0.0)
+        self.assertEqual(per_bead["coffe-abc"]["n_temporal"], 1)
+        acc = am.accepted_beads_block(rows, beads, per_bead, months=["2026-05"])
+        self.assertEqual(acc["beads_attributed"], 1)
+        self.assertEqual(acc["total"], 0)
+        self.assertEqual(acc["temporal_rows_excluded_pct"], 100.0)
+        self.assertIsNone(acc["by_month"]["2026-05"]["cost_per_bead"])
+        self.assertEqual(acc["by_month"]["2026-05"]["reason"],
+                         "no_accepted_beads_in_month")
+
+    def test_mes_agrega_coste_metodo_dominante_y_provenance(self):
+        # (d) dos beads aceptadas cerradas en el mismo mes: coste del mes =
+        # Σ cost_per_bead; cost_per_bead del mes = coste / beads; método
+        # dominante por filas con coste (empate → mayor confianza) y
+        # provenance derivado; día de cierre en by_day (TZ del reporte:
+        # cierre 13:00 UTC +14h → día 2026-05-02).
+        tasks = (self.tasks_with_prompt("toca coffe-abc", session_id="s1")
+                 + self.tasks_with_prompt("toca coffe-def", session_id="s2"))
+        beads = [self.bead("coffe-abc"), self.bead("coffe-def")]
+        rows, sessions = am.attribute_task_beads(tasks, beads)
+        per_bead, _ = am.compute_bead_costs(rows, sessions, [
+            {"session_id": "s1", "cost_effective": 2.0},
+            {"session_id": "s2", "cost_effective": 3.5}])
+        acc = am.accepted_beads_block(rows, beads, per_bead,
+                                      months=["2026-05", "2026-06"],
+                                      tz=timezone(timedelta(hours=14)))
+        cell = acc["by_month"]["2026-05"]
+        self.assertEqual(cell["beads"], 2)
+        self.assertAlmostEqual(cell["cost"], 5.5)
+        self.assertAlmostEqual(cell["cost_per_bead"], 2.75)
+        self.assertEqual(cell["dominant_method"], "explicit")
+        self.assertEqual(acc["dominant_method"], "explicit")
+        self.assertEqual(acc["provenance"], "derived")
+        self.assertEqual(acc["total"], 2)
+        self.assertEqual(acc["by_day"], {"2026-05-02": 2})
+        # mes con tareas pero sin beads aceptadas: n/a con razón
+        self.assertIsNone(acc["by_month"]["2026-06"]["cost_per_bead"])
+        self.assertEqual(acc["by_month"]["2026-06"]["reason"],
+                         "no_accepted_beads_in_month")
+
+    def test_sin_beads_aceptadas_na_con_razon(self):
+        # (e) bead abierta (closed_at null) con atribución explicit: no es
+        # aceptada; el mes queda null con razón, nunca 0 (FPA-008).
+        tasks = self.tasks_with_prompt("toca coffe-abc")
+        beads = [self.bead("coffe-abc", closed=0)]
+        rows, sessions = am.attribute_task_beads(tasks, beads)
+        per_bead, _ = am.compute_bead_costs(
+            rows, sessions, [{"session_id": "s1", "cost_effective": 4.0}])
+        acc = am.accepted_beads_block(rows, beads, per_bead, months=["2026-05"])
+        self.assertEqual(acc["total"], 0)
+        self.assertEqual(acc["beads_attributed"], 1)
+        cell = acc["by_month"]["2026-05"]
+        self.assertIsNone(cell["cost"])
+        self.assertIsNone(cell["cost_per_bead"])
+        self.assertEqual(cell["reason"], "no_accepted_beads_in_month")
+        self.assertEqual(acc["temporal_rows_excluded_pct"], 0.0)
+
+    def test_doc_expone_bloque_aceptadas_y_valida_schema(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "charly" / "coffee"
+            (repo / ".beads").mkdir(parents=True)
+            issues = [{"id": "coffe-abc",
+                       "started_at": (T0 - timedelta(hours=1)).isoformat(),
+                       "closed_at": (T0 + timedelta(hours=1)).isoformat()}]
+            (repo / ".beads" / "issues.jsonl").write_text(
+                "\n".join(json.dumps(i) for i in issues), encoding="utf-8")
+            tasks = self.tasks_with_prompt("implemento coffe-abc")
+            spend = [{"session_id": "s1", "cost_effective": 4.0}]
+            doc = am.build_task_beads_doc(
+                tasks, [repo], prefixes=[tmp], session_spend=spend,
+                run=lambda args, cwd: "", tz=timezone(timedelta(hours=14)))
+        acc = doc["accepted_beads"]
+        self.assertEqual(acc["total"], 1)
+        self.assertEqual(acc["provenance"], "derived")
+        # cierre 13:00 UTC +14h → by_day en la TZ del reporte
+        self.assertEqual(acc["by_day"], {"2026-05-02": 1})
+        cell = acc["by_month"]["2026-05"]
+        self.assertEqual(cell["beads"], 1)
+        self.assertAlmostEqual(cell["cost_per_bead"], 4.0)
+        self.assertEqual(cell["dominant_method"], "explicit")
+        self.assertEqual(acc["temporal_rows_excluded_pct"], 0.0)
+        self.assertEqual(am._task_beads_schema_errors(doc), [])
+
+    def test_report_expone_metrica_11_con_metodo_y_exclusion(self):
+        # visibilidad en el reporte: ops.cost_per_bead reproduce las cifras
+        # del dataset con provenance derived, método dominante y % de filas
+        # temporales excluidas del coste.
+        import agent_metrics_ops as ops
+        tb = {"accepted_beads": {
+            "total": 1, "beads_attributed": 2,
+            "by_day": {"2026-05-01": 1},
+            "by_month": {"2026-05": {"beads": 1, "cost": 4.0,
+                                     "cost_per_bead": 4.0,
+                                     "dominant_method": "explicit"}},
+            "dominant_method": "explicit",
+            "temporal_rows_excluded_pct": 33.3,
+            "provenance": "derived",
+        }}
+        block = ops.bead_cost_block(tb)
+        self.assertEqual(block["beads_accepted_total"], 1)
+        self.assertEqual(block["beads_accepted_by_day"], {"2026-05-01": 1})
+        self.assertEqual(block["months"][0]["cost_per_bead"], 4.0)
+        self.assertEqual(block["months"][0]["dominant_method"], "explicit")
+        self.assertEqual(block["temporal_rows_excluded_pct"], 33.3)
+        self.assertEqual(block["provenance"], {"cost_per_bead": "derived"})
+        self.assertEqual(block["coverage"][0]["coverage_pct"], 100.0)
+        self.assertNotIn("reason", block)
+
+    def test_report_sin_beads_aceptadas_na_con_razon(self):
+        import agent_metrics_ops as ops
+        block = ops.bead_cost_block({})
+        self.assertEqual(block["beads_accepted_total"], 0)
+        self.assertEqual(block["months"], [])
+        self.assertIsNone(block["temporal_rows_excluded_pct"])
+        self.assertEqual(block["reason"], "no_accepted_beads")
+        self.assertEqual(block["coverage"][0]["reason"], "no_accepted_beads")
+        # ninguna cifra fake 0 de coste en el bloque
+        self.assertNotIn("cost_per_bead", block)
+
+
 if __name__ == "__main__":
     unittest.main()
