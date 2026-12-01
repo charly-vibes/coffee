@@ -64,6 +64,35 @@ def _update_ctx_block(text: str, report) -> tuple[str, bool]:
 DATA_ROW = re.compile(r"^\| `([^`]+)` \|([^|]*)\|")
 SIZE_CELL = re.compile(r"[~≤≥]?\s*[\d.]+\s*[BKMG]?B?|—|-")
 
+# coffe-fhwn: fila del README que describe la salida del estimador v0; el
+# prefijo es estable, el resto de la fila no se toca.
+ESTIMATOR_ROW_PREFIX = "`docs/model-cost-estimate-v0.md`"
+ESTIMATOR_DATE_RE = re.compile(r"generada a mano el \d{4}-\d{2}-\d{2}")
+
+
+def _refresh_estimator_date(text: str, json_path: Path) -> tuple[str, bool]:
+    """Deriva la fecha de regeneración del estimador (coffe-fhwn): lee
+    `.generated` (ISO datetime) de docs/model-cost-estimate-v0.json y
+    reescribe 'generada a mano el YYYY-MM-DD' → 'regenerada el YYYY-MM-DD'
+    en la fila del README. Idempotente; sin `.generated` válido, no toca.
+    """
+    try:
+        generated = json.loads(json_path.read_text()).get("generated")
+    except (OSError, ValueError):
+        return text, False
+    if not generated:
+        return text, False
+    day = str(generated)[:10]
+    changed = False
+    lines = []
+    for line in text.split("\n"):
+        if line.startswith(f"| {ESTIMATOR_ROW_PREFIX}"):
+            new_line = ESTIMATOR_DATE_RE.sub(f"regenerada el {day}", line)
+            changed = changed or new_line != line
+            line = new_line
+        lines.append(line)
+    return "\n".join(lines), changed
+
 
 def _human_size(n: int) -> str:
     """Bytes → formato humano tipo 6.8M (unidades binarias, 1 decimal en M
@@ -123,6 +152,11 @@ def main() -> int:
 
     # Tamaños derivados del disco (coffe-c15.11), antes de los bloques.
     text, sizes_changed = _refresh_data_table_sizes(text)
+    # Fecha del estimador derivada del .json (coffe-fhwn).
+    text, est_changed = _refresh_estimator_date(
+        text, ROOT / "docs" / "model-cost-estimate-v0.json")
+    if est_changed:
+        print("README: fecha del estimador regenerada desde .generated")
 
     block = "\n" + "".join(f"- {k}: {v}\n" for k, v in expected.items())
     new_text = re.sub(
@@ -143,8 +177,10 @@ def main() -> int:
         changed = changed or ctx_changed
     except (OSError, ValueError) as e:
         print(f"aviso: CTX-DOCS no actualizado: {e}", file=sys.stderr)
-    if sizes_changed:
-        print("README: tamaños de la tabla de datos actualizados")
+    if sizes_changed or est_changed:
+        print("README: tamaños de la tabla de datos actualizados"
+              if sizes_changed else
+              "README: fecha del estimador derivada del .json")
         changed = True
     if changed:
         README.write_text(text)

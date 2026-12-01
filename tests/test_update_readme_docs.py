@@ -10,6 +10,7 @@ con viz-fpa/viz-ctx reemplazados por stubs — nada depende del dataset vivo.
 import contextlib
 import importlib.util
 import io
+import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -186,6 +187,74 @@ class MainWiringTest(unittest.TestCase):
                 self.assertEqual(mod.main(), 1)
             self.assertIn("sin bloque CHECK-DOCS", buf.getvalue())
             self.assertEqual((root / "README.md").read_text(), readme)
+
+
+class EstimatorDateTest(unittest.TestCase):
+    """coffe-fhwn: la fecha de regeneración del estimador se deriva de
+    docs/model-cost-estimate-v0.json (.generated ISO) — la fila del README
+    deja de decir 'generada a mano el …' stale."""
+
+    ROW = ("| `docs/model-cost-estimate-v0.md` (+ `.json`) | Salida del "
+           "estimador v0, generada a mano el 2026-11-26 para la ventana. "
+           "Metodología y cobertura; **No** la refresca el nightly. |")
+    OTHER = "| `docs/otro.md` | generada a mano el 2026-01-01. |"
+
+    def _run(self, root: Path, readme_rows: str, generated) -> tuple[str, bool]:
+        docs = root / "docs"
+        docs.mkdir(exist_ok=True)
+        meta = {"generated": generated} if generated is not None else {}
+        (docs / "model-cost-estimate-v0.json").write_text(json.dumps(meta))
+        mod = load_updater(root)
+        return mod._refresh_estimator_date(
+            f"tabla:\n{readme_rows}\n", docs / "model-cost-estimate-v0.json")
+
+    def test_deriva_fecha_y_deja_el_resto_intacto(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            text, changed = self._run(
+                root, f"{self.ROW}\n{self.OTHER}",
+                "2026-12-01T03:14:00-03:00")
+            self.assertTrue(changed)
+            self.assertIn("regenerada el 2026-12-01", text)
+            # solo la fila del estimador; el resto de la fila y otras filas
+            # quedan intactas
+            self.assertIn(self.ROW.replace(
+                "generada a mano el 2026-11-26", "regenerada el 2026-12-01"),
+                text)
+            self.assertIn(self.OTHER, text)
+
+    def test_idempotente(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docs = root / "docs"
+            docs.mkdir()
+            (docs / "model-cost-estimate-v0.json").write_text(
+                json.dumps({"generated": "2026-12-01T03:14:00-03:00"}))
+            mod = load_updater(root)
+            text, changed = mod._refresh_estimator_date(
+                self.ROW, docs / "model-cost-estimate-v0.json")
+            self.assertTrue(changed)
+            text2, changed2 = mod._refresh_estimator_date(
+                text, docs / "model-cost-estimate-v0.json")
+            self.assertFalse(changed2)
+            self.assertEqual(text, text2)
+
+    def test_sin_generated_no_toca_nada(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            text, changed = self._run(root, self.ROW, None)
+            self.assertFalse(changed)
+            self.assertIn("generada a mano el 2026-11-26", text)
+
+    def test_json_ausente_no_explota(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            mod = load_updater(root)
+            text, changed = mod._refresh_estimator_date(
+                self.ROW, root / "docs" / "model-cost-estimate-v0.json")
+            self.assertFalse(changed)
+            self.assertIn("generada a mano el 2026-11-26", text)
 
 
 if __name__ == "__main__":

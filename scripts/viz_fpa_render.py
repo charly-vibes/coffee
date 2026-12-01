@@ -170,9 +170,14 @@ def _block_scope(model, report):
     tabla = (f"{model['budget']['rows'][0]['ym']} → "
              f"{model['budget']['rows'][-1]['ym']}")
     fc = model["forecast"]
-    fc_scope = (f"corte de datos {report['metadata']['date_range']['end']}; "
-                f"proyectado: {', '.join(fc['future_months'])}"
-                if not fc.get("n_a_reason") else "sin forecast (n/a)")
+    # coffe-fhwn: sin future_months el segmento 'proyectado: ' queda vacío —
+    # se suprime y queda solo el corte de datos.
+    fc_scope = f"corte de datos {report['metadata']['date_range']['end']}"
+    if not fc.get("n_a_reason"):
+        if fc.get("future_months"):
+            fc_scope += f"; proyectado: {', '.join(fc['future_months'])}"
+    else:
+        fc_scope = "sin forecast (n/a)"
     bridge = model["bridge"]
     br = (f"meses {bridge.get('prev_label', 'n/a')} → "
           f"{bridge.get('cur_label', 'n/a')} (selector propio del bridge)"

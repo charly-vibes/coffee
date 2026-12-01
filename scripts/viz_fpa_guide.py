@@ -60,6 +60,14 @@ CONFIG = Path("config/fpa.json")
 
 _MARKDOWN_RE = re.compile(r"\*\*?|`")
 
+# coffe-fhwn: refs de ticket (coffe-*) viven en el .md fuente; en el
+# render se eliminan (provenance queda en source).
+_TICKET_REF_RE = re.compile(r"\s*\((coffe-[a-z0-9.]+)\)")
+
+
+def _strip_tickets(text):
+    return _TICKET_REF_RE.sub("", text)
+
 
 def _plain(text):
     """Markdown básico → texto plano (para tooltip y notas)."""
@@ -79,8 +87,13 @@ def _mchip(a, figures=None):
         a = dict(a)
         a["levels"] = {
             lvl: FIG_TOKEN_RE.sub(
-                lambda m: figures.get(m.group(1), m.group(0)), text)
+                lambda m: figures.get(m.group(1), m.group(0)),
+                _strip_tickets(text))
             for lvl, text in a["levels"].items()}
+    else:
+        a = dict(a)
+        a["levels"] = {lvl: _strip_tickets(text)
+                       for lvl, text in a["levels"].items()}
     teaser = _plain(a["levels"][NIVEL_TEASER])
     daily = _plain(a["levels"][NIVEL_COTIDIANO])
     prac = _plain(a["levels"][NIVEL_PRACTICANTE])
@@ -157,7 +170,7 @@ def _analysis_html(a):
     anchor = _anchor(a["num"])
     levels = "".join(
         f'<div class="level"><b>{html_mod.escape(k)}</b> '
-        f'{html_mod.escape(v)}</div>'
+        f'{html_mod.escape(_strip_tickets(v))}</div>'
         for k, v in a["levels"].items())
     ids_text = html_mod.escape(a.get("ids_text", ""))
     return (

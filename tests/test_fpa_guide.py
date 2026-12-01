@@ -298,6 +298,28 @@ class TestFiguresDerivadas(unittest.TestCase):
                   "energy", "data"):
             self.assertNotIn("{{fig:", guide.marginalia_html(gd, CONFIG, s))
 
+    def test_strip_tickets(self):
+        """coffe-fhwn: la ref de ticket se elimina; paréntesis de prosa
+        quedan intactos."""
+        self.assertEqual("texto normal",
+                         guide._strip_tickets("texto (coffe-tmm.8) normal"))
+        self.assertEqual("(no es ticket)",
+                         guide._strip_tickets("(no es ticket)"))
+
+    def test_render_nivel_sin_ref_ticket(self):
+        """coffe-fhwn: niveles con '(coffe-tmm.8)' se renderizan sin la ref,
+        en la página completa y en los chips; el .md fuente la conserva."""
+        gd = guide.load_guide(GUIDE_MD)
+        a = gd["sections"][0]["analyses"][0]
+        a["levels"]["2 · Cotidiano"] = (
+            "Se explica acá (coffe-tmm.8) con prosa alrededor.")
+        page = guide.render_guide_html(gd, CONFIG)
+        self.assertNotIn("coffe-tmm.8", page)
+        self.assertIn("Se explica acá con prosa alrededor", page)
+        chip = guide.marginalia_html(gd, CONFIG, "summary")
+        self.assertNotIn("coffe-tmm.8", chip)
+        self.assertIn("(coffe-tmm.8)", GUIDE_MD)  # el source no se toca
+
     def test_figuras_de_energia_derivadas_del_reporte(self):
         """coffe-8kx: los tokens fig:* de energía salen del reporte vigente,
         recomputando el total del periodo como lo hace la vista F8."""
