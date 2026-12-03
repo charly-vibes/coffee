@@ -36,7 +36,7 @@ Keep this managed block so 'openspec update' can refresh the instructions.
 
 This project uses **bd** (beads) for issue tracking. Run `bd prime` for full workflow context.
 
-> **Architecture in one line:** issues live in `.beads/issues.jsonl` (JSONL, committed to git — the source of truth). bd runs **embedded** (in-process Dolt, `no-db: true`): there is no dolt remote and no `bd dolt push/pull` sync. Git itself is the sync mechanism.
+> **Architecture in one line:** issues live in the live per-machine bd database; `.beads/issues.jsonl` (JSONL) is the committed export. bd runs **embedded** (in-process Dolt, `no-db: true`): there is no dolt remote and no `bd dolt push/pull` sync. Git itself is the sync mechanism.
 
 ## Quick Reference
 
@@ -91,7 +91,7 @@ bd close <id>         # Complete work
 - Run `bd prime` for detailed command reference and session close protocol
 - Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
 
-**Architecture in one line:** issues live in `.beads/issues.jsonl` (JSONL in git, source of truth); bd runs embedded with `no-db: true` — no dolt remote, no `bd dolt push/pull`. See https://github.com/gastownhall/beads/blob/main/docs/SYNC_CONCEPTS.md for anti-patterns.
+**Architecture in one line:** issues live in the live per-machine bd database; `.beads/issues.jsonl` (JSONL in git) is the committed export; bd runs embedded with `no-db: true` — no dolt remote, no `bd dolt push/pull`. See https://github.com/gastownhall/beads/blob/main/docs/SYNC_CONCEPTS.md for anti-patterns.
 
 ## Session Completion
 
